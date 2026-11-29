@@ -26,6 +26,7 @@ namespace App\Domain\Patient;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: PatientRepository::class)]
 #[ORM\Table(name: 'patients')]
@@ -34,48 +35,63 @@ class Patient
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export', 'appointment:detail'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export', 'appointment:detail'])]
     private ?string $first_name = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export', 'appointment:detail'])]
     private ?string $last_name = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export'])]
     private ?string $middle_name = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export'])]
     private ?\DateTimeInterface $birth_date = null;
 
     #[ORM\Column(length: 50)]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export'])]
     private ?string $gender = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export'])]
     private ?string $phone = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export'])]
     private ?string $email = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['patient:detail', 'patient:export'])]
     private ?string $address = null;
 
     #[ORM\Column(length: 50, nullable: true)]
+    #[Groups(['patient:detail', 'patient:export'])]
     private ?string $tax_id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['patient:detail', 'patient:export'])]
     private ?string $document_id = null;
 
     #[ORM\Column(length: 50, nullable: true)]
+    #[Groups(['patient:detail', 'patient:export'])]
     private ?string $marital_status = null;
 
     #[ORM\Column(length: 50, options: ['default' => 'active'])]
+    #[Groups(['patient:list', 'patient:detail', 'patient:export'])]
     private string $status = 'active';
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['patient:detail', 'patient:export'])]
     private ?\DateTimeInterface $created_at = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['patient:detail', 'patient:export'])]
     private ?\DateTimeInterface $updated_at = null;
 
     public function getId() : ?int
