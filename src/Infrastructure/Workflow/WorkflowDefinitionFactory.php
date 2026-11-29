@@ -46,7 +46,8 @@ class WorkflowDefinitionFactory
                 new Transition('activate', 'new', 'active'),
                 new Transition('discharge', 'active', 'discharged'),
                 new Transition('readmit', 'discharged', 'active'),
-                new Transition('archive', ['new', 'discharged'], 'archived'),
+                new Transition('archive', 'new', 'archived'),
+                new Transition('archive', 'discharged', 'archived'),
             ],
             'new'
         );
@@ -59,7 +60,8 @@ class WorkflowDefinitionFactory
             [
                 new Transition('confirm', 'created', 'confirmed'),
                 new Transition('complete', 'confirmed', 'completed'),
-                new Transition('cancel', ['created', 'confirmed'], 'cancelled'),
+                new Transition('cancel', 'created', 'cancelled'),
+                new Transition('cancel', 'confirmed', 'cancelled'),
             ],
             'created'
         );
