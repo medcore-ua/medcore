@@ -30,10 +30,15 @@ use App\Domain\Kpi\KpiRepository;
 use App\Domain\Kpi\KpiResultRepository;
 use App\Domain\MedicalRecord\MedicalRecordRepository;
 use App\Domain\User\UserRepository;
+use App\Infrastructure\Lock\LockManager;
 use DateTimeImmutable;
 
 class KpiCalculatorService
 {
+    public const LOCK_TTL = 60.0;
+    public const LOCK_MAX_RETRIES = 3;
+    public const LOCK_RETRY_DELAY_MS = 100;
+
     private KpiRepository $kpiRepository;
     private KpiResultRepository $kpiResultRepository;
     private AppointmentRepository $appointmentRepository;
@@ -42,6 +47,7 @@ class KpiCalculatorService
     private UserRepository $userRepository;
     /** @phpstan-ignore property.onlyWritten */
     private MedicalRecordRepository $medicalRecordRepository;
+    private ?LockManager $lockManager;
 
     public function __construct(
         KpiRepository $kpiRepository,
@@ -49,7 +55,8 @@ class KpiCalculatorService
         AppointmentRepository $appointmentRepository,
         InvoiceRepository $invoiceRepository,
         UserRepository $userRepository,
-        MedicalRecordRepository $medicalRecordRepository
+        MedicalRecordRepository $medicalRecordRepository,
+        ?LockManager $lockManager = null
     ) {
         $this->kpiRepository = $kpiRepository;
         $this->kpiResultRepository = $kpiResultRepository;
@@ -57,29 +64,47 @@ class KpiCalculatorService
         $this->invoiceRepository = $invoiceRepository;
         $this->userRepository = $userRepository;
         $this->medicalRecordRepository = $medicalRecordRepository;
+        $this->lockManager = $lockManager;
     }
 
     public function calculateAndStoreAll(?string $forDate = null) : void
     {
-        $definitions = $this->kpiRepository->findActiveKpiDefinitions();
         $today = $forDate ? new DateTimeImmutable($forDate) : new DateTimeImmutable('today');
-        $userId = 1; // system user
 
-        foreach ($definitions as $definition) {
-            [$periodStart, $periodEnd] = $this->resolvePeriodRange($today, $definition['period'] ?? 'day');
-            $value = $this->calculateKpiValue($definition['kpi_type'], $periodStart, $periodEnd);
-            if (null === $value) {
-                continue;
+        $compute = function () use ($today) : void {
+            $definitions = $this->kpiRepository->findActiveKpiDefinitions();
+            $userId = 1; // system user
+
+            foreach ($definitions as $definition) {
+                [$periodStart, $periodEnd] = $this->resolvePeriodRange($today, $definition['period'] ?? 'day');
+                $value = $this->calculateKpiValue($definition['kpi_type'], $periodStart, $periodEnd);
+                if (null === $value) {
+                    continue;
+                }
+                $this->kpiResultRepository->save([
+                    'kpi_id' => $definition['id'],
+                    'user_id' => $userId,
+                    'period_start' => $periodStart,
+                    'period_end' => $periodEnd,
+                    'calculated_value' => $value,
+                    'notes' => sprintf('CLI auto-calculated %s-%s', $periodStart, $periodEnd),
+                ]);
             }
-            $this->kpiResultRepository->save([
-                'kpi_id' => $definition['id'],
-                'user_id' => $userId,
-                'period_start' => $periodStart,
-                'period_end' => $periodEnd,
-                'calculated_value' => $value,
-                'notes' => sprintf('CLI auto-calculated %s-%s', $periodStart, $periodEnd),
-            ]);
+        };
+
+        if (null !== $this->lockManager) {
+            $this->lockManager->run(
+                'kpi_calculation_' . $today->format('Y-m-d'),
+                $compute,
+                self::LOCK_TTL,
+                self::LOCK_MAX_RETRIES,
+                self::LOCK_RETRY_DELAY_MS
+            );
+
+            return;
         }
+
+        $compute();
     }
 
     private function resolvePeriodRange(DateTimeImmutable $today, string $period) : array
