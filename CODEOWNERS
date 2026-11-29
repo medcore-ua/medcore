@@ -75,7 +75,7 @@ package.json @ChernegaSergiy
 composer.lock @ChernegaSergiy
 
 # Database migrations
-src/Migrations/ @ChernegaSergiy @Andriihev
+/migrations/ @ChernegaSergiy @Andriihev
 migrations.php @ChernegaSergiy @Andriihev
 
 # Documentation
