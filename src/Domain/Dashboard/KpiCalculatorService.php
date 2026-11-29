@@ -30,6 +30,7 @@ use App\Domain\Kpi\KpiRepository;
 use App\Domain\Kpi\KpiResultRepository;
 use App\Domain\MedicalRecord\MedicalRecordRepository;
 use App\Domain\User\UserRepository;
+use App\Infrastructure\Cache\CacheService;
 use App\Infrastructure\Lock\LockManager;
 use DateTimeImmutable;
 
@@ -38,6 +39,8 @@ class KpiCalculatorService
     public const LOCK_TTL = 60.0;
     public const LOCK_MAX_RETRIES = 3;
     public const LOCK_RETRY_DELAY_MS = 100;
+    public const CACHE_TTL = 300;
+    public const CACHE_TAG = 'kpi_calculations';
 
     private KpiRepository $kpiRepository;
     private KpiResultRepository $kpiResultRepository;
@@ -48,6 +51,7 @@ class KpiCalculatorService
     /** @phpstan-ignore property.onlyWritten */
     private MedicalRecordRepository $medicalRecordRepository;
     private ?LockManager $lockManager;
+    private ?CacheService $cacheService;
 
     public function __construct(
         KpiRepository $kpiRepository,
@@ -56,7 +60,8 @@ class KpiCalculatorService
         InvoiceRepository $invoiceRepository,
         UserRepository $userRepository,
         MedicalRecordRepository $medicalRecordRepository,
-        ?LockManager $lockManager = null
+        ?LockManager $lockManager = null,
+        ?CacheService $cacheService = null
     ) {
         $this->kpiRepository = $kpiRepository;
         $this->kpiResultRepository = $kpiResultRepository;
@@ -65,6 +70,7 @@ class KpiCalculatorService
         $this->userRepository = $userRepository;
         $this->medicalRecordRepository = $medicalRecordRepository;
         $this->lockManager = $lockManager;
+        $this->cacheService = $cacheService;
     }
 
     public function calculateAndStoreAll(?string $forDate = null) : void
@@ -125,7 +131,33 @@ class KpiCalculatorService
         };
     }
 
+    public function invalidateCache(?string $kpiType = null) : void
+    {
+        if (null === $this->cacheService) {
+            return;
+        }
+
+        $tags = null !== $kpiType ? ['kpi_type_' . $kpiType] : [self::CACHE_TAG];
+        $this->cacheService->invalidateTags($tags);
+    }
+
     private function calculateKpiValue(string $type, string $from, string $to) : ?float
+    {
+        if (null !== $this->cacheService) {
+            $cacheKey = sprintf('kpi.value.%s.%s.%s', $type, $from, $to);
+
+            return $this->cacheService->remember(
+                $cacheKey,
+                fn () : ?float => $this->computeKpiValue($type, $from, $to),
+                self::CACHE_TTL,
+                [self::CACHE_TAG, 'kpi_type_' . $type]
+            );
+        }
+
+        return $this->computeKpiValue($type, $from, $to);
+    }
+
+    private function computeKpiValue(string $type, string $from, string $to) : ?float
     {
         return match ($type) {
             'revenue_generated' => $this->invoiceRepository->sumRevenueForPeriod($from, $to),

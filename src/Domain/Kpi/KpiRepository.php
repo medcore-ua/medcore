@@ -24,42 +24,85 @@
 
 namespace App\Domain\Kpi;
 
+use App\Infrastructure\Cache\CacheService;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 class KpiRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public const CACHE_TTL = 600;
+    public const CACHE_TAG = 'kpi_definitions';
+
+    private ?CacheService $cacheService;
+
+    public function __construct(ManagerRegistry $registry, ?CacheService $cacheService = null)
     {
         parent::__construct($registry, KpiDefinition::class);
+        $this->cacheService = $cacheService;
     }
 
     // --- KPI Definitions ---
     public function findAllKpiDefinitions() : array
     {
-        return $this->createQueryBuilder('k')
+        $query = fn () : array => $this->createQueryBuilder('k')
             ->orderBy('k.name', 'ASC')
             ->getQuery()
             ->getArrayResult();
+
+        if (null !== $this->cacheService) {
+            return $this->cacheService->remember(
+                'kpi.definitions.all',
+                $query,
+                self::CACHE_TTL,
+                [self::CACHE_TAG]
+            );
+        }
+
+        return $query();
     }
 
     public function findActiveKpiDefinitions() : array
     {
-        return $this->createQueryBuilder('k')
+        $query = fn () : array => $this->createQueryBuilder('k')
             ->where('k.is_active = 1')
             ->orderBy('k.name', 'ASC')
             ->getQuery()
             ->getArrayResult();
+
+        if (null !== $this->cacheService) {
+            return $this->cacheService->remember(
+                'kpi.definitions.active',
+                $query,
+                self::CACHE_TTL,
+                [self::CACHE_TAG]
+            );
+        }
+
+        return $query();
     }
 
     public function findKpiDefinitionById(int $id) : ?array
     {
-        $result = $this->createQueryBuilder('k')
-            ->where('k.id = :id')
-            ->setParameter('id', $id)
-            ->getQuery()
-            ->getArrayResult();
-        return $result ? $result[0] : null;
+        $query = function () use ($id) : ?array {
+            $result = $this->createQueryBuilder('k')
+                ->where('k.id = :id')
+                ->setParameter('id', $id)
+                ->getQuery()
+                ->getArrayResult();
+
+            return $result ? $result[0] : null;
+        };
+
+        if (null !== $this->cacheService) {
+            return $this->cacheService->remember(
+                'kpi.definition.' . $id,
+                $query,
+                self::CACHE_TTL,
+                [self::CACHE_TAG]
+            );
+        }
+
+        return $query();
     }
 
     public function saveKpiDefinition(array $data) : ?int
@@ -83,6 +126,8 @@ class KpiRepository extends ServiceEntityRepository
 
             $em->persist($kpi);
             $em->flush();
+
+            $this->cacheService?->invalidateTags([self::CACHE_TAG]);
 
             return $kpi->getId();
         } catch (\Exception $e) {
@@ -114,6 +159,8 @@ class KpiRepository extends ServiceEntityRepository
             $kpi->setPeriod($data['period'] ?? 'day');
 
             $em->flush();
+            $this->cacheService?->invalidateTags([self::CACHE_TAG]);
+
             return true;
         } catch (\Exception $e) {
             return false;
@@ -131,6 +178,8 @@ class KpiRepository extends ServiceEntityRepository
 
             $em->remove($kpi);
             $em->flush();
+            $this->cacheService?->invalidateTags([self::CACHE_TAG]);
+
             return true;
         } catch (\Exception $e) {
             return false;
