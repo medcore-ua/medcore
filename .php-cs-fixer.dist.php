@@ -4,7 +4,7 @@ use PhpCsFixer\Config;
 use PhpCsFixer\Finder;
 
 $finder = Finder::create()
-    ->in([__DIR__ . '/src', __DIR__ . '/tests'])
+    ->in([__DIR__ . '/migrations', __DIR__ . '/src', __DIR__ . '/tests'])
     ->name('*.php');
 
 return (new Config())
