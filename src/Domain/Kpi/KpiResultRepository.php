@@ -24,14 +24,21 @@
 
 namespace App\Domain\Kpi;
 
+use App\Infrastructure\Cache\CacheService;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 class KpiResultRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    public const CACHE_TTL = 300;
+    public const CACHE_TAG = 'kpi_results';
+
+    private ?CacheService $cacheService;
+
+    public function __construct(ManagerRegistry $registry, ?CacheService $cacheService = null)
     {
         parent::__construct($registry, KpiResult::class);
+        $this->cacheService = $cacheService;
     }
 
     public function save(array $data) : ?int
@@ -60,6 +67,8 @@ class KpiResultRepository extends ServiceEntityRepository
 
             $em->persist($kpiResult);
             $em->flush();
+
+            $this->cacheService?->invalidateTags([self::CACHE_TAG]);
 
             return $kpiResult->getId();
         } catch (\Exception $e) {
@@ -122,30 +131,44 @@ class KpiResultRepository extends ServiceEntityRepository
 
     public function findLatestResult(int $kpiId, string $periodType) : ?array
     {
-        $qb = $this->createQueryBuilder('kr');
-        $qb->where('kr.kpi_id = :kpi_id')
-           ->setParameter('kpi_id', $kpiId);
+        $query = function () use ($kpiId, $periodType) : ?array {
+            $qb = $this->createQueryBuilder('kr');
+            $qb->where('kr.kpi_id = :kpi_id')
+               ->setParameter('kpi_id', $kpiId);
 
-        switch ($periodType) {
-            case 'day':
-                $qb->andWhere('kr.period_start = kr.period_end');
-                break;
-            case 'week':
-                $qb->andWhere('DATE_DIFF(kr.period_end, kr.period_start) = 6');
-                break;
-            case 'month':
-                $qb->andWhere('DATE_DIFF(kr.period_end, kr.period_start) = 29');
-                break;
-            default:
-                break;
+            switch ($periodType) {
+                case 'day':
+                    $qb->andWhere('kr.period_start = kr.period_end');
+                    break;
+                case 'week':
+                    $qb->andWhere('DATE_DIFF(kr.period_end, kr.period_start) = 6');
+                    break;
+                case 'month':
+                    $qb->andWhere('DATE_DIFF(kr.period_end, kr.period_start) = 29');
+                    break;
+                default:
+                    break;
+            }
+
+            $qb->orderBy('kr.period_end', 'DESC')
+               ->addOrderBy('kr.id', 'DESC')
+               ->setMaxResults(1);
+
+            $result = $qb->getQuery()->getArrayResult();
+
+            return $result ? $result[0] : null;
+        };
+
+        if (null !== $this->cacheService) {
+            return $this->cacheService->remember(
+                sprintf('kpi.results.latest.%d.%s', $kpiId, $periodType),
+                $query,
+                self::CACHE_TTL,
+                [self::CACHE_TAG]
+            );
         }
 
-        $qb->orderBy('kr.period_end', 'DESC')
-           ->addOrderBy('kr.id', 'DESC')
-           ->setMaxResults(1);
-
-        $result = $qb->getQuery()->getArrayResult();
-        return $result ? $result[0] : null;
+        return $query();
     }
 
     public function findResultForPreviousPeriod(int $kpiId, string $currentPeriodEnd, string $periodType = 'day') : ?array
