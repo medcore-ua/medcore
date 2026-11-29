@@ -18,6 +18,7 @@ parameters:
     env(MESSENGER_FAILED_TRANSPORT_DSN): 'doctrine://default?queue_name=failed&auto_setup=0'
     env(MAILER_DSN): 'smtp://localhost:1025'
     env(MAIL_FROM): 'no-reply@medcore.pp.ua'
+    env(LOCK_DSN): 'flock'
 
 services:
     # default configuration for services in *this* file

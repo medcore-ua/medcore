@@ -57,7 +57,8 @@
         "symfony/flex": "^2.11",
         "symfony/messenger": "^7.4",
         "symfony/doctrine-messenger": "^7.4",
-        "symfony/mailer": "^7.4"
+        "symfony/mailer": "^7.4",
+        "symfony/lock": "^7.4"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.1",

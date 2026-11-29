@@ -25,6 +25,7 @@
 namespace App\Command;
 
 use App\Domain\Dashboard\KpiCalculatorService;
+use App\Infrastructure\Lock\LockAcquisitionException;
 use App\Message\CalculateKpis;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -70,7 +71,15 @@ class CalculateKpisCommand extends Command
         }
 
         $output->writeln("Running KPI calculation for date: " . ($dateArg ?: 'today'));
-        $this->kpiCalculatorService->calculateAndStoreAll($dateArg);
+
+        try {
+            $this->kpiCalculatorService->calculateAndStoreAll($dateArg);
+        } catch (LockAcquisitionException $e) {
+            $output->writeln("KPI calculation is already in progress for date: " . ($dateArg ?: 'today'));
+
+            return Command::FAILURE;
+        }
+
         $output->writeln("Done.");
         $output->writeln("KPI calculations completed.");
 
