@@ -11,6 +11,7 @@
     </testsuites>
     <source>
         <include>
+            <directory suffix=".php">migrations</directory>
             <directory suffix=".php">src</directory>
         </include>
     </source>

@@ -9,7 +9,7 @@ return [
         'execution_time_column_name' => 'execution_time',
     ],
     'migrations_paths' => [
-        'App\Migrations' => './src/Migrations',
+        'DoctrineMigrations' => __DIR__ . '/migrations',
     ],
     'all_or_nothing' => true,
     'transactional' => true,
