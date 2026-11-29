@@ -30,6 +30,7 @@ use App\Domain\User\RoleRepository;
 use App\Domain\User\UserRepository;
 use App\Event\UserLoggedInEvent;
 use App\Event\UserLoggedOutEvent;
+use App\Infrastructure\RateLimiter\RoleEndpointRateLimitResolver;
 use App\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -51,6 +52,7 @@ class AuthController extends AbstractController
     private Validator $validator;
     private EventDispatcherInterface $eventDispatcher;
     private TokenStorageInterface $tokenStorage;
+    private ?RoleEndpointRateLimitResolver $rateLimitResolver;
 
     public function __construct(
         UserRepository $userRepository,
@@ -61,7 +63,8 @@ class AuthController extends AbstractController
         OAuthController $oauthController,
         Validator $validator,
         EventDispatcherInterface $eventDispatcher,
-        TokenStorageInterface $tokenStorage
+        TokenStorageInterface $tokenStorage,
+        ?RoleEndpointRateLimitResolver $rateLimitResolver = null
     ) {
         $this->userRepository = $userRepository;
         $this->authConfigRepository = $authConfigRepository;
@@ -72,6 +75,7 @@ class AuthController extends AbstractController
         $this->validator = $validator;
         $this->eventDispatcher = $eventDispatcher;
         $this->tokenStorage = $tokenStorage;
+        $this->rateLimitResolver = $rateLimitResolver;
     }
 
     #[Route('/login', name: 'login_form', methods: ['GET'])]
@@ -119,6 +123,8 @@ class AuthController extends AbstractController
         $role = $user ? $this->roleRepository->findById((int)$user['role_id']) : null;
 
         if ($user && password_verify($password, $user['password_hash'])) {
+            $this->rateLimitResolver?->resolveLimiter($request)?->reset();
+
             /** @var \App\Domain\User\User|null $userEntity */
             $userEntity = $this->userRepository->find((int) $user['id']);
 
