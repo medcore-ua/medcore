@@ -1,0 +1,30 @@
+framework:
+    messenger:
+        # Messages that exhausted all retries are moved here and can be
+        # inspected / retried with `messenger:failed:*` commands.
+        failure_transport: failed
+
+        transports:
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options:
+                    queue_name: default
+                retry_strategy:
+                    max_retries: 3
+                    # 1s, 2s, 4s between attempts
+                    delay: 1000
+                    multiplier: 2
+                    max_delay: 0
+            failed:
+                dsn: '%env(MESSENGER_FAILED_TRANSPORT_DSN)%'
+
+        routing:
+            'App\Message\SendEmailNotification': async
+            'App\Message\CalculateKpis': async
+
+when@test:
+    framework:
+        messenger:
+            transports:
+                async: 'in-memory://'
+                failed: 'in-memory://'
