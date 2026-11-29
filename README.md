@@ -62,6 +62,8 @@ A robust, three-tier healthcare information system designed to automate key work
    - Specify the connection parameters for your database.
 
 4. **Run migrations and create the admin account:**
+   For an existing database with `App\Migrations` history, complete the [one-time namespace upgrade](docs/deployment.md#one-time-upgrade-for-existing-migration-history) first.
+
    ```bash
    php bin/console doctrine:migrations:migrate
    php bin/console app:install
