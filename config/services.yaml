@@ -19,6 +19,8 @@ parameters:
     env(MAILER_DSN): 'smtp://localhost:1025'
     env(MAIL_FROM): 'no-reply@medcore.pp.ua'
     env(LOCK_DSN): 'flock'
+    env(CACHE_BACKEND): 'filesystem'
+    env(CACHE_REDIS_DSN): 'redis://localhost:6379'
 
 services:
     # default configuration for services in *this* file
