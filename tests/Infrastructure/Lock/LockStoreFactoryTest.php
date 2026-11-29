@@ -78,7 +78,7 @@ namespace App\Tests\Infrastructure\Lock {
             $store = LockStoreFactory::createRedisStore(new Client());
             $this->assertInstanceOf(RedisStore::class, $store);
 
-            $dsnStore = LockStoreFactory::createFromDsn('redis://localhost:6379');
+            $dsnStore = LockStoreFactory::createFromDsn('redis://localhost:6379?class=' . rawurlencode(Client::class));
             $this->assertInstanceOf(RedisStore::class, $dsnStore);
         }
     }

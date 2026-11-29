@@ -86,7 +86,12 @@ namespace App\Tests\Infrastructure\Cache {
             $plainRedis = CacheAdapterFactory::createRedisAdapter(new Client(), 'test_ns', 60, false);
             $this->assertInstanceOf(RedisAdapter::class, $plainRedis);
 
-            $tagAwareRedis = CacheAdapterFactory::createFromDsn('redis://localhost:6379', 'test_ns', 60, true);
+            $tagAwareRedis = CacheAdapterFactory::createFromDsn(
+                'redis://localhost:6379?class=' . rawurlencode(Client::class),
+                'test_ns',
+                60,
+                true
+            );
             $this->assertInstanceOf(TagAwareAdapterInterface::class, $tagAwareRedis);
         }
 
