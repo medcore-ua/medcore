@@ -24,10 +24,57 @@
 
 namespace App\Infrastructure\Export;
 
+use App\Infrastructure\Serializer\Normalizer\AppointmentNormalizer;
+use App\Infrastructure\Serializer\Normalizer\PatientNormalizer;
+use Symfony\Component\Serializer\Encoder\JsonEncode;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Mapping\Factory\ClassMetadataFactory;
+use Symfony\Component\Serializer\Mapping\Loader\AttributeLoader;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
+use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
+use Symfony\Component\Serializer\Serializer;
+use Symfony\Component\Serializer\SerializerInterface;
+
 class JsonExporter
 {
-    public function generate(array $data) : string
+    private SerializerInterface $serializer;
+
+    public function __construct(?SerializerInterface $serializer = null)
     {
-        return json_encode($data, JSON_PRETTY_PRINT);
+        $this->serializer = $serializer ?? self::createDefaultSerializer();
+    }
+
+    /**
+     * @param array<mixed>|object $data
+     * @param string[] $groups
+     */
+    public function generate(array|object $data, array $groups = []) : string
+    {
+        $context = [
+            JsonEncode::OPTIONS => JSON_PRETTY_PRINT,
+        ];
+
+        if ([] !== $groups) {
+            $context['groups'] = $groups;
+        }
+
+        return $this->serializer->serialize($data, JsonEncoder::FORMAT, $context);
+    }
+
+    public static function createDefaultSerializer() : SerializerInterface
+    {
+        $classMetadataFactory = new ClassMetadataFactory(new AttributeLoader());
+
+        return new Serializer(
+            [
+                new PatientNormalizer(),
+                new AppointmentNormalizer(),
+                new DateTimeNormalizer(),
+                new ObjectNormalizer($classMetadataFactory),
+            ],
+            [
+                new JsonEncoder(),
+            ]
+        );
     }
 }
