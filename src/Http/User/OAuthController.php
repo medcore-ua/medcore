@@ -58,7 +58,7 @@ class OAuthController extends AbstractController
         $this->tokenStorage = $tokenStorage;
     }
 
-    public function redirectToProvider(string $provider, Request $request = null) : Response
+    public function redirectToProvider(string $provider, ?Request $request = null) : Response
     {
         $request ??= \Symfony\Component\HttpFoundation\Request::createFromGlobals();
         $providerConfig = $this->authConfigRepository->findByProvider($provider);
