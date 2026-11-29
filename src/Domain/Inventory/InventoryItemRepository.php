@@ -25,17 +25,28 @@
 namespace App\Domain\Inventory;
 
 use App\Domain\Billing\InvoiceRepository;
+use App\Infrastructure\Lock\LockAcquisitionException;
+use App\Infrastructure\Lock\LockManager;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 class InventoryItemRepository extends ServiceEntityRepository
 {
-    private InvoiceRepository $invoiceRepository;
+    public const LOCK_TTL = 15.0;
+    public const LOCK_MAX_RETRIES = 3;
+    public const LOCK_RETRY_DELAY_MS = 50;
 
-    public function __construct(ManagerRegistry $registry, InvoiceRepository $invoiceRepository)
-    {
+    private InvoiceRepository $invoiceRepository;
+    private ?LockManager $lockManager;
+
+    public function __construct(
+        ManagerRegistry $registry,
+        InvoiceRepository $invoiceRepository,
+        ?LockManager $lockManager = null
+    ) {
         parent::__construct($registry, InventoryItem::class);
         $this->invoiceRepository = $invoiceRepository;
+        $this->lockManager = $lockManager;
     }
 
     public function findAll(string $searchTerm = '') : array
@@ -81,55 +92,57 @@ class InventoryItemRepository extends ServiceEntityRepository
 
     public function save(array $data, ?int $userId = null) : bool
     {
-        $em = $this->getEntityManager();
-        $em->beginTransaction();
-        try {
-            $item = new InventoryItem();
-            $item->setName($data['name']);
-            if (isset($data['description'])) {
-                $item->setDescription($data['description']);
-            }
-            if (isset($data['inn'])) {
-                $item->setInn($data['inn']);
-            }
-            if (isset($data['batch_number'])) {
-                $item->setBatchNumber($data['batch_number']);
-            }
-            if (! empty($data['expiry_date'])) {
-                $item->setExpiryDate(new \DateTime($data['expiry_date']));
-            }
-            if (isset($data['supplier'])) {
-                $item->setSupplier($data['supplier']);
-            }
-            $item->setCost((string)($data['cost'] ?? 0.00));
-            $item->setQuantity((int)($data['quantity'] ?? 0));
-            $item->setMinStockLevel((int)($data['min_stock_level'] ?? 0));
-            $item->setMaxStockLevel((int)($data['max_stock_level'] ?? 0));
-            if (isset($data['location'])) {
-                $item->setLocation($data['location']);
-            }
+        return $this->withLock('inventory_item_create', function () use ($data, $userId) : bool {
+            $em = $this->getEntityManager();
+            $em->beginTransaction();
+            try {
+                $item = new InventoryItem();
+                $item->setName($data['name']);
+                if (isset($data['description'])) {
+                    $item->setDescription($data['description']);
+                }
+                if (isset($data['inn'])) {
+                    $item->setInn($data['inn']);
+                }
+                if (isset($data['batch_number'])) {
+                    $item->setBatchNumber($data['batch_number']);
+                }
+                if (! empty($data['expiry_date'])) {
+                    $item->setExpiryDate(new \DateTime($data['expiry_date']));
+                }
+                if (isset($data['supplier'])) {
+                    $item->setSupplier($data['supplier']);
+                }
+                $item->setCost((string)($data['cost'] ?? 0.00));
+                $item->setQuantity((int)($data['quantity'] ?? 0));
+                $item->setMinStockLevel((int)($data['min_stock_level'] ?? 0));
+                $item->setMaxStockLevel((int)($data['max_stock_level'] ?? 0));
+                if (isset($data['location'])) {
+                    $item->setLocation($data['location']);
+                }
 
-            $em->persist($item);
-            $em->flush();
+                $em->persist($item);
+                $em->flush();
 
-            $itemId = $item->getId();
-            if (($data['quantity'] ?? 0) > 0) {
-                $this->logMovement(
-                    $itemId,
-                    $userId,
-                    'in',
-                    $data['quantity'],
-                    $data['quantity'],
-                    'Початковий запас',
-                    (float)($data['cost'] ?? 0.00)
-                );
+                $itemId = $item->getId();
+                if (($data['quantity'] ?? 0) > 0) {
+                    $this->logMovement(
+                        $itemId,
+                        $userId,
+                        'in',
+                        $data['quantity'],
+                        $data['quantity'],
+                        'Початковий запас',
+                        (float)($data['cost'] ?? 0.00)
+                    );
+                }
+                $em->commit();
+                return true;
+            } catch (\Exception $e) {
+                $em->rollBack();
+                return false;
             }
-            $em->commit();
-            return true;
-        } catch (\Exception $e) {
-            $em->rollBack();
-            return false;
-        }
+        });
     }
 
     public function findById(int $id) : ?array
@@ -144,69 +157,71 @@ class InventoryItemRepository extends ServiceEntityRepository
 
     public function update(int $id, array $data, ?int $userId = null) : bool
     {
-        $em = $this->getEntityManager();
-        $em->beginTransaction();
-        try {
-            $item = $this->find($id);
-            if (! $item) {
+        return $this->withLock('inventory_item_' . $id, function () use ($id, $data, $userId) : bool {
+            $em = $this->getEntityManager();
+            $em->beginTransaction();
+            try {
+                $item = $this->find($id);
+                if (! $item) {
+                    $em->rollBack();
+                    return false;
+                }
+                $oldQuantity = $item->getQuantity();
+                $newQuantity = $data['quantity'] ?? $oldQuantity;
+                $oldCost = (float)$item->getCost();
+                $newCost = (float)($data['cost'] ?? $oldCost);
+
+                $item->setName($data['name']);
+                if (array_key_exists('description', $data)) {
+                    $item->setDescription($data['description']);
+                }
+                if (array_key_exists('inn', $data)) {
+                    $item->setInn($data['inn']);
+                }
+                if (array_key_exists('batch_number', $data)) {
+                    $item->setBatchNumber($data['batch_number']);
+                }
+                if (array_key_exists('expiry_date', $data)) {
+                    $item->setExpiryDate($data['expiry_date'] ? new \DateTime($data['expiry_date']) : null);
+                }
+                if (array_key_exists('supplier', $data)) {
+                    $item->setSupplier($data['supplier']);
+                }
+                $item->setCost((string)$newCost);
+                $item->setQuantity((int)$newQuantity);
+                if (array_key_exists('min_stock_level', $data)) {
+                    $item->setMinStockLevel((int)$data['min_stock_level']);
+                }
+                if (array_key_exists('max_stock_level', $data)) {
+                    $item->setMaxStockLevel((int)$data['max_stock_level']);
+                }
+                if (array_key_exists('location', $data)) {
+                    $item->setLocation($data['location']);
+                }
+
+                $em->flush();
+
+                if ($newQuantity !== $oldQuantity) {
+                    $movementType = $newQuantity > $oldQuantity ? 'in' : 'out';
+                    $quantityChange = abs($newQuantity - $oldQuantity);
+                    $reason = $data['movement_reason'] ?? 'Оновлення позиції';
+                    $this->logMovement(
+                        $id,
+                        $userId,
+                        $movementType,
+                        $quantityChange,
+                        $newQuantity,
+                        $reason,
+                        $newCost
+                    );
+                }
+                $em->commit();
+                return true;
+            } catch (\Exception $e) {
                 $em->rollBack();
                 return false;
             }
-            $oldQuantity = $item->getQuantity();
-            $newQuantity = $data['quantity'] ?? $oldQuantity;
-            $oldCost = (float)$item->getCost();
-            $newCost = (float)($data['cost'] ?? $oldCost);
-
-            $item->setName($data['name']);
-            if (array_key_exists('description', $data)) {
-                $item->setDescription($data['description']);
-            }
-            if (array_key_exists('inn', $data)) {
-                $item->setInn($data['inn']);
-            }
-            if (array_key_exists('batch_number', $data)) {
-                $item->setBatchNumber($data['batch_number']);
-            }
-            if (array_key_exists('expiry_date', $data)) {
-                $item->setExpiryDate($data['expiry_date'] ? new \DateTime($data['expiry_date']) : null);
-            }
-            if (array_key_exists('supplier', $data)) {
-                $item->setSupplier($data['supplier']);
-            }
-            $item->setCost((string)$newCost);
-            $item->setQuantity((int)$newQuantity);
-            if (array_key_exists('min_stock_level', $data)) {
-                $item->setMinStockLevel((int)$data['min_stock_level']);
-            }
-            if (array_key_exists('max_stock_level', $data)) {
-                $item->setMaxStockLevel((int)$data['max_stock_level']);
-            }
-            if (array_key_exists('location', $data)) {
-                $item->setLocation($data['location']);
-            }
-
-            $em->flush();
-
-            if ($newQuantity !== $oldQuantity) {
-                $movementType = $newQuantity > $oldQuantity ? 'in' : 'out';
-                $quantityChange = abs($newQuantity - $oldQuantity);
-                $reason = $data['movement_reason'] ?? 'Оновлення позиції';
-                $this->logMovement(
-                    $id,
-                    $userId,
-                    $movementType,
-                    $quantityChange,
-                    $newQuantity,
-                    $reason,
-                    $newCost
-                );
-            }
-            $em->commit();
-            return true;
-        } catch (\Exception $e) {
-            $em->rollBack();
-            return false;
-        }
+        });
     }
 
     private function logMovement(
@@ -295,25 +310,49 @@ class InventoryItemRepository extends ServiceEntityRepository
 
     public function decreaseQuantity(int $itemId, int $quantity, ?int $userId = null, string $reason = 'Виконання рецепту') : bool
     {
-        $em = $this->getEntityManager();
-        $em->beginTransaction();
-        try {
-            $item = $this->find($itemId);
-            if (! $item || $item->getQuantity() < $quantity) {
+        return $this->withLock('inventory_item_' . $itemId, function () use ($itemId, $quantity, $userId, $reason) : bool {
+            $em = $this->getEntityManager();
+            $em->beginTransaction();
+            try {
+                $item = $this->find($itemId);
+                if (! $item || $item->getQuantity() < $quantity) {
+                    $em->rollBack();
+                    return false;
+                }
+
+                $newQuantity = $item->getQuantity() - $quantity;
+                $item->setQuantity($newQuantity);
+                $em->flush();
+
+                $this->logMovement($itemId, $userId, 'out', $quantity, $newQuantity, $reason, (float)$item->getCost());
+
+                $em->commit();
+                return true;
+            } catch (\Exception $e) {
                 $em->rollBack();
                 return false;
             }
+        });
+    }
 
-            $newQuantity = $item->getQuantity() - $quantity;
-            $item->setQuantity($newQuantity);
-            $em->flush();
+    /**
+     * @param callable(): bool $operation
+     */
+    private function withLock(string $resource, callable $operation) : bool
+    {
+        if (null === $this->lockManager) {
+            return $operation();
+        }
 
-            $this->logMovement($itemId, $userId, 'out', $quantity, $newQuantity, $reason, (float)$item->getCost());
-
-            $em->commit();
-            return true;
-        } catch (\Exception $e) {
-            $em->rollBack();
+        try {
+            return $this->lockManager->run(
+                $resource,
+                $operation,
+                self::LOCK_TTL,
+                self::LOCK_MAX_RETRIES,
+                self::LOCK_RETRY_DELAY_MS
+            );
+        } catch (LockAcquisitionException $e) {
             return false;
         }
     }
