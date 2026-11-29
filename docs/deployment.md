@@ -136,3 +136,22 @@ When deploying updates in the future, follow this sequence:
 2. `composer install --no-dev --optimize-autoloader`
 3. `php bin/console doctrine:migrations:migrate --no-interaction`
 4. `php bin/console cache:clear`
+
+## 9. Message Queue Worker
+
+Emails and KPI calculations are processed asynchronously by Symfony Messenger. Messages are stored in the `messenger_messages` table (created by the Doctrine migrations), so a worker must be running for them to be delivered.
+
+Configure the mailer and queue in `.env` (see `.env.example`): `MAILER_DSN`, `MAIL_FROM`, `MESSENGER_TRANSPORT_DSN` and `MESSENGER_FAILED_TRANSPORT_DSN`.
+
+Run the worker (use a process manager such as systemd or Supervisor in production and restart it after each deployment):
+```bash
+php bin/console messenger:consume async --time-limit=3600 --memory-limit=128M
+```
+
+Failed messages are retried 3 times (after 1s, 2s and 4s) and then moved to the `failed` transport:
+```bash
+php bin/console messenger:failed:show
+php bin/console messenger:failed:retry
+```
+
+When deploying updates, also run `php bin/console messenger:stop-workers` so workers pick up the new code.

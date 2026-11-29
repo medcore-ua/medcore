@@ -25,21 +25,28 @@
 namespace App\Command;
 
 use App\Domain\Dashboard\KpiCalculatorService;
+use App\Message\CalculateKpis;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 class CalculateKpisCommand extends Command
 {
     protected static $defaultName = 'kpis:calculate';
 
     private KpiCalculatorService $kpiCalculatorService;
+    private ?MessageBusInterface $messageBus;
 
-    public function __construct(KpiCalculatorService $kpiCalculatorService)
-    {
+    public function __construct(
+        KpiCalculatorService $kpiCalculatorService,
+        ?MessageBusInterface $messageBus = null
+    ) {
         parent::__construct();
         $this->kpiCalculatorService = $kpiCalculatorService;
+        $this->messageBus = $messageBus;
     }
 
     protected function configure() : void
@@ -47,12 +54,20 @@ class CalculateKpisCommand extends Command
         $this
             ->setName('kpis:calculate')
             ->setDescription('Calculate and store KPIs for the clinic management platform')
-            ->addArgument('date', InputArgument::OPTIONAL, 'Date for KPI calculation (YYYY-MM-DD), defaults to today');
+            ->addArgument('date', InputArgument::OPTIONAL, 'Date for KPI calculation (YYYY-MM-DD), defaults to today')
+            ->addOption('async', null, InputOption::VALUE_NONE, 'Queue KPI calculation via the message bus');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output) : int
     {
         $dateArg = $input->getArgument('date');
+
+        if ($input->getOption('async') && null !== $this->messageBus) {
+            $this->messageBus->dispatch(new CalculateKpis($dateArg));
+            $output->writeln("Queued KPI calculation for date: " . ($dateArg ?: 'today'));
+
+            return Command::SUCCESS;
+        }
 
         $output->writeln("Running KPI calculation for date: " . ($dateArg ?: 'today'));
         $this->kpiCalculatorService->calculateAndStoreAll($dateArg);

@@ -25,10 +25,16 @@
 namespace App\Event\Listener;
 
 use App\Event\NotificationRequestedEvent;
+use App\Message\SendEmailNotification;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 class EmailNotifier implements EventSubscriberInterface
 {
+    public function __construct(private readonly MessageBusInterface $messageBus)
+    {
+    }
+
     public static function getSubscribedEvents() : array
     {
         return [
@@ -38,14 +44,13 @@ class EmailNotifier implements EventSubscriberInterface
 
     public function onNotificationRequested(NotificationRequestedEvent $event) : void
     {
-        // Send email
-        $type = $event->type;
-        $recipient = $event->recipient;
-        $message = $event->message;
-
-        if ('email' === $type) {
-            // Use mail() or a service to send email
-            mail($recipient, 'Notification', $message);
+        if ('email' === $event->type) {
+            // Delivery happens asynchronously in the messenger worker.
+            $this->messageBus->dispatch(new SendEmailNotification(
+                $event->recipient,
+                'Notification',
+                $event->message
+            ));
         }
     }
 }

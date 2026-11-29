@@ -13,6 +13,12 @@ parameters:
     user.features.oauth: true
     user.features.profile_photo: true
 
+    # Defaults for the async message bus and mailer; override them in .env.local.
+    env(MESSENGER_TRANSPORT_DSN): 'doctrine://default?auto_setup=0'
+    env(MESSENGER_FAILED_TRANSPORT_DSN): 'doctrine://default?queue_name=failed&auto_setup=0'
+    env(MAILER_DSN): 'smtp://localhost:1025'
+    env(MAIL_FROM): 'no-reply@medcore.pp.ua'
+
 services:
     # default configuration for services in *this* file
     _defaults:
@@ -29,5 +35,6 @@ services:
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/Kernel.php'
+            - '../src/Message/'
             - '../src/Module/*/templates/'
             - '../src/Module/*/translations/'
