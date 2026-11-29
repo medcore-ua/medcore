@@ -98,7 +98,6 @@ namespace App\Tests\Shared\Service {
                 $persisted[] = $entity;
                 if ($entity instanceof Attachment) {
                     $ref = new \ReflectionProperty(Attachment::class, 'id');
-                    $ref->setAccessible(true);
                     $ref->setValue($entity, 42);
                 }
             });
