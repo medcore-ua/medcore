@@ -4,6 +4,7 @@ namespace App\Tests\Command;
 
 use App\Command\CalculateKpisCommand;
 use App\Domain\Dashboard\KpiCalculatorService;
+use App\Infrastructure\Lock\LockAcquisitionException;
 use App\Message\CalculateKpis;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
@@ -49,5 +50,23 @@ class CalculateKpisCommandTest extends TestCase
 
         $this->assertSame(Command::SUCCESS, $status);
         $this->assertStringContainsString('Queued KPI calculation for date: 2026-11-28', $tester->getDisplay());
+    }
+
+    public function testReturnsFailureWhenCalculationLockIsHeld() : void
+    {
+        $service = $this->createMock(KpiCalculatorService::class);
+        $service->expects($this->once())
+            ->method('calculateAndStoreAll')
+            ->with('2026-11-28')
+            ->willThrowException(new LockAcquisitionException('Locked'));
+
+        $tester = new CommandTester(new CalculateKpisCommand($service));
+        $status = $tester->execute(['date' => '2026-11-28']);
+
+        $this->assertSame(Command::FAILURE, $status);
+        $this->assertStringContainsString(
+            'KPI calculation is already in progress for date: 2026-11-28',
+            $tester->getDisplay()
+        );
     }
 }
