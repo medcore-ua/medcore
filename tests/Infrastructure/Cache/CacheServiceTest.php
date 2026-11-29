@@ -83,5 +83,10 @@ class CacheServiceTest extends TestCase
         $this->assertTrue($service->invalidateTags(['kpi_calculations']));
         $this->assertNull($service->get('kpi.appointments'));
         $this->assertSame(['id' => 1], $service->get('user.profile.1'));
+
+        $this->assertTrue($service->deleteMultiple([]));
+        $this->assertTrue($service->invalidateTags([]));
+        $this->assertTrue($service->clear());
+        $this->assertNull($service->get('user.profile.1'));
     }
 }

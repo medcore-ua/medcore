@@ -82,5 +82,52 @@ class KpiCalculatorServiceCacheTest extends TestCase
             [1, 18900.0],
             [2, 15.0],
         ], $savedValues);
+
+        // Invalidate all KPI cache tags
+        $service->invalidateCache();
+    }
+
+    public function testCalculateAndStoreAllWithoutLockOrCacheAndSkipsNullValues() : void
+    {
+        $kpiRepository = $this->createMock(KpiRepository::class);
+        $kpiRepository->method('findActiveKpiDefinitions')
+            ->willReturn([
+                [
+                    'id' => 10,
+                    'kpi_type' => 'unknown_kpi_type',
+                    'period' => 'day',
+                ],
+                [
+                    'id' => 11,
+                    'kpi_type' => 'doctor_utilization',
+                    'period' => 'week',
+                ],
+                [
+                    'id' => 12,
+                    'kpi_type' => 'readmission_rate',
+                    'period' => 'month',
+                ],
+            ]);
+
+        $appointmentRepository = $this->createMock(AppointmentRepository::class);
+        $appointmentRepository->method('sumBookedHoursByRange')->willReturn(40.0);
+        $appointmentRepository->method('countDistinctDoctorsByRange')->willReturn(1);
+        $appointmentRepository->method('countDistinctPatientsByRange')->willReturn(20);
+        $appointmentRepository->method('countReadmittedPatients')->willReturn(2);
+
+        $kpiResultRepository = $this->createMock(KpiResultRepository::class);
+        $kpiResultRepository->expects($this->exactly(2))->method('save');
+
+        $service = new KpiCalculatorService(
+            $kpiRepository,
+            $kpiResultRepository,
+            $appointmentRepository,
+            $this->createMock(InvoiceRepository::class),
+            $this->createMock(UserRepository::class),
+            $this->createMock(MedicalRecordRepository::class)
+        );
+
+        $service->invalidateCache();
+        $service->calculateAndStoreAll('2026-11-28');
     }
 }

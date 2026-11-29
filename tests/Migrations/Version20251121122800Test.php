@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Tests\Migrations;
+
+use App\Migrations\Version20251121122800;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Schema\Schema;
+use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
+
+class Version20251121122800Test extends TestCase
+{
+    public function testUpAndDown() : void
+    {
+        $migration = new Version20251121122800(
+            $this->createMock(Connection::class),
+            new NullLogger()
+        );
+
+        $this->assertSame('create_service_bundles_table', $migration->getDescription());
+
+        $schema = new Schema();
+
+        $migration->up($schema);
+        $this->assertTrue($schema->hasTable('service_bundles'));
+
+        $migration->down($schema);
+        $this->assertFalse($schema->hasTable('service_bundles'));
+    }
+}
