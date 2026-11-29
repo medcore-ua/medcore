@@ -1,0 +1,60 @@
+framework:
+    workflows:
+        patient_treatment:
+            type: 'state_machine'
+            audit_trail:
+                enabled: true
+            marking_store:
+                type: 'method'
+                property: 'status'
+            supports:
+                - App\Domain\Patient\Patient
+            initial_marking: 'new'
+            places:
+                - 'new'
+                - 'active'
+                - 'discharged'
+                - 'archived'
+            transitions:
+                activate:
+                    from: 'new'
+                    to: 'active'
+                discharge:
+                    from: 'active'
+                    to: 'discharged'
+                readmit:
+                    from: 'discharged'
+                    to: 'active'
+                archive:
+                    from:
+                        - 'new'
+                        - 'discharged'
+                    to: 'archived'
+
+        appointment_approval:
+            type: 'state_machine'
+            audit_trail:
+                enabled: true
+            marking_store:
+                type: 'method'
+                property: 'status'
+            supports:
+                - App\Domain\Appointment\Appointment
+            initial_marking: 'created'
+            places:
+                - 'created'
+                - 'confirmed'
+                - 'completed'
+                - 'cancelled'
+            transitions:
+                confirm:
+                    from: 'created'
+                    to: 'confirmed'
+                complete:
+                    from: 'confirmed'
+                    to: 'completed'
+                cancel:
+                    from:
+                        - 'created'
+                        - 'confirmed'
+                    to: 'cancelled'
