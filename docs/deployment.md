@@ -134,8 +134,20 @@ sudo systemctl reload nginx
 When deploying updates in the future, follow this sequence:
 1. `git pull origin main`
 2. `composer install --no-dev --optimize-autoloader`
-3. `php bin/console doctrine:migrations:migrate --no-interaction`
+3. For existing databases, complete the one-time namespace upgrade below if applicable. Then run `php bin/console doctrine:migrations:migrate --no-interaction`.
 4. `php bin/console cache:clear`
+
+### One-time upgrade for existing migration history
+
+Doctrine identifies executed migrations by their fully qualified class names. When upgrading a database that has run migrations under `App\Migrations`, run the following statement against that database before the first migration command from the new release. Run it while migration jobs are stopped. Fresh databases can proceed directly to the usual migration command.
+
+```sql
+UPDATE doctrine_migration_versions
+SET version = REPLACE(version, SUBSTR(version, 1, LENGTH('App/Migrations')), 'DoctrineMigrations')
+WHERE REPLACE(version, CHAR(92), '/') LIKE 'App/Migrations/Version%';
+```
+
+The update preserves execution timestamps and durations and can be rerun. Check `php bin/console doctrine:migrations:status` before applying pending migrations.
 
 ## 9. Message Queue Worker
 
