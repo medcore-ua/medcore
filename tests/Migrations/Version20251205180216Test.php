@@ -2,7 +2,7 @@
 
 namespace App\Tests\Migrations;
 
-use App\Migrations\Version20251205180216;
+use DoctrineMigrations\Version20251205180216;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Schema;
 use PHPUnit\Framework\TestCase;
