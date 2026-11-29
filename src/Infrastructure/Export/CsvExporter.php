@@ -46,10 +46,10 @@ class CsvExporter
             return '';
         }
 
-        fputcsv($output, $this->headers, $this->delimiter, $this->enclosure);
+        fputcsv($output, $this->headers, $this->delimiter, $this->enclosure, '\\');
 
         foreach ($this->data as $row) {
-            fputcsv($output, $row, $this->delimiter, $this->enclosure);
+            fputcsv($output, $row, $this->delimiter, $this->enclosure, '\\');
         }
 
         rewind($output);
