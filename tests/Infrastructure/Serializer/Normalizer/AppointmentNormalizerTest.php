@@ -77,6 +77,12 @@ class AppointmentNormalizerTest extends TestCase
         $this->assertSame(8, $detailView['waitlist_id']);
         $this->assertSame('EP-900', $detailView['ehealth_episode_id']);
         $this->assertNotNull($detailView['created_at']);
+
+        $unassignedView = $normalizer->normalize(new Appointment(), 'json', []);
+        $this->assertNull($unassignedView['patient_id']);
+        $this->assertNull($unassignedView['patient_name']);
+        $this->assertNull($unassignedView['doctor_id']);
+        $this->assertNull($unassignedView['doctor_name']);
     }
 
     public function testThrowsWhenSubjectIsNotAppointment() : void
