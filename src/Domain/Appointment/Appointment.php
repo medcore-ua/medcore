@@ -28,6 +28,7 @@ use App\Domain\Patient\Patient;
 use App\Domain\User\User;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: AppointmentRepository::class)]
 #[ORM\Table(name: 'appointments')]
@@ -36,41 +37,53 @@ class Appointment
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['appointment:list', 'appointment:detail', 'appointment:calendar'])]
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Patient::class)]
     #[ORM\JoinColumn(name: 'patient_id', referencedColumnName: 'id', nullable: false)]
+    #[Groups(['appointment:list', 'appointment:detail'])]
     private ?Patient $patient = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(name: 'doctor_id', referencedColumnName: 'id', nullable: false)]
+    #[Groups(['appointment:list', 'appointment:detail'])]
     private ?User $doctor = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[Groups(['appointment:list', 'appointment:detail', 'appointment:calendar'])]
     private ?\DateTimeInterface $start_time = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[Groups(['appointment:list', 'appointment:detail', 'appointment:calendar'])]
     private ?\DateTimeInterface $end_time = null;
 
     #[ORM\Column(length: 50, options: ['default' => 'scheduled'])]
+    #[Groups(['appointment:list', 'appointment:detail', 'appointment:calendar'])]
     private string $status = 'scheduled';
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['appointment:detail'])]
     private ?string $notes = null;
 
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
+    #[Groups(['appointment:detail'])]
     private ?int $waitlist_id = null;
 
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
+    #[Groups(['appointment:list', 'appointment:detail', 'appointment:calendar'])]
     private ?int $room_id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['appointment:detail'])]
     private ?string $ehealth_episode_id = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['appointment:detail'])]
     private ?\DateTimeInterface $created_at = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['appointment:detail'])]
     private ?\DateTimeInterface $updated_at = null;
 
     public function getId() : ?int
