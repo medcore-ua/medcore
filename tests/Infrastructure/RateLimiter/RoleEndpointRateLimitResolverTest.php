@@ -28,6 +28,16 @@ class RoleEndpointRateLimitResolverTest extends TestCase
         $this->assertSame(RoleEndpointRateLimitResolver::TIER_LOGIN, $resolver->resolveTier($request));
         $this->assertSame('login:192.168.1.10:doctor@medcore.pp.ua', $resolver->resolveKey($request));
         $this->assertSame(5, $resolver->resolveLimiter($request)?->consume(0)->getLimit());
+
+        $emptyEmailRequest = Request::create(
+            '/login',
+            'POST',
+            [],
+            [],
+            [],
+            ['REMOTE_ADDR' => '192.168.1.10']
+        );
+        $this->assertSame('login:192.168.1.10', $resolver->resolveKey($emptyEmailRequest));
     }
 
     public function testIgnoresGetLoginAndNonApiPages() : void

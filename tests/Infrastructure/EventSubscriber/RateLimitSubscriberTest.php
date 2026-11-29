@@ -70,4 +70,28 @@ class RateLimitSubscriberTest extends TestCase
         $this->assertSame('0', $response->headers->get('X-RateLimit-Remaining'));
         $this->assertTrue($response->headers->has('Retry-After'));
     }
+
+    public function testIgnoresSubRequestsAndUnmatchedRoutes() : void
+    {
+        $resolver = new RoleEndpointRateLimitResolver();
+        $subscriber = new RateLimitSubscriber($resolver, new RateLimitResponseBuilder());
+        $kernel = $this->createMock(HttpKernelInterface::class);
+
+        $subRequest = Request::create('/api/calendar/rooms', 'GET');
+        $subRequestEvent = new RequestEvent($kernel, $subRequest, HttpKernelInterface::SUB_REQUEST);
+        $subscriber->onKernelRequest($subRequestEvent);
+        $this->assertFalse($subRequestEvent->hasResponse());
+        $this->assertFalse($subRequest->attributes->has(RateLimitSubscriber::RATE_LIMIT_ATTRIBUTE));
+
+        $subResponse = new Response('ok');
+        $subResponseEvent = new ResponseEvent($kernel, $subRequest, HttpKernelInterface::SUB_REQUEST, $subResponse);
+        $subscriber->onKernelResponse($subResponseEvent);
+        $this->assertFalse($subResponse->headers->has('X-RateLimit-Limit'));
+
+        $unmatchedRequest = Request::create('/dashboard', 'GET');
+        $unmatchedEvent = new RequestEvent($kernel, $unmatchedRequest, HttpKernelInterface::MAIN_REQUEST);
+        $subscriber->onKernelRequest($unmatchedEvent);
+        $this->assertFalse($unmatchedEvent->hasResponse());
+        $this->assertFalse($unmatchedRequest->attributes->has(RateLimitSubscriber::RATE_LIMIT_ATTRIBUTE));
+    }
 }
