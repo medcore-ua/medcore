@@ -8,10 +8,12 @@ use App\Domain\User\UserRepository;
 use App\Http\User\OAuthController;
 use PHPUnit\Framework\Attributes\BackupGlobals;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 class OAuthControllerTest extends TestCase
@@ -32,6 +34,11 @@ class OAuthControllerTest extends TestCase
             $this->createStub(UserOAuthIdentityRepository::class),
             $this->createStub(TokenStorageInterface::class)
         );
+        $router = $this->createStub(UrlGeneratorInterface::class);
+        $router->method('generate')->willReturn('/oauth/callback/github');
+        $container = new Container();
+        $container->set('router', $router);
+        $controller->setContainer($container);
         $request = new Request();
         $session = new Session(new MockArraySessionStorage());
         $request->setSession($session);

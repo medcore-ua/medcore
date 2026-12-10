@@ -194,20 +194,20 @@ class OAuthController extends AbstractController
                 return new Google([
                     'clientId'     => $config['client_id'],
                     'clientSecret' => $config['client_secret'],
-                    'redirectUri'  => $_ENV['APP_BASE_URL'] . '/oauth/callback/google',
+                    'redirectUri'  => $_ENV['APP_BASE_URL'] . $this->generateUrl('oauth_callback', ['provider' => 'google']),
                 ]);
             case 'facebook':
                 return new Facebook([
                     'clientId'          => $config['client_id'],
                     'clientSecret'      => $config['client_secret'],
-                    'redirectUri'       => $_ENV['APP_BASE_URL'] . '/oauth/callback/facebook',
+                    'redirectUri'       => $_ENV['APP_BASE_URL'] . $this->generateUrl('oauth_callback', ['provider' => 'facebook']),
                     'graphApiVersion'   => 'v2.10',
                 ]);
             case 'github':
                 return new Github([
                     'clientId'     => $config['client_id'],
                     'clientSecret' => $config['client_secret'],
-                    'redirectUri'  => $_ENV['APP_BASE_URL'] . '/oauth/callback/github',
+                    'redirectUri'  => $_ENV['APP_BASE_URL'] . $this->generateUrl('oauth_callback', ['provider' => 'github']),
                 ]);
             default:
                 throw new \Exception("Провайдер не підтримується: $provider");

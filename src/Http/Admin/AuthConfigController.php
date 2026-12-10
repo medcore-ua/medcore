@@ -166,7 +166,7 @@ class AuthConfigController extends AbstractController
             return new Response("Конфігурацію аутентифікації не знайдено", 404);
         }
 
-        $redirectUri = $_ENV['APP_BASE_URL'] . '/oauth/callback/' . $config['provider'];
+        $redirectUri = $_ENV['APP_BASE_URL'] . $this->generateUrl('oauth_callback', ['provider' => $config['provider']]);
 
         return $this->render('admin/auth_configs/show.html.twig', [
             'config' => $config,
