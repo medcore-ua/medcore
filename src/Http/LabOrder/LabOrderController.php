@@ -118,7 +118,7 @@ class LabOrderController extends AbstractController
         $labOrderId = $this->labOrderRepository->save($data);
 
         if ($labOrderId) {
-            $qrCodeData = $_ENV['APP_BASE_URL'] . '/lab-orders/show?id=' . $labOrderId;
+            $qrCodeData = $_ENV['APP_BASE_URL'] . $this->generateUrl('lab_orders_show_get', ['id' => $labOrderId]);
             $qrCodeHash = hash('sha256', $qrCodeData);
             $updateSuccess = $this->labOrderRepository->updateQrCodeHash($labOrderId, $qrCodeHash);
             if (! $updateSuccess) {
@@ -152,7 +152,7 @@ class LabOrderController extends AbstractController
 
         $this->denyAccessUnlessGranted('LAB_ORDER_VIEW', $id);
 
-        $qrCodeData = $_ENV['APP_BASE_URL'] . '/lab-orders/show?id=' . $id;
+        $qrCodeData = $_ENV['APP_BASE_URL'] . $this->generateUrl('lab_orders_show_get', ['id' => $id]);
         $qrCodeImage = $this->qrCodeGenerator->generateQrCodeAsBase64($qrCodeData);
 
         return $this->render('lab_order/show.html.twig', [
