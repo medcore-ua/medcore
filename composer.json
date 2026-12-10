@@ -25,7 +25,6 @@
         "symfony/contracts": "^3.0",
         "chillerlan/php-qrcode": "^6.0",
         "dompdf/dompdf": "^3.1",
-        "maennchen/zipstream-php": "^3.1",
         "phpoffice/phpspreadsheet": "^5.2",
         "league/oauth2-client": "^2.8",
         "league/oauth2-google": "^5.0",
