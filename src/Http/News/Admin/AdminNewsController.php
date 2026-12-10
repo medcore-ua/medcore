@@ -60,7 +60,7 @@ class AdminNewsController extends AbstractController
     {
         $this->denyAccessUnlessGranted('NEWS_MANAGE');
 
-        $authorsRaw = $this->userRepository->findAllByRole('admin');
+        $authorsRaw = $this->userRepository->findAllByRole('ROLE_ADMIN');
         $authors = array_reduce($authorsRaw, function ($acc, $author) {
             $acc[$author['id']] = $author['full_name'];
             return $acc;
@@ -114,7 +114,7 @@ class AdminNewsController extends AbstractController
             ]);
         }
 
-        $authorsRaw = $this->userRepository->findAllByRole('admin');
+        $authorsRaw = $this->userRepository->findAllByRole('ROLE_ADMIN');
         $authors = array_reduce($authorsRaw, function ($acc, $author) {
             $acc[$author['id']] = $author['full_name'];
             return $acc;

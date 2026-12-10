@@ -96,11 +96,11 @@ class InstallCommand extends Command
 
         // Create or fetch Admin Role
         $roleRepo = $this->entityManager->getRepository(Role::class);
-        $role = $roleRepo->findOneBy(['name' => 'admin']);
+        $role = $roleRepo->findOneBy(['name' => 'ROLE_ADMIN']);
 
         if (! $role) {
             $role = new Role();
-            $role->setName('admin');
+            $role->setName('ROLE_ADMIN');
             $role->setDescription('System Administrator');
             $this->entityManager->persist($role);
         }

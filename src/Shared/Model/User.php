@@ -47,7 +47,7 @@ class User
 
     public function isAdmin() : bool
     {
-        return 'admin' === $this->getRole();
+        return 'ROLE_ADMIN' === $this->getRole();
     }
 
     public function hasPermission(string $permission) : bool

@@ -173,14 +173,14 @@ class UserController extends AbstractController
     {
         $roles = $this->roleRepository->findAll();
         $priority = [
-            'admin' => 1,
-            'medical_manager' => 2,
-            'doctor' => 3,
-            'registrar' => 4,
-            'nurse' => 5,
-            'lab_technician' => 6,
-            'billing' => 7,
-            'inventory_manager' => 8,
+            'ROLE_ADMIN' => 1,
+            'ROLE_MEDICAL_MANAGER' => 2,
+            'ROLE_DOCTOR' => 3,
+            'ROLE_REGISTRAR' => 4,
+            'ROLE_NURSE' => 5,
+            'ROLE_LAB_TECHNICIAN' => 6,
+            'ROLE_BILLING' => 7,
+            'ROLE_INVENTORY_MANAGER' => 8,
         ];
 
         usort($roles, function ($a, $b) use ($priority) {
