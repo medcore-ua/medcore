@@ -35,7 +35,7 @@ A robust, three-tier healthcare information system designed to automate key work
 
 ## Technology Stack
 
-- **Backend:** PHP 8.2+
+- **Backend:** PHP 8.3+
 - **Templating Engine:** Twig
 - **Frontend:** Semantic UI, Vanilla JS
 - **Database:** MySQL/MariaDB, with SQLite support for development

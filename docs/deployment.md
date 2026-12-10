@@ -7,7 +7,7 @@ This document provides step-by-step instructions for deploying the **MedCore Cli
 Ensure your production server has the following software installed:
 - **OS**: Ubuntu 22.04 LTS / 24.04 LTS (or equivalent Linux distribution)
 - **Web Server**: Nginx
-- **PHP**: PHP 8.2 or higher along with the following extensions:
+- **PHP**: PHP 8.3 or higher along with the following extensions:
   - `php-fpm`, `php-mysql`, `php-xml`, `php-mbstring`, `php-curl`, `php-intl`, `php-zip`, `php-apcu`
 - **Database**: MySQL 8.0+ or MariaDB 10.6+
 - **Tools**: Git, Composer
@@ -106,7 +106,7 @@ server {
 
     location ~ ^/index\.php(/|$) {
         # Replace the socket path with your actual PHP-FPM socket
-        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
         fastcgi_split_path_info ^(.+\.php)(/.*)$;
         include fastcgi_params;
 
