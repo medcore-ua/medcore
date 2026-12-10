@@ -28,6 +28,7 @@ use App\Domain\User\MfaService;
 use App\Shared\Exception\RedirectException;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 class MfaGuard
@@ -35,12 +36,14 @@ class MfaGuard
     private MfaService $mfaService;
     private TokenStorageInterface $tokenStorage;
     private RequestStack $requestStack;
+    private UrlGeneratorInterface $urlGenerator;
 
-    public function __construct(MfaService $mfaService, TokenStorageInterface $tokenStorage, RequestStack $requestStack)
+    public function __construct(MfaService $mfaService, TokenStorageInterface $tokenStorage, RequestStack $requestStack, UrlGeneratorInterface $urlGenerator)
     {
         $this->mfaService = $mfaService;
         $this->tokenStorage = $tokenStorage;
         $this->requestStack = $requestStack;
+        $this->urlGenerator = $urlGenerator;
     }
 
     private function session() : SessionInterface
@@ -57,13 +60,13 @@ class MfaGuard
             $userId = $this->session()->get('mfa_pending_user_id');
 
             if ($this->mfaService->isMfaEnabled($userId)) {
-                throw new RedirectException('/user/mfa/verify');
+                throw new RedirectException($this->urlGenerator->generate('mfa_verify'));
             } else {
                 $this->clearPending();
             }
         } elseif ($step->requiresMfaSetup()) {
             if ($this->isRequired() && ! str_starts_with($requestUri, '/user/mfa/')) {
-                throw new RedirectException('/user/mfa/required');
+                throw new RedirectException($this->urlGenerator->generate('mfa_required_choice'));
             }
         }
     }
