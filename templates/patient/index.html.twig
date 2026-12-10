@@ -54,10 +54,10 @@
                         <td>{{ patient.birth_date }}</td>
                         <td>{{ patient.phone }}</td>
                         <td>
-                            <a href="/patients/show?id={{ patient.id }}" class="ui icon button">
+                            <a href="{{ path('patient_show', {id: patient.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
-                            <a href="/patients/edit?id={{ patient.id }}" class="ui icon button">
+                            <a href="{{ path('patient_edit', {id: patient.id}) }}" class="ui icon button">
                                 <i class="edit icon"></i>
                             </a>
                         </td>

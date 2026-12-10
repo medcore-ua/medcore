@@ -380,7 +380,10 @@ class PatientController extends AbstractController
                 throw $this->createNotFoundException();
             }
             $transition = $request->request->getString('transition');
-            if (! $workflow->can($patient, $transition)) {
+            if (
+                ! in_array($patient->getStatus(), $workflow->getDefinition()->getPlaces(), true)
+                || ! $workflow->can($patient, $transition)
+            ) {
                 throw $this->createAccessDeniedException();
             }
             $workflow->apply($patient, $transition);

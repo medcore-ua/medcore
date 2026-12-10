@@ -121,3 +121,5 @@ patient.workflow.discharge: "Discharge"
 patient.workflow.readmit: "Readmit"
 
 patient.workflow.archive: "Archive"
+patient.workflow.pending: "Pending"
+patient.workflow.needs_review: "Needs review"

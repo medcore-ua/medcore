@@ -131,3 +131,5 @@ patient.workflow.discharge: "Виписати"
 patient.workflow.readmit: "Прийняти повторно"
 
 patient.workflow.archive: "Архівувати"
+patient.workflow.pending: "Очікує"
+patient.workflow.needs_review: "Потребує перевірки"

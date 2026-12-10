@@ -18,7 +18,7 @@
                         </tr>
                         <tr>
                             <td>{{ 'patient.new.birth_date'|trans }}</td>
-                            <td>{{ patient.birth_date }}</td>
+                            <td>{{ patient.birth_date ? patient.birth_date|date('Y-m-d') : '—' }}</td>
                         </tr>
                         <tr>
                             <td>{{ 'patient.new.gender'|trans }}</td>
@@ -66,11 +66,11 @@
 
         <div class="ui divider"></div>
 
-        <a href="/patients/edit?id={{ patient.id }}" class="ui primary button">
+        <a href="{{ path('patient_edit', {id: patient.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'patient.show.edit'|trans }}
         </a>
         <a href="/prescriptions/new?patient_id={{ patient.id }}" class="ui teal button">{{ 'patient.show.create_prescription'|trans }}</a>
-        {% if is_granted('PATIENT_EDIT', patient.id) %}
+        {% if patient.status in ['new', 'active', 'discharged'] and is_granted('PATIENT_EDIT', patient.id) %}
             {% for transition in workflow_transitions(workflow_patient, 'patient_treatment') %}
                 <form action="{{ path('patient_transition', {id: patient.id}) }}" method="post" style="display: inline">
                     <input type="hidden" name="_token" value="{{ csrf_token('patient_transition_' ~ patient.id) }}">
