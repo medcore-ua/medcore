@@ -7,7 +7,7 @@
         <h2 class="ui header">{{ 'patient.edit_policy.header'|trans({'%last_name%': patient.last_name, '%first_name%': patient.first_name}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" action="/patients/{{ patient.id }}/policies/update?id={{ policy.id }}" method="POST">
+        <form class="ui form" action="{{ path('patient_policy_update', {patientId: patient.id, id: policy.id}) }}" method="POST">
             <div class="field">
                 <label>{{ 'patient.add_policy.company_label'|trans }}</label>
                 <select name="insurance_company_id" class="ui dropdown">
@@ -46,11 +46,11 @@
             <button class="ui primary button" type="submit">
                 <i class="save icon"></i> {{ 'patient.edit_policy.save_button'|trans }}
             </button>
-            <a href="/patients/show?id={{ patient.id }}" class="ui button">
+            <a href="{{ path('patient_show', {id: patient.id}) }}" class="ui button">
                 <i class="arrow left icon"></i> {{ 'patient.edit_policy.cancel_button'|trans }}
             </a>
             <span style="display: inline-block;">
-                <form action="/patients/{{ patient.id }}/policies/delete" method="POST" style="display: inline;">
+                <form action="{{ path('patient_policy_delete', {patientId: patient.id}) }}" method="POST" style="display: inline;">
                     <input type="hidden" name="id" value="{{ policy.id }}">
                     <button class="ui negative button" type="submit" onclick="return confirm('{{ 'patient.edit_policy.delete_confirm'|trans }}');">{{ 'patient.edit_policy.delete_button'|trans }}</button>
                 </form>

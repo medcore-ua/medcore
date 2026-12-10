@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'patient.new.title'|trans }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/patients/new">
+        <form class="ui form" method="POST" action="{{ path('patient_store') }}">
             <div class="three fields">
                 {{ forms.input('last_name', 'patient.new.last_name'|trans, '', 'text', 'patient.new.last_name_placeholder'|trans, errors.last_name ?? null, {'required': 'required'}) }}
                 {{ forms.input('first_name', 'patient.new.first_name'|trans, '', 'text', 'patient.new.first_name_placeholder'|trans, errors.first_name ?? null, {'required': 'required'}) }}

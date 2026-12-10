@@ -32,7 +32,7 @@
             </div>
         {% endif %}
 
-        <form class="ui form" method="POST" action="/patients/import-json" enctype="multipart/form-data">
+        <form class="ui form" method="POST" action="{{ path('patient_import_json') }}" enctype="multipart/form-data">
             <div class="field">
                 <label>{{ 'patient.import_json.file_label'|trans }}</label>
                 <div class="ui action input">

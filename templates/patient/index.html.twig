@@ -27,7 +27,7 @@
 
         <div class="ui divider"></div>
 
-        <form class="ui form" method="GET" action="/patients">
+        <form class="ui form" method="GET" action="{{ path('patient_index') }}">
             <div class="field">
                 <div class="ui icon input">
                     <input type="text" name="search" placeholder="{{ 'patient.list.search_placeholder'|trans }}" value="{{ searchTerm ?? '' }}">

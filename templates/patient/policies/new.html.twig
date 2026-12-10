@@ -7,7 +7,7 @@
         <h2 class="ui header">{{ 'patient.add_policy.header'|trans({'%last_name%': patient.last_name, '%first_name%': patient.first_name}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" action="/patients/{{ patient.id }}/policies/store" method="POST">
+        <form class="ui form" action="{{ path('patient_policy_store', {patientId: patient.id}) }}" method="POST">
             <div class="field">
                 <label>{{ 'patient.add_policy.company_label'|trans }}</label>
                 <select name="insurance_company_id" class="ui dropdown">
@@ -46,7 +46,7 @@
             <button class="ui primary button" type="submit">
                 <i class="save icon"></i> {{ 'patient.add_policy.save_button'|trans }}
             </button>
-            <a href="/patients/show?id={{ patient.id }}" class="ui button">
+            <a href="{{ path('patient_show', {id: patient.id}) }}" class="ui button">
                 <i class="arrow left icon"></i> {{ 'patient.add_policy.cancel_button'|trans }}
             </a>
         </form>

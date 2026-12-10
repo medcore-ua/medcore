@@ -69,7 +69,7 @@
         <a href="{{ path('patient_edit', {id: patient.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'patient.show.edit'|trans }}
         </a>
-        <a href="/prescriptions/new?patient_id={{ patient.id }}" class="ui teal button">{{ 'patient.show.create_prescription'|trans }}</a>
+        <a href="{{ path('prescription_new', {patient_id: patient.id}) }}" class="ui teal button">{{ 'patient.show.create_prescription'|trans }}</a>
         {% if patient.status in ['new', 'active', 'discharged'] and is_granted('PATIENT_EDIT', patient.id) %}
             {% for transition in workflow_transitions(workflow_patient, 'patient_treatment') %}
                 <form action="{{ path('patient_transition', {id: patient.id}) }}" method="post" style="display: inline">
@@ -101,7 +101,7 @@
                         <td>{{ record.doctor_name }}</td>
                         <td>{{ record.diagnosis_code }}</td>
                         <td>
-                            <a href="/medical-records/show?id={{ record.id }}" class="ui icon button">
+                            <a href="{{ path('medical_records_show', {id: record.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
                         </td>
@@ -121,7 +121,7 @@
                 <h3 class="ui header">{{ 'patient.show.insurance_policies'|trans }}</h3>
             </div>
             <div class="eight wide column right aligned">
-                <a href="/patients/{{ patient.id }}/policies/add" class="ui primary button">
+                <a href="{{ path('patient_policy_add', {patientId: patient.id}) }}" class="ui primary button">
                     <i class="plus icon"></i> {{ 'patient.show.add_policy'|trans }}
                 </a>
             </div>
@@ -147,7 +147,7 @@
                         <td>{{ policy.valid_to|date('Y-m-d') }}</td>
                         <td>{{ policy.is_active ? 'patient.show.policies_table.active'|trans : 'patient.show.policies_table.inactive'|trans }}</td>
                         <td>
-                            <a href="/patients/{{ patient.id }}/policies/edit?id={{ policy.id }}" class="ui icon button">
+                            <a href="{{ path('patient_policy_edit', {patientId: patient.id, id: policy.id}) }}" class="ui icon button">
                                 <i class="edit icon"></i>
                             </a>
                         </td>

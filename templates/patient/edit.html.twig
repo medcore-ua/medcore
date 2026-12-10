@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'patient.edit.title_full'|trans({'%first_name%': patient.first_name, '%last_name%': patient.last_name}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/patients/edit?id={{ patient.id }}">
+        <form class="ui form" method="POST" action="{{ path('patient_update', {id: patient.id}) }}">
             <div class="three fields">
                 {{ forms.input('last_name', 'patient.new.last_name'|trans, patient.last_name, 'text', 'patient.new.last_name_placeholder'|trans, errors.last_name ?? null, {'required': 'required'}) }}
                 {{ forms.input('first_name', 'patient.new.first_name'|trans, patient.first_name, 'text', 'patient.new.first_name_placeholder'|trans, errors.first_name ?? null, {'required': 'required'}) }}
@@ -32,7 +32,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('patient.edit.save'|trans, 'primary', '', 'save') }}
-            <a href="/patients/show?id={{ patient.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'patient.edit.cancel'|trans }}</a>
+            <a href="{{ path('patient_show', {id: patient.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'patient.edit.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}
