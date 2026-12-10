@@ -159,8 +159,7 @@ appointment:
     cancel_button: "Cancel"
     confirm_cancel: "Are you sure you want to cancel this request?"
     no_entries: "There are currently no entries in the waitlist."
-appointment.workflow.confirm: "Confirm"
-
-appointment.workflow.complete: "Complete"
-
-appointment.workflow.cancel: "Cancel"
+  workflow:
+    confirm: "Confirm"
+    complete: "Complete"
+    cancel: "Cancel"

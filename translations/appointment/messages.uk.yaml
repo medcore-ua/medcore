@@ -159,8 +159,7 @@ appointment:
     cancel_button: "Скасувати"
     confirm_cancel: "Ви впевнені, що хочете скасувати цю заявку?"
     no_entries: "Наразі немає записів у списку очікування."
-appointment.workflow.confirm: "Підтвердити"
-
-appointment.workflow.complete: "Завершити"
-
-appointment.workflow.cancel: "Скасувати"
+  workflow:
+    confirm: "Підтвердити"
+    complete: "Завершити"
+    cancel: "Скасувати"

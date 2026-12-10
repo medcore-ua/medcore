@@ -106,20 +106,14 @@ patient:
     delete_button: "Delete"
     delete_confirm: "Are you sure you want to delete this policy?"
     cancel_button: "Cancel"
-patient.workflow.new: "New"
-
-patient.workflow.active: "Active"
-
-patient.workflow.discharged: "Discharged"
-
-patient.workflow.archived: "Archived"
-
-patient.workflow.activate: "Activate"
-
-patient.workflow.discharge: "Discharge"
-
-patient.workflow.readmit: "Readmit"
-
-patient.workflow.archive: "Archive"
-patient.workflow.pending: "Pending"
-patient.workflow.needs_review: "Needs review"
+  workflow:
+    new: "New"
+    active: "Active"
+    discharged: "Discharged"
+    archived: "Archived"
+    activate: "Activate"
+    discharge: "Discharge"
+    readmit: "Readmit"
+    archive: "Archive"
+    pending: "Pending"
+    needs_review: "Needs review"
