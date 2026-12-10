@@ -82,9 +82,9 @@ class Patient
     #[Groups(['patient:detail', 'patient:export'])]
     private ?string $marital_status = null;
 
-    #[ORM\Column(length: 50, options: ['default' => 'active'])]
+    #[ORM\Column(length: 50, options: ['default' => 'new'])]
     #[Groups(['patient:list', 'patient:detail', 'patient:export'])]
-    private string $status = 'active';
+    private string $status = 'new';
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
     #[Groups(['patient:detail', 'patient:export'])]

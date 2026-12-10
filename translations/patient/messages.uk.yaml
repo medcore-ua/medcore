@@ -116,3 +116,18 @@ patient:
     choose_file_button: "Обрати файл"
     import_button: "Імпортувати"
     cancel_button: "Скасувати"
+patient.workflow.new: "Новий"
+
+patient.workflow.active: "Активний"
+
+patient.workflow.discharged: "Виписаний"
+
+patient.workflow.archived: "В архіві"
+
+patient.workflow.activate: "Активувати"
+
+patient.workflow.discharge: "Виписати"
+
+patient.workflow.readmit: "Прийняти повторно"
+
+patient.workflow.archive: "Архівувати"

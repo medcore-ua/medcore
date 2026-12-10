@@ -57,7 +57,7 @@
                         </tr>
                         <tr>
                             <td>{{ 'patient.show.status'|trans }}</td>
-                            <td>{{ patient.status == 'active' ? 'patient.show.active'|trans : 'patient.show.archived'|trans }}</td>
+                            <td>{{ ('patient.workflow.' ~ patient.status)|trans }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -70,16 +70,13 @@
             <i class="edit icon"></i> {{ 'patient.show.edit'|trans }}
         </a>
         <a href="/prescriptions/new?patient_id={{ patient.id }}" class="ui teal button">{{ 'patient.show.create_prescription'|trans }}</a>
-        {% if patient.status == 'active' %}
-            <form action="/patients/toggle-status" method="POST" style="display: inline;">
-                <input type="hidden" name="id" value="{{ patient.id }}">
-                <button type="submit" class="ui negative button">{{ 'patient.show.archive'|trans }}</button>
-            </form>
-        {% else %}
-            <form action="/patients/toggle-status" method="POST" style="display: inline;">
-                <input type="hidden" name="id" value="{{ patient.id }}">
-                <button type="submit" class="ui positive button">{{ 'patient.show.activate'|trans }}</button>
-            </form>
+        {% if is_granted('PATIENT_EDIT', patient.id) %}
+            {% for transition in workflow_transitions(workflow_patient, 'patient_treatment') %}
+                <form action="{{ path('patient_transition', {id: patient.id}) }}" method="post" style="display: inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('patient_transition_' ~ patient.id) }}">
+                    <button class="ui button" name="transition" value="{{ transition.name }}">{{ ('patient.workflow.' ~ transition.name)|trans }}</button>
+                </form>
+            {% endfor %}
         {% endif %}
         <a href="{{ path('patient_index') }}" class="ui button">
             <i class="arrow left icon"></i> {{ 'patient.show.back'|trans }}

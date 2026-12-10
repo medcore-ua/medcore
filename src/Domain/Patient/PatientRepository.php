@@ -213,7 +213,7 @@ class PatientRepository extends ServiceEntityRepository
             throw $e;
         }
 
-        $newStatus = $data['status'] ?? 'active';
+        $newStatus = $patient->getStatus();
         if ($oldStatus !== $newStatus) {
             $this->auditLogger->log('patient', $id, 'status_change', $oldStatus, $newStatus);
         }

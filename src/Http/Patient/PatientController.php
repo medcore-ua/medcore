@@ -24,6 +24,10 @@
 
 namespace App\Http\Patient;
 
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Workflow\WorkflowInterface;
 use App\Domain\Appointment\AppointmentRepository;
 use App\Domain\Insurance\InsuranceService;
 use App\Domain\Insurance\PatientInsurancePolicyRepository;
@@ -111,7 +115,7 @@ class PatientController extends AbstractController
             ]);
         }
 
-        if (! $this->patientRepository->save($_POST)) {
+        if (! $this->patientRepository->save(array_diff_key($_POST, ['status' => true]))) {
             $errorCode = $this->patientRepository->getLastError();
             $errors = [];
             if ('tax_id_exists' === $errorCode) {
@@ -147,6 +151,7 @@ class PatientController extends AbstractController
 
         return $this->render('patient/show.html.twig', [
             'patient' => $patient,
+            'workflow_patient' => $this->patientRepository->find($id),
             'medical_records' => $medicalRecords,
             'patient_policies' => $patientPolicies,
         ]);
@@ -195,7 +200,7 @@ class PatientController extends AbstractController
             ]);
         }
 
-        if (! $this->patientRepository->update($id, $_POST)) {
+        if (! $this->patientRepository->update($id, array_diff_key($_POST, ['status' => true]))) {
             $errorCode = $this->patientRepository->getLastError();
             $errors = [];
             if ('tax_id_exists' === $errorCode) {
@@ -357,18 +362,29 @@ class PatientController extends AbstractController
         return $this->redirectToRoute('patient_import_json');
     }
 
-    #[Route('/patients/toggle-status', name: 'patient_toggle_status', methods: ['POST'])]
-    public function toggleStatus() : Response
-    {
-        $this->denyAccessUnlessGranted('PATIENT_EDIT_ANY');
-
-        $id = (int)($_POST['id'] ?? 0);
-        $patient = $this->patientRepository->findById($id);
-
-        if ($patient) {
-            $newStatus = 'active' === $patient['status'] ? 'archived' : 'active';
-            $this->patientRepository->updateStatus($id, $newStatus);
+    #[Route('/patients/{id}/transition', name: 'patient_transition', methods: ['POST'])]
+    public function transition(
+        int $id,
+        Request $request,
+        EntityManagerInterface $entityManager,
+        #[Autowire(service: 'state_machine.patient_treatment')] WorkflowInterface $workflow
+    ) : Response {
+        $this->denyAccessUnlessGranted('PATIENT_EDIT', $id);
+        if (! $this->isCsrfTokenValid('patient_transition_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException();
         }
+
+        $entityManager->wrapInTransaction(function () use ($id, $request, $workflow) : void {
+            $patient = $this->patientRepository->find($id, \Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE);
+            if (! $patient) {
+                throw $this->createNotFoundException();
+            }
+            $transition = $request->request->getString('transition');
+            if (! $workflow->can($patient, $transition)) {
+                throw $this->createAccessDeniedException();
+            }
+            $workflow->apply($patient, $transition);
+        });
 
         return $this->redirectToRoute('patient_show', ['id' => $id]);
     }
