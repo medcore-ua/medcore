@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'admin.auth_configs.edit.title_full'|trans({'%id%': config.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="{{ path('admin_auth_configs_edit_post')?id={{ config.id }}">
+        <form class="ui form" method="POST" action="{{ path('admin_auth_configs_edit_post', {id: config.id}) }}">
             <div class="field {% if errors.provider ?? null %}error{% endif %}">
                 <label>{{ 'admin.auth_configs.edit.provider'|trans }}</label>
                 <select name="provider" class="ui fluid dropdown" required>

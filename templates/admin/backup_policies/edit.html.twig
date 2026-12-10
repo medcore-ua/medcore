@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'admin.backup_policies.edit.header'|trans({'%id%': policy.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="{{ path('admin_backup_policies_edit_post')?id={{ policy.id }}">
+        <form class="ui form" method="POST" action="{{ path('admin_backup_policies_edit_post', {id: policy.id}) }}">
             {{ forms.input('name', 'admin.backup_policies.new.name'|trans, old.name ?? policy.name, 'text', 'admin.backup_policies.new.name_placeholder'|trans, errors.name ?? null, {'required': 'required'}) }}
             {{ forms.textarea('description', 'admin.backup_policies.new.description'|trans, old.description ?? policy.description, 'admin.backup_policies.new.description_placeholder'|trans, errors.description ?? null) }}
             {{ forms.input('frequency', 'admin.backup_policies.new.frequency'|trans, old.frequency ?? policy.frequency, 'text', 'admin.backup_policies.new.frequency_placeholder'|trans, errors.frequency ?? null, {'required': 'required'}) }}
