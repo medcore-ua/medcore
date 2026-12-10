@@ -30,7 +30,7 @@
             $('#doctor_select').on('change', function() {
                 var doctorId = $(this).val();
                 if (doctorId) {
-                    window.location.href = '/admin/schedules/show?id=' + doctorId;
+                    window.location.href = '{{ path('admin_schedules_show')|e('js') }}' + '?id=' + encodeURIComponent(doctorId);
                 }
             });
         });

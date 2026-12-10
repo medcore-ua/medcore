@@ -11,7 +11,7 @@
         <h3 class="ui header">{{ 'schedule.personal.weekly_schedule'|trans }}</h3>
         <p>{{ 'schedule.personal.schedule_description'|trans }}</p>
 
-        <form class="ui form" method="POST" action="/doctor/schedule/update">
+        <form class="ui form" method="POST" action="{{ path('doctor_schedule_update') }}">
             <div class="ui divided list">
                 {% for day_num, day_name in {1: 'schedule.show.days.1'|trans, 2: 'schedule.show.days.2'|trans, 3: 'schedule.show.days.3'|trans, 4: 'schedule.show.days.4'|trans, 5: 'schedule.show.days.5'|trans, 6: 'schedule.show.days.6'|trans, 0: 'schedule.show.days.0'|trans} %}
                     {% set schedule_entry = scheduleByDay[day_num] ?? null %}
@@ -49,7 +49,7 @@
             <p>{{ 'schedule.exceptions.description'|trans }}</p>
 
             <h4 class="ui header">{{ 'schedule.exceptions.add_title'|trans }}</h4>
-            <form class="ui form" method="POST" action="/doctor/schedule/exceptions/add">
+            <form class="ui form" method="POST" action="{{ path('doctor_schedule_exceptions_add') }}">
                 <div class="four fields">
                     <div class="field">
                         <label>{{ 'schedule.exceptions.date'|trans }}</label>
@@ -105,7 +105,7 @@
                             </td>
                             <td>{{ exception.notes ?? '-' }}</td>
                             <td>
-                                <form method="POST" action="/doctor/schedule/exceptions/delete" style="display:inline;">
+                                <form method="POST" action="{{ path('doctor_schedule_exceptions_delete') }}" style="display:inline;">
                                     <input type="hidden" name="exception_id" value="{{ exception.id }}">
                                     <button class="ui mini red button" type="submit">{{ 'schedule.exceptions.delete'|trans }}</button>
                                 </form>
