@@ -1,7 +1,10 @@
+parameters:
+    env(DB_SERVER_VERSION): '8.0.32'
+
 doctrine:
     dbal:
         url: 'mysql://%env(DB_USERNAME)%:%env(DB_PASSWORD)%@%env(DB_HOST)%:%env(DB_PORT)%/%env(DB_DATABASE)%'
-        server_version: '8.0.32'
+        server_version: '%env(DB_SERVER_VERSION)%'
         use_savepoints: true
     orm:
         auto_generate_proxy_classes: true
