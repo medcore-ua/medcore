@@ -33,7 +33,7 @@
                     <div style="margin-bottom: 2rem;">
                         <h3 class="ui header" style="margin-bottom: 0.5rem;">{{ 'user.mfa.hotp_setup.confirm_header'|trans }}</h3>
                         <p style="color: #666; margin-bottom: 1rem;">{{ 'user.mfa.hotp_setup.confirm_instructions'|trans }}</p>
-                        <form action="/user/mfa/required/hotp" method="POST">
+                        <form action="{{ path('mfa_required_verify', {type: 'hotp'}) }}" method="POST">
                             <div style="margin-bottom: 1rem;">
                                 <input type="text" id="code" name="code" placeholder="{{ 'user.mfa.hotp_setup.code_placeholder'|trans }}" required autocomplete="off" style="width: 100%; text-align: center; font-size: 2rem; letter-spacing: 5px; padding: 1rem; border: 2px solid #ddd; border-radius: 8px;">
                             </div>
@@ -90,7 +90,7 @@
                             $(this).remove();
                         }
                     });
-                    fetch('/user/clear-messages', {method: 'POST'});
+                    fetch('{{ path('user_messages_clear')|e('js') }}', {method: 'POST'});
                 });
 
                 var flashMessages = document.querySelectorAll('[data-flash]');
@@ -105,7 +105,7 @@
                                 }
                             });
                         });
-                        fetch('/user/clear-messages', {method: 'POST'});
+                        fetch('{{ path('user_messages_clear')|e('js') }}', {method: 'POST'});
                     }, 5000);
                 }
 

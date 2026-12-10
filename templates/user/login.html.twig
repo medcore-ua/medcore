@@ -46,7 +46,7 @@
                     </div>
                     <div style="display: grid; gap: 0.8rem;">
                         {% for config in authConfigs %}
-                            <a href="/oauth/redirect/{{ config.provider }}" class="btn btn--ghost" style="width: 100%;">
+                            <a href="{{ path('oauth_login', {provider: config.provider}) }}" class="btn btn--ghost" style="width: 100%;">
                                 {# <i class="fab fa-{{ config.provider }}"></i> #} {{ 'user.login.login_via'|trans({'%provider%': config.provider|capitalize}) }}
                             </a>
                         {% endfor %}

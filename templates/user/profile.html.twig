@@ -112,7 +112,7 @@
                     </div>
 
                     <div class="ui buttons">
-                        <a href="/user/mfa/setup/{{ mfaStatus.type|lower }}?reset=1" class="ui button">{{ 'user.profile.mfa_reconfigure_button'|trans }}</a>
+                        <a href="{{ path('mfa_setup', {type: mfaStatus.type|lower, reset: 1}) }}" class="ui button">{{ 'user.profile.mfa_reconfigure_button'|trans }}</a>
                         <div class="or" data-text="{{ 'user.profile.or_separator'|trans }}"></div>
                         <button type="button" class="ui red button" onclick="showDisableMfaModal()">{{ 'user.profile.mfa_disable_button'|trans }}</button>
                     </div>
@@ -209,12 +209,12 @@
                     <div class="item">
                         <div class="right floated content">
                             {% if config.provider in linkedProviders %}
-                                <form action="/user/profile/unlink-provider/{{ config.provider }}" method="POST" onsubmit="return confirm('{{ 'user.profile.unlink_confirm'|trans({'%provider%': config.provider|capitalize}) }}');">
+                                <form action="{{ path('user_profile_unlink', {provider: config.provider}) }}" method="POST" onsubmit="return confirm('{{ 'user.profile.unlink_confirm'|trans({'%provider%': config.provider|capitalize}) }}');">
                                     <button type="submit" class="ui small red button">{{ 'user.profile.unlink_button'|trans }}</button>
                                 </form>
                             {% endif %}
                             {% if config.provider not in linkedProviders %}
-                                <a href="/oauth/redirect/{{ config.provider }}" class="ui button {{ config.provider }}">
+                                <a href="{{ path('oauth_login', {provider: config.provider}) }}" class="ui button {{ config.provider }}">
                                     <i class="{{ config.provider }} icon"></i>
                                     {{ 'user.profile.link_button'|trans({'%provider%': config.provider|capitalize}) }}
                                 </a>
@@ -304,7 +304,7 @@
                         $(this).remove();
                     }
                 });
-                fetch('/user/clear-messages', {method: 'POST'});
+                fetch('{{ path('user_messages_clear')|e('js') }}', {method: 'POST'});
             });
 
             // Auto-hide flash messages after 5 seconds
@@ -320,7 +320,7 @@
                             }
                         });
                     });
-                    fetch('/user/clear-messages', {method: 'POST'});
+                    fetch('{{ path('user_messages_clear')|e('js') }}', {method: 'POST'});
                 }, 5000);
             }
 
