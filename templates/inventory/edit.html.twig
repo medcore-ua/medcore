@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'inventory.edit.header'|trans({'%id%': item.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/inventory/edit?id={{ item.id }}">
+        <form class="ui form" method="POST" action="{{ path('inventory_edit_update', {id: item.id}) }}">
             <div class="two fields">
                 {{ forms.input('name', 'inventory.new.name_label'|trans, old.name ?? item.name, 'text', 'inventory.new.name_placeholder'|trans, errors.name ?? null, {'required': 'required'}) }}
                 {{ forms.input('inn', 'inventory.new.inn_label'|trans, old.inn ?? item.inn, 'text', 'inventory.new.inn_placeholder'|trans, errors.inn ?? null) }}
@@ -33,7 +33,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('inventory.edit.save_button'|trans, 'primary', '', 'save') }}
-            <a href="/inventory/show?id={{ item.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'inventory.edit.cancel_button'|trans }}</a>
+            <a href="{{ path('inventory_show_show', {id: item.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'inventory.edit.cancel_button'|trans }}</a>
         </form>
     </div>
 {% endblock %}

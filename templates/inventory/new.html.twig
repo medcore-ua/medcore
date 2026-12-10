@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'inventory.new.header'|trans }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/inventory/new">
+        <form class="ui form" method="POST" action="{{ path('inventory_new_store') }}">
             <div class="two fields">
                 {{ forms.input('name', 'inventory.new.name_label'|trans, old.name ?? null, 'text', 'inventory.new.name_placeholder'|trans, errors.name ?? null, {'required': 'required'}) }}
                 {{ forms.input('inn', 'inventory.new.inn_label'|trans, old.inn ?? null, 'text', 'inventory.new.inn_placeholder'|trans, errors.inn ?? null) }}

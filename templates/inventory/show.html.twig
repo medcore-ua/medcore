@@ -70,7 +70,7 @@
 
         <div class="ui divider"></div>
 
-        <a href="/inventory/edit?id={{ item.id }}" class="ui primary button">
+        <a href="{{ path('inventory_edit_edit', {id: item.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'inventory.show.edit'|trans }}
         </a>
         <a href="{{ path('inventory_index') }}" class="ui button">
