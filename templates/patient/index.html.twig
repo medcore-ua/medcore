@@ -51,7 +51,7 @@
                     <tr>
                         <td>{{ patient.id }}</td>
                         <td>{{ patient.last_name }} {{ patient.first_name }}</td>
-                        <td>{{ patient.birth_date }}</td>
+                        <td>{{ patient.birth_date ? patient.birth_date|date('Y-m-d') : '—' }}</td>
                         <td>{{ patient.phone }}</td>
                         <td>
                             <a href="{{ path('patient_show', {id: patient.id}) }}" class="ui icon button">

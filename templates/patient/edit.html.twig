@@ -16,7 +16,7 @@
                 {{ forms.input('middle_name', 'patient.new.middle_name'|trans, patient.middle_name, 'text', 'patient.new.middle_name_placeholder'|trans) }}
             </div>
             <div class="three fields">
-                {{ forms.input('birth_date', 'patient.new.birth_date'|trans, patient.birth_date, 'date', '', errors.birth_date ?? null, {'required': 'required'}) }}
+                {{ forms.input('birth_date', 'patient.new.birth_date'|trans, patient.birth_date ? patient.birth_date|date('Y-m-d') : '', 'date', '', errors.birth_date ?? null, {'required': 'required'}) }}
                 {{ forms.select('gender', 'patient.new.gender'|trans, {'male': 'patient.new.genders.male'|trans, 'female': 'patient.new.genders.female'|trans, 'other': 'patient.new.genders.other'|trans}, patient.gender, errors.gender ?? null, {'required': 'required'}) }}
                 {{ forms.input('phone', 'patient.new.phone'|trans, patient.phone, 'tel', 'patient.new.phone_placeholder'|trans, errors.phone ?? null, {'required': 'required'}) }}
             </div>
