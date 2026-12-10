@@ -84,7 +84,7 @@ class RateLimitResponseBuilder
     private function expectsJson(Request $request) : bool
     {
         $path = $request->getPathInfo();
-        if ('/api' === $path || str_starts_with($path, '/api/')) {
+        if (1 === preg_match('#^(/app)?/api(/|$)#', $path)) {
             return true;
         }
 

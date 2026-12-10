@@ -87,7 +87,7 @@ class RoleEndpointRateLimitResolver
     {
         $path = $request->getPathInfo();
 
-        return '/api' === $path || str_starts_with($path, '/api/');
+        return 1 === preg_match('#^(/app)?/api(/|$)#', $path);
     }
 
     public function isRateLimitedRequest(Request $request) : bool
