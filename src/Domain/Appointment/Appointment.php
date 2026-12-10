@@ -58,9 +58,9 @@ class Appointment
     #[Groups(['appointment:list', 'appointment:detail', 'appointment:calendar'])]
     private ?\DateTimeInterface $end_time = null;
 
-    #[ORM\Column(length: 50, options: ['default' => 'scheduled'])]
+    #[ORM\Column(length: 50, options: ['default' => 'created'])]
     #[Groups(['appointment:list', 'appointment:detail', 'appointment:calendar'])]
-    private string $status = 'scheduled';
+    private string $status = 'created';
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     #[Groups(['appointment:detail'])]

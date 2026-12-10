@@ -27,7 +27,8 @@
         <h3 class="ui header">{{ 'appointment.calendar.legend'|trans }}</h3>
         <div class="ui labels">
             <div class="ui header">{{ 'appointment.calendar.status_legend'|trans }}</div>
-            <a class="ui label blue">{{ 'appointment.statuses.scheduled'|trans }}</a>
+            <a class="ui label blue">{{ 'appointment.statuses.created'|trans }}</a>
+            <a class="ui label teal">{{ 'appointment.statuses.confirmed'|trans }}</a>
             <a class="ui label green">{{ 'appointment.statuses.completed'|trans }}</a>
             <a class="ui label red">{{ 'appointment.statuses.cancelled'|trans }}</a>
             <a class="ui label yellow">{{ 'appointment.statuses.no_show'|trans }}</a>
@@ -55,12 +56,12 @@
                                 <td>{{ appt.patient_name }}</td>
                                 <td>{{ appt.doctor_name }}</td>
                                 <td>{{ appt.start_time|date('Y-m-d H:i') }}</td>
-                                <td>{{ appt.status }}</td>
+                                <td>{{ ('appointment.statuses.' ~ appt.status|replace({'-': '_'}))|trans }}</td>
                                 <td>
-                                    <a class="ui icon button" href="/appointments/show?id={{ appt.id }}">
+                                    <a class="ui icon button" href="{{ path('appointment_show', {id: appt.id}) }}">
                                         <i class="eye icon"></i>
                                     </a>
-                                    <a class="ui icon button" href="/appointments/edit?id={{ appt.id }}">
+                                    <a class="ui icon button" href="{{ path('appointment_edit', {id: appt.id}) }}">
                                         <i class="edit icon"></i>
                                     </a>
                                 </td>
@@ -82,7 +83,7 @@
             var calendarEl = document.getElementById('calendar');
             
             // Load rooms via API
-            fetch('/api/calendar/rooms')
+            fetch("{{ path('api_calendar_rooms_get') }}")
                 .then(response => response.json())
                 .then(rooms => {
                     // Combine doctors and rooms as resources
@@ -100,7 +101,7 @@
                         },
                         resourceAreaHeaderContent: '{{ 'appointment.resources'|trans }}',
                         resources: allResources,
-                        events: '/api/appointments',
+                        events: "{{ path('appointment_json') }}",
 
                         resourceGroupField: 'type',
                         resourceAreaWidth: '250px'

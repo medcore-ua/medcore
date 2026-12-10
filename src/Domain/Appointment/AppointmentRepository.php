@@ -83,7 +83,7 @@ class AppointmentRepository extends ServiceEntityRepository
             return false;
         }
 
-        $appointment->setStatus($data['status'] ?? 'scheduled');
+        $appointment->setStatus($data['status'] ?? 'created');
 
         if (array_key_exists('notes', $data)) {
             $appointment->setNotes($data['notes']);
@@ -330,9 +330,9 @@ class AppointmentRepository extends ServiceEntityRepository
             ->addSelect("CONCAT(u.last_name, ' ', u.first_name) as doctor_name")
             ->join('a.patient', 'p')
             ->join('a.doctor', 'u')
-            ->where('a.status = :status')
+            ->where('a.status IN (:statuses)')
             ->andWhere('a.start_time BETWEEN CURRENT_TIMESTAMP() AND DATE_ADD(CURRENT_TIMESTAMP(), :minutes_before, \'MINUTE\')')
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('minutes_before', $minutesBefore);
 
         return $this->formatDatesInResults($qb->getQuery()->getArrayResult());
@@ -406,9 +406,9 @@ class AppointmentRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
-            ->where('a.status = :status')
+            ->where('a.status IN (:statuses)')
             ->andWhere('SUBSTRING(a.start_time, 1, 10) = :date')
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('date', substr($date, 0, 10));
 
         return (int)$qb->getQuery()->getSingleScalarResult();
@@ -418,9 +418,9 @@ class AppointmentRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
-            ->where('a.status = :status')
+            ->where('a.status IN (:statuses)')
             ->andWhere('SUBSTRING(a.start_time, 1, 10) BETWEEN :from AND :to')
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('from', substr($from, 0, 10))
             ->setParameter('to', substr($to, 0, 10));
 
@@ -437,9 +437,9 @@ class AppointmentRepository extends ServiceEntityRepository
 
         $qb = $this->createQueryBuilder('a')
             ->select('a.start_time', 'a.end_time')
-            ->where('a.status = :status')
+            ->where('a.status IN (:statuses)')
             ->andWhere('SUBSTRING(a.start_time, 1, 10) BETWEEN :from AND :to')
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('from', substr($from, 0, 10))
             ->setParameter('to', substr($to, 0, 10));
 
@@ -455,9 +455,9 @@ class AppointmentRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')
             ->select('COUNT(DISTINCT IDENTITY(a.doctor))')
-            ->where('a.status = :status')
+            ->where('a.status IN (:statuses)')
             ->andWhere('SUBSTRING(a.start_time, 1, 10) BETWEEN :from AND :to')
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('from', substr($from, 0, 10))
             ->setParameter('to', substr($to, 0, 10));
 
@@ -468,9 +468,9 @@ class AppointmentRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')
             ->select('COUNT(DISTINCT IDENTITY(a.patient))')
-            ->where('a.status = :status')
+            ->where('a.status IN (:statuses)')
             ->andWhere('SUBSTRING(a.start_time, 1, 10) BETWEEN :from AND :to')
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('from', substr($from, 0, 10))
             ->setParameter('to', substr($to, 0, 10));
 
@@ -481,9 +481,9 @@ class AppointmentRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')
             ->select('IDENTITY(a.patient) as patient_id', 'COUNT(a.id) as cnt')
-            ->where('a.status = :status')
+            ->where('a.status IN (:statuses)')
             ->andWhere('SUBSTRING(a.start_time, 1, 10) BETWEEN :from AND :to')
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('from', substr($from, 0, 10))
             ->setParameter('to', substr($to, 0, 10))
             ->groupBy('a.patient')
@@ -499,10 +499,10 @@ class AppointmentRepository extends ServiceEntityRepository
             ->select('u.id as doctor_id, u.first_name, u.last_name, a.start_time, a.end_time')
             ->from(\App\Domain\User\User::class, 'u')
             ->join('u.role', 'r')
-            ->leftJoin(\App\Domain\Appointment\Appointment::class, 'a', 'WITH', 'u.id = IDENTITY(a.doctor) AND SUBSTRING(a.start_time, 1, 10) = :date AND a.status = :status')
+            ->leftJoin(\App\Domain\Appointment\Appointment::class, 'a', 'WITH', 'u.id = IDENTITY(a.doctor) AND SUBSTRING(a.start_time, 1, 10) = :date AND a.status IN (:statuses)')
             ->where('r.name = :role_name')
             ->setParameter('date', substr($date, 0, 10))
-            ->setParameter('status', 'scheduled')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->setParameter('role_name', 'doctor');
 
         $results = $qb->getQuery()->getArrayResult();
@@ -544,8 +544,8 @@ class AppointmentRepository extends ServiceEntityRepository
             ->join('a.patient', 'p')
             ->join('a.doctor', 'u')
             ->where('a.start_time > CURRENT_TIMESTAMP()')
-            ->andWhere('a.status = :status')
-            ->setParameter('status', 'scheduled')
+            ->andWhere('a.status IN (:statuses)')
+            ->setParameter('statuses', ['created', 'confirmed'])
             ->orderBy('a.start_time', 'ASC')
             ->setMaxResults(10);
 

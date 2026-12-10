@@ -15,7 +15,7 @@
                 </tr>
                 <tr>
                     <td>{{ 'appointment.show.table.patient'|trans }}</td>
-                    <td><a href="/patients/show?id={{ appointment.patient_id }}">{{ appointment.patient_name }}</a></td>
+                    <td><a href="{{ path('patient_show', {id: appointment.patient_id}) }}">{{ appointment.patient_name }}</a></td>
                 </tr>
                 <tr>
                     <td>{{ 'appointment.show.table.doctor'|trans }}</td>
@@ -31,7 +31,7 @@
                 </tr>
                 <tr>
                     <td>{{ 'appointment.show.table.status'|trans }}</td>
-                    <td>{{ appointment.status }}</td>
+                    <td>{{ ('appointment.statuses.' ~ appointment.status|replace({'-': '_'}))|trans }}</td>
                 </tr>
                 <tr>
                     <td>{{ 'appointment.show.table.notes'|trans }}</td>
@@ -42,15 +42,19 @@
 
         <div class="ui divider"></div>
 
-        <a href="/appointments/edit?id={{ appointment.id }}" class="ui primary button">
+        <a href="{{ path('appointment_edit', {id: appointment.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'appointment.show.edit'|trans }}
         </a>
-        {% if appointment.status == 'scheduled' %}
-            <a href="/medical-records/new?appointment_id={{ appointment.id }}" class="ui green button">{{ 'appointment.show.create_medical_record'|trans }}</a>
-            <form action="{{ path('appointment_cancel') }}" method="POST" style="display: inline;">
-                <input type="hidden" name="id" value="{{ appointment.id }}">
-                <button type="submit" class="ui negative button">{{ 'appointment.show.cancel'|trans }}</button>
-            </form>
+        {% if appointment.status in ['created', 'confirmed'] %}
+            <a href="{{ path('medical_records_new_get', {appointment_id: appointment.id}) }}" class="ui green button">{{ 'appointment.show.create_medical_record'|trans }}</a>
+            {% for transition in workflow_transitions(workflow_appointment, 'appointment_approval') %}
+                {% if is_granted(transition.name == 'cancel' ? 'APPOINTMENT_CANCEL' : 'APPOINTMENT_EDIT', appointment.id) %}
+                    <form action="{{ path('appointment_transition', {id: appointment.id}) }}" method="post" style="display: inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('appointment_transition_' ~ appointment.id) }}">
+                        <button class="ui button" name="transition" value="{{ transition.name }}">{{ ('appointment.workflow.' ~ transition.name)|trans }}</button>
+                    </form>
+                {% endif %}
+            {% endfor %}
         {% endif %}
         <a href="{{ path('appointment_index') }}" class="ui button">
             <i class="arrow left icon"></i> {{ 'appointment.show.back'|trans }}

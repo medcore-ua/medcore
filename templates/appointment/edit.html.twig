@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'appointment.edit.title_full'|trans({'%id%': appointment.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="{{ path('appointment_update')?id={{ appointment.id }}">
+        <form class="ui form" method="POST" action="{{ path('appointment_update') }}">
             <input type="hidden" name="id" value="{{ appointment.id }}">
             <div class="two fields">
                 {{ forms.select('patient_id', 'appointment.edit.patient'|trans, patients, appointment.patient_id, errors.patient_id ?? null, {'required': 'required'}) }}
@@ -25,14 +25,13 @@
             </div>
             <div class="two fields">
                 {{ forms.select('room_id', 'appointment.edit.room'|trans, rooms, old.room_id ?? appointment.room_id, errors.room_id ?? null, {}) }}
-                {{ forms.select('status', 'appointment.edit.status'|trans, {'scheduled': 'appointment.edit.statuses.scheduled'|trans, 'completed': 'appointment.edit.statuses.completed'|trans, 'cancelled': 'appointment.edit.statuses.cancelled'|trans, 'no-show': 'appointment.edit.statuses.no_show'|trans}, old.status ?? appointment.status, errors.status ?? null, {'required': 'required'}) }}
             </div>
             {{ forms.textarea('notes', 'appointment.edit.notes'|trans, old.notes ?? appointment.notes, 'appointment.edit.notes_placeholder'|trans) }}
 
             <div class="ui divider"></div>
 
             {{ ui.button('appointment.edit.save'|trans, 'primary', '', 'save') }}
-            <a href="/appointments/show?id={{ appointment.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'appointment.edit.cancel'|trans }}</a>
+            <a href="{{ path('appointment_show', {id: appointment.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'appointment.edit.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}

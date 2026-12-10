@@ -7,6 +7,8 @@ appointment:
     legend: "Легенда"
     status_legend: "Статуси записів:"
   statuses:
+    created: "Створено"
+    confirmed: "Підтверджено"
     scheduled: "Заплановано"
     completed: "Виконано"
     cancelled: "Скасований"
@@ -157,3 +159,8 @@ appointment:
     cancel_button: "Скасувати"
     confirm_cancel: "Ви впевнені, що хочете скасувати цю заявку?"
     no_entries: "Наразі немає записів у списку очікування."
+appointment.workflow.confirm: "Підтвердити"
+
+appointment.workflow.complete: "Завершити"
+
+appointment.workflow.cancel: "Скасувати"

@@ -45,9 +45,9 @@ class AppointmentInputDto
     #[Groups(['appointment:write'])]
     public string $end_time = '';
 
-    #[Assert\Choice(choices: ['scheduled', 'confirmed', 'completed', 'cancelled'])]
+    #[Assert\Choice(choices: ['created', 'confirmed', 'completed', 'cancelled'])]
     #[Groups(['appointment:write'])]
-    public string $status = 'scheduled';
+    public string $status = 'created';
 
     #[Groups(['appointment:write'])]
     public ?string $notes = null;

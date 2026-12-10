@@ -24,6 +24,10 @@
 
 namespace App\Http\Appointment\App;
 
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Workflow\WorkflowInterface;
 use App\Domain\Appointment\AppointmentRepository;
 use App\Domain\Appointment\WaitlistRepository;
 use App\Domain\Billing\ServiceRepository;
@@ -331,7 +335,7 @@ class AppAppointmentController extends AbstractController
             ]);
         }
 
-        $dataToSave = $rawInput;
+        $dataToSave = array_diff_key($rawInput, ['status' => true]);
         $dataToSave['waitlist_id'] = ($waitlistId > 0) ? $waitlistId : null;
 
         $this->appointmentRepository->save($dataToSave);
@@ -401,7 +405,8 @@ class AppAppointmentController extends AbstractController
         $events = [];
 
         $statusColors = [
-            'scheduled' => '#2185d0',
+            'created' => '#2185d0',
+            'confirmed' => '#00b5ad',
             'completed' => '#21ba45',
             'cancelled' => '#db2828',
             'no-show' => '#fbbd08',
@@ -444,7 +449,10 @@ class AppAppointmentController extends AbstractController
             return new Response("Запис не знайдено", 404);
         }
 
-        return $this->render('appointment/show.html.twig', ['appointment' => $appointment]);
+        return $this->render('appointment/show.html.twig', [
+            'appointment' => $appointment,
+            'workflow_appointment' => $this->appointmentRepository->find($id),
+        ]);
     }
 
     #[Route('/appointments/edit', name: 'appointment_edit', methods: ['GET'])]
@@ -530,7 +538,6 @@ class AppAppointmentController extends AbstractController
             'room_id' => ['numeric'],
             'start_time' => ['required', 'datetime'],
             'end_time' => ['required', 'datetime'],
-            'status' => ['required', 'in:scheduled,completed,cancelled,no-show'],
         ];
 
         if (! empty($_POST['start_time']) && ! empty($_POST['end_time'])) {
@@ -608,42 +615,46 @@ class AppAppointmentController extends AbstractController
             ]);
         }
 
-        $this->appointmentRepository->update($id, $_POST);
+        $this->appointmentRepository->update($id, array_diff_key($_POST, ['status' => true]));
         return $this->redirectToRoute('appointment_show', ['id' => $id]);
     }
 
-    #[Route('/appointments/cancel', name: 'appointment_cancel', methods: ['POST'])]
-    public function cancel() : Response
-    {
-        $id = (int)($_POST['id'] ?? 0);
-        $this->denyAccessUnlessGranted('APPOINTMENT_CANCEL', $id);
-
-        $appointment = $this->appointmentRepository->findById($id);
-
-        if (! $appointment) {
-            return new Response("Запис не знайдено", 404);
+    #[Route('/appointments/{id}/transition', name: 'appointment_transition', methods: ['POST'])]
+    public function transition(
+        int $id,
+        Request $request,
+        EntityManagerInterface $entityManager,
+        #[Autowire(service: 'state_machine.appointment_approval')] WorkflowInterface $workflow
+    ) : Response {
+        $transition = $request->request->getString('transition');
+        $this->denyAccessUnlessGranted('cancel' === $transition ? 'APPOINTMENT_CANCEL' : 'APPOINTMENT_EDIT', $id);
+        if (! $this->isCsrfTokenValid('appointment_transition_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException();
         }
 
-        $this->appointmentRepository->updateStatus($id, 'cancelled');
+        $entityManager->wrapInTransaction(function () use ($id, $transition, $workflow) : void {
+            $appointment = $this->appointmentRepository->find($id, \Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE);
+            if (! $appointment) {
+                throw $this->createNotFoundException();
+            }
+            if (
+                ! in_array($appointment->getStatus(), $workflow->getDefinition()->getPlaces(), true)
+                || ! $workflow->can($appointment, $transition)
+            ) {
+                throw $this->createAccessDeniedException();
+            }
+            $workflow->apply($appointment, $transition);
 
-        $patient = $this->patientRepository->findById($appointment['patient_id']);
-        $doctor = $this->userRepository->findById($appointment['doctor_id']);
-
-        if ($patient) {
-            $messagePatient = sprintf(
-                'Ваш запис до лікаря %s на %s скасовано.',
-                $doctor['first_name'] . ' ' . $doctor['last_name'],
-                $appointment['start_time']
-            );
-        }
-        if ($doctor) {
-            $messageDoctor = sprintf(
-                'Запис пацієнта %s на %s скасовано.',
-                $patient['first_name'] . ' ' . $patient['last_name'],
-                $appointment['start_time']
-            );
-            $this->notificationService->createNotification($doctor['id'], $messageDoctor);
-        }
+            if ('cancel' === $transition && $appointment->getDoctor() && $appointment->getPatient()) {
+                $patient = $appointment->getPatient();
+                $this->notificationService->createNotification($appointment->getDoctor()->getId(), sprintf(
+                    'Запис пацієнта %s %s на %s скасовано.',
+                    $patient->getFirstName(),
+                    $patient->getLastName(),
+                    $appointment->getStartTime()->format('Y-m-d H:i')
+                ));
+            }
+        });
 
         return $this->redirectToRoute('appointment_show', ['id' => $id]);
     }
