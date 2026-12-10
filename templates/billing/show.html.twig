@@ -15,7 +15,7 @@
                 </tr>
                 <tr>
                     <td>{{ 'billing.show.table.patient'|trans }}</td>
-                    <td><a href="/patients/show?id={{ invoice.patient_id }}">{{ invoice.patient_name }}</a></td>
+                    <td><a href="{{ path('patient_show', {id: invoice.patient_id}) }}">{{ invoice.patient_name }}</a></td>
                 </tr>
                 <tr>
                     <td>{{ 'billing.show.table.amount'|trans }}</td>
@@ -66,7 +66,7 @@
 
         <div class="ui divider"></div>
 
-        <a href="/billing/edit?id={{ invoice.id }}" class="ui primary button">
+        <a href="{{ path('billing_edit', {id: invoice.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'billing.show.edit'|trans }}
         </a>
         <a href="{{ path('billing_index') }}" class="ui button">
@@ -120,7 +120,7 @@
         <div class="ui divider"></div>
 
         <h3 class="ui header">{{ 'billing.show.add_payment'|trans }}</h3>
-        <form class="ui form" action="/billing/add-payment" method="POST">
+        <form class="ui form" action="{{ path('billing_add_payment') }}" method="POST">
             <input type="hidden" name="invoice_id" value="{{ invoice.id }}">
             <div class="two fields">
                 <div class="field {% if errors.amount ?? null %}error{% endif %}">

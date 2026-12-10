@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'billing.new.header'|trans }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/billing/new">
+        <form class="ui form" method="POST" action="{{ path('billing_store') }}">
             <div class="two fields">
                 {{ forms.select('patient_id', 'billing.new.patient'|trans, patients, old.patient_id ?? null, errors.patient_id ?? null, {'required': 'required'}) }}
                 {{ forms.input('amount', 'billing.new.amount'|trans, old.amount ?? null, 'number', 'billing.new.amount_placeholder'|trans, errors.amount ?? null, {'step': '0.01', 'required': 'required'}) }}

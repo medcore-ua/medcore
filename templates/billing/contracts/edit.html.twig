@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'billing.contracts.edit.header'|trans({'%id%': contract.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/billing/contracts/edit?id={{ contract.id }}" enctype="multipart/form-data">
+        <form class="ui form" method="POST" action="{{ path('billing_contracts_update', {id: contract.id}) }}" enctype="multipart/form-data">
             {{ forms.input('title', 'billing.contracts.new.title_label'|trans, old.title ?? contract.title, 'text', 'billing.contracts.new.title_placeholder'|trans, errors.title ?? null, {'required': 'required'}) }}
             {{ forms.textarea('description', 'billing.contracts.new.description_label'|trans, old.description ?? contract.description, 'billing.contracts.new.description_placeholder'|trans, errors.description ?? null) }}
             
@@ -25,7 +25,7 @@
             <div class="field {% if errors.contract_file ?? null %}error{% endif %}">
                 <label>{{ 'billing.contracts.new.contract_file_label'|trans }}</label>
                 {% if contract.file_path %}
-                    <p>{{ 'billing.contracts.edit.current_file'|trans }} <a href="/billing/contracts/{{ contract.id }}/download">{{ contract.file_path | split('/') | last }}</a></p>
+                    <p>{{ 'billing.contracts.edit.current_file'|trans }} <a href="{{ path('billing_contracts_download', {id: contract.id}) }}">{{ contract.file_path | split('/') | last }}</a></p>
                     <p>{{ 'billing.contracts.edit.upload_new'|trans }}</p>
                 {% endif %}
                 <div class="ui action input">
@@ -49,7 +49,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('billing.contracts.edit.save_button'|trans, 'primary', '', 'save') }}
-            <a href="/billing/contracts/show?id={{ contract.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'billing.contracts.edit.cancel_button'|trans }}</a>
+            <a href="{{ path('billing_contracts_show', {id: contract.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'billing.contracts.edit.cancel_button'|trans }}</a>
         </form>
     </div>
 {% endblock %}

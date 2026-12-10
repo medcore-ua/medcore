@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'billing.edit.header'|trans({'%id%': invoice.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/billing/edit?id={{ invoice.id }}">
+        <form class="ui form" method="POST" action="{{ path('billing_update', {id: invoice.id}) }}">
             <div class="two fields">
                 {{ forms.select('patient_id', 'billing.edit.patient_label'|trans, patients, old.patient_id ?? invoice.patient_id, errors.patient_id ?? null, {'required': 'required', 'disabled': 'disabled'}) }}
                 {{ forms.input('amount', 'billing.edit.amount_label'|trans, old.amount ?? invoice.amount, 'number', '0.00', errors.amount ?? null, {'step': '0.01', 'required': 'required'}) }}
@@ -26,7 +26,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('billing.edit.save_button'|trans, 'primary', '', 'save') }}
-            <a href="/billing/show?id={{ invoice.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'billing.edit.cancel_button'|trans }}</a>
+            <a href="{{ path('billing_show', {id: invoice.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'billing.edit.cancel_button'|trans }}</a>
         </form>
     </div>
 {% endblock %}

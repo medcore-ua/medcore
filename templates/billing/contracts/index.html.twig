@@ -43,10 +43,10 @@
                             <td>{{ contract.end_date ? contract.end_date|date('Y-m-d') : 'billing.contracts.not_specified'|trans }}</td>
                             <td>{{ contract.status }}</td>
                             <td>
-                                <a href="/billing/contracts/show?id={{ contract.id }}" class="ui icon button">
+                                <a href="{{ path('billing_contracts_show', {id: contract.id}) }}" class="ui icon button">
                                     <i class="eye icon"></i>
                                 </a>
-                                <a href="/billing/contracts/edit?id={{ contract.id }}" class="ui icon button">
+                                <a href="{{ path('billing_contracts_edit', {id: contract.id}) }}" class="ui icon button">
                                     <i class="edit icon"></i>
                                 </a>
                                 <form action="{{ path('billing_contracts_delete', {id: contract.id}) }}" method="POST" style="display: inline;" onsubmit="return confirm('{{ 'billing.contracts.delete_confirm'|trans|e('js') }}');">

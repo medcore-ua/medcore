@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'billing.bundles.new.header'|trans }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/billing/bundles/new">
+        <form class="ui form" method="POST" action="{{ path('billing_bundles_new_post') }}">
             {{ forms.input('name', 'billing.bundles.new.name_label'|trans, old.name ?? '', 'text', 'billing.bundles.new.name_placeholder'|trans, errors.name ?? null, {'required': 'required'}) }}
             {{ forms.textarea('description', 'billing.bundles.new.description_label'|trans, old.description ?? '', 'billing.bundles.new.description_placeholder'|trans, errors.description ?? null) }}
             {{ forms.input('price', 'billing.bundles.new.price_label'|trans, old.price ?? '', 'number', '0.00', errors.price ?? null, {'step': '0.01', 'required': 'required'}) }}
@@ -38,7 +38,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('billing.bundles.new.save_button'|trans, 'primary', '', 'save') }}
-            <a href="/billing/bundles" class="ui button"><i class="arrow left icon"></i> {{ 'billing.bundles.new.cancel_button'|trans }}</a>
+            <a href="{{ path('billing_bundles_index') }}" class="ui button"><i class="arrow left icon"></i> {{ 'billing.bundles.new.cancel_button'|trans }}</a>
         </form>
     </div>
 {% endblock %}

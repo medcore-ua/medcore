@@ -45,7 +45,7 @@
                     <td>{{ 'billing.contracts.show.table.contract_file'|trans }}</td>
                     <td>
                         {% if contract.file_path %}
-                            <a href="/billing/contracts/{{ contract.id }}/download" class="ui basic button">
+                            <a href="{{ path('billing_contracts_download', {id: contract.id}) }}" class="ui basic button">
                                 <i class="download icon"></i> {{ 'billing.contracts.show.download_file'|trans }}
                             </a>
                         {% else %}
@@ -66,7 +66,7 @@
 
         <div class="ui divider"></div>
 
-        <a href="/billing/contracts/edit?id={{ contract.id }}" class="ui primary button">
+        <a href="{{ path('billing_contracts_edit', {id: contract.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'billing.contracts.show.edit'|trans }}
         </a>
         <a href="{{ path('billing_contracts_index') }}" class="ui button">

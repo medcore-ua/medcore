@@ -27,7 +27,7 @@
 
         <div class="ui divider"></div>
 
-        <form class="ui form" method="get" action="/billing">
+        <form class="ui form" method="get" action="{{ path('billing_index') }}">
             <div class="field">
                 <div class="ui icon input">
                     <input type="text" name="search" value="{{ searchTerm|default('') }}" placeholder="{{ 'billing.list.search_placeholder'|trans }}">
@@ -56,10 +56,10 @@
                         <td>{{ invoice.status }}</td>
                         <td>{{ invoice.issued_date|date('Y-m-d H:i') }}</td>
                         <td>
-                            <a href="/billing/show?id={{ invoice.id }}" class="ui icon button">
+                            <a href="{{ path('billing_show', {id: invoice.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
-                            <a href="/billing/edit?id={{ invoice.id }}" class="ui icon button">
+                            <a href="{{ path('billing_edit', {id: invoice.id}) }}" class="ui icon button">
                                 <i class="edit icon"></i>
                             </a>
                         </td>

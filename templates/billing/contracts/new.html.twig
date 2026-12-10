@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'billing.contracts.new.header'|trans }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/billing/contracts/new" enctype="multipart/form-data">
+        <form class="ui form" method="POST" action="{{ path('billing_contracts_store') }}" enctype="multipart/form-data">
             {{ forms.input('title', 'billing.contracts.new.title_label'|trans, old.title ?? '', 'text', 'billing.contracts.new.title_placeholder'|trans, errors.title ?? null, {'required': 'required'}) }}
             {{ forms.textarea('description', 'billing.contracts.new.description_label'|trans, old.description ?? '', 'billing.contracts.new.description_placeholder'|trans, errors.description ?? null) }}
             
