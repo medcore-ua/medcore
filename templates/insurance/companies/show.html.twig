@@ -38,7 +38,7 @@
 
         <div class="ui divider"></div>
 
-        <a href="/insurance/companies/edit?id={{ company.id }}" class="ui primary button">
+        <a href="{{ path('insurance_companies_edit_get', {id: company.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'insurance.companies.show.edit'|trans }}
         </a>
         <a href="{{ path('insurance_companies_index') }}" class="ui button">

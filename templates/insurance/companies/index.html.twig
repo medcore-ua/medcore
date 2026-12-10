@@ -37,10 +37,10 @@
                         <td>{{ company.phone }}</td>
                         <td>{{ company.email }}</td>
                         <td>
-                            <a href="/insurance/companies/show?id={{ company.id }}" class="ui icon button">
+                            <a href="{{ path('insurance_companies_show', {id: company.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
-                            <a href="/insurance/companies/edit?id={{ company.id }}" class="ui icon button">
+                            <a href="{{ path('insurance_companies_edit_get', {id: company.id}) }}" class="ui icon button">
                                 <i class="edit icon"></i>
                             </a>
                         </td>

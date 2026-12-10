@@ -7,7 +7,7 @@
         <h2 class="ui header">{{ 'insurance.companies.new.header'|trans }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" action="/insurance/companies/new" method="POST">
+        <form class="ui form" action="{{ path('insurance_companies_new_post') }}" method="POST">
             <div class="field">
                 <label>{{ 'insurance.companies.new.name_label'|trans }}</label>
                 <input type="text" name="name" placeholder="{{ 'insurance.companies.new.name_placeholder'|trans }}" value="{{ old.name }}" required>

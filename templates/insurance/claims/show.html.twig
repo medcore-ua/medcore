@@ -41,11 +41,11 @@
                     <tbody>
                         <tr>
                             <td>{{ 'insurance.claims.show.table.invoice'|trans }}</td>
-                            <td><a href="/billing/show?id={{ claim.invoice_id }}">{{ 'insurance.claims.show.table.invoice_link'|trans({'%id%': claim.invoice_id}) }}</a></td>
+                            <td><a href="{{ path('billing_show', {id: claim.invoice_id}) }}">{{ 'insurance.claims.show.table.invoice_link'|trans({'%id%': claim.invoice_id}) }}</a></td>
                         </tr>
                         <tr>
                             <td>{{ 'insurance.claims.show.table.patient'|trans }}</td>
-                            <td><a href="/patients/show?id={{ claim.patient_id }}">{{ claim.patient_name }}</a></td>
+                            <td><a href="{{ path('patient_show', {id: claim.patient_id}) }}">{{ claim.patient_name }}</a></td>
                         </tr>
                         <tr>
                             <td>{{ 'insurance.claims.show.table.company'|trans }}</td>
@@ -59,7 +59,7 @@
         <div class="ui divider"></div>
 
         <h3 class="ui header">{{ 'insurance.claims.show.update_status_header'|trans }}</h3>
-        <form class="ui form" action="/insurance/claims/update-status" method="POST">
+        <form class="ui form" action="{{ path('insurance_claims_update_status') }}" method="POST">
             <input type="hidden" name="id" value="{{ claim.id }}">
             <div class="two fields">
                 <div class="field">

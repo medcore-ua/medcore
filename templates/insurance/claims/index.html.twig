@@ -28,7 +28,7 @@
                 {% for claim in claims %}
                     <tr>
                         <td>{{ claim.id }}</td>
-                        <td><a href="/billing/show?id={{ claim.invoice_id }}">{{ claim.invoice_id }}</a></td>
+                        <td><a href="{{ path('billing_show', {id: claim.invoice_id}) }}">{{ claim.invoice_id }}</a></td>
                         <td>{{ claim.patient_name }}</td>
                         <td>{{ claim.insurance_company_name }}</td>
                         <td>{{ claim.total_claimed|number_format(2, ',', ' ') }}</td>
@@ -49,7 +49,7 @@
                         </td>
                         <td>{{ claim.submitted_at ? claim.submitted_at|date('Y-m-d') : '' }}</td>
                         <td>
-                            <a href="/insurance/claims/show?id={{ claim.id }}" class="ui icon button">
+                            <a href="{{ path('insurance_claims_show', {id: claim.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
                         </td>

@@ -7,7 +7,7 @@
         <h2 class="ui header">{{ 'insurance.companies.edit.header'|trans({'%id%': company.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" action="/insurance/companies/edit?id={{ company.id }}" method="POST">
+        <form class="ui form" action="{{ path('insurance_companies_edit_post', {id: company.id}) }}" method="POST">
             <div class="field">
                 <label>{{ 'insurance.companies.new.name_label'|trans }}</label>
                 <input type="text" name="name" placeholder="{{ 'insurance.companies.new.name_placeholder'|trans }}" value="{{ company.name }}" required>
@@ -33,7 +33,7 @@
             <button class="ui primary button" type="submit"><i class="save icon"></i> {{ 'insurance.companies.edit.save_button'|trans }}</button>
             <a href="{{ path('insurance_companies_index') }}" class="ui button"><i class="arrow left icon"></i> {{ 'insurance.companies.new.cancel_button'|trans }}</a>
 
-            <form action="/insurance/companies/delete" method="POST" style="display: inline-block;">
+            <form action="{{ path('insurance_companies_delete') }}" method="POST" style="display: inline-block;">
                 <input type="hidden" name="id" value="{{ company.id }}">
                 <button class="ui negative button" type="submit" onclick="return confirm('{{ 'insurance.companies.edit.delete_confirm'|trans }}');">{{ 'insurance.companies.edit.delete_button'|trans }}</button>
             </form>
