@@ -14,7 +14,7 @@
             <div id="news-container">
                 <ul class="news-list" id="main-news-list">
                     {% for newsItem in newsArticles %}
-                        <li class="news-item" data-id="{{ newsItem.id }}">
+                        <li class="news-item" data-id="{{ newsItem.id }}" data-url="{{ path('news_show', {id: newsItem.id}) }}">
                             <div class="news-item__header">
                                 <span class="news-item__date">{{ newsItem.published_at|date("d.m.Y") }}</span>
                                 <div class="news-item__title">{{ newsItem.title }}</div>
@@ -43,9 +43,8 @@
             mainNewsList.addEventListener('click', (e) => {
                 const item = e.target.closest('.news-item');
                 if (item) {
-                    const newsId = item.dataset.id;
-                    if (newsId) {
-                        window.location.href = `/news/${newsId}`; // Navigate to the detail page
+                    if (item.dataset.url) {
+                        window.location.href = item.dataset.url; // Navigate to the detail page
                     }
                 }
             });

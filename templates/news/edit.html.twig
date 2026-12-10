@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'news.admin.edit.title_full'|trans({'%id%': newsArticle.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/admin/news/edit/{{ newsArticle.id }}">
+        <form class="ui form" method="POST" action="{{ path('admin_news_update', {id: newsArticle.id}) }}">
             {{ forms.input('title', 'news.admin.edit.title_field'|trans, old.title ?? newsArticle.title, 'text', 'news.admin.edit.title_placeholder'|trans, errors.title, {'required': 'required'}) }}
             {{ forms.textarea('meta', 'news.admin.edit.meta'|trans, old.meta ?? newsArticle.meta, 'news.admin.edit.meta_placeholder'|trans, errors.meta) }}
             {{ forms.textarea('content', 'news.admin.edit.content'|trans, old.content ?? newsArticle.content, 'news.admin.edit.content_placeholder'|trans, errors.content, {'required': 'required'}) }}

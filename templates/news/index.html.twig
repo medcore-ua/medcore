@@ -36,10 +36,10 @@
                     <td>{{ article.published_at|date('Y-m-d H:i') }}</td>
                     <td>{{ article.is_published ? 'news.admin.list.status_published'|trans : 'news.admin.list.status_draft'|trans }}</td>
                     <td>
-                        <a href="/admin/news/edit/{{ article.id }}" class="ui icon button">
+                        <a href="{{ path('admin_news_edit', {id: article.id}) }}" class="ui icon button">
                             <i class="edit icon"></i>
                         </a>
-                        <form action="/admin/news/delete/{{ article.id }}" method="post" style="display: inline;">
+                        <form action="{{ path('admin_news_delete', {id: article.id}) }}" method="post" style="display: inline;">
                             <button type="submit" class="ui icon button" onclick="return confirm('{{ 'news.admin.list.confirm_delete'|trans }}');">
                                 <i class="trash icon"></i>
                             </button>
