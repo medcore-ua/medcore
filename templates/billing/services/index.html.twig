@@ -45,9 +45,11 @@
                                 {% endif %}
                             </td>
                             <td>
-                                <a href="/billing/services/edit?id={{ service.id }}" class="ui icon button">
-                                    <i class="edit icon"></i>
-                                </a>
+                                {% if is_granted('ROLE_ADMIN_MANAGE') %}
+                                    <a href="{{ path('admin_services_edit', {id: service.id}) }}" class="ui icon button">
+                                        <i class="edit icon"></i>
+                                    </a>
+                                {% endif %}
                                 {# <a href="/billing/services/delete?id={{ service.id }}" class="ui icon button red">
                                     <i class="trash icon"></i>
                                 </a> #}
