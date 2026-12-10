@@ -10,7 +10,7 @@
         <div class="ui divider"></div>
 
         <h3 class="ui header">{{ 'appointment.waitlist.add_form_title'|trans }}</h3>
-        <form class="ui form" action="/appointments/waitlist/add" method="POST">
+        <form class="ui form" action="{{ path('appointment_add_waitlist') }}" method="POST">
             <div class="two fields">
                 <div class="field {% if errors.patient_id ?? null %}error{% endif %}">
                     <label>{{ 'appointment.waitlist.patient_label'|trans }}</label>
@@ -101,8 +101,8 @@
                         <td>{{ entry.status }}</td>
                         <td>{{ entry.created_at|date('Y-m-d H:i') }}</td>
                         <td>
-                            <a href="/appointments/waitlist/fulfill?id={{ entry.id }}" class="ui green button">{{ 'appointment.waitlist.fulfill_button'|trans }}</a>
-                            <form action="/appointments/waitlist/cancel" method="POST" style="display:inline;">
+                            <a href="{{ path('appointment_fulfill_waitlist', {id: entry.id}) }}" class="ui green button">{{ 'appointment.waitlist.fulfill_button'|trans }}</a>
+                            <form action="{{ path('appointment_cancel_waitlist') }}" method="POST" style="display:inline;">
                                 <input type="hidden" name="id" value="{{ entry.id }}">
                                 <button type="submit" class="ui red button" onclick="return confirm('{{ 'appointment.waitlist.confirm_cancel'|trans }}');">{{ 'appointment.waitlist.cancel_button'|trans }}</button>
                             </form>

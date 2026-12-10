@@ -111,7 +111,7 @@
                 resetSelection();
 
                 $.ajax({
-                    url: '/api/appointments/available-slots',
+                    url: '{{ path('appointment_available_slots_api')|e('js') }}',
                     data: {
                         doctor_id: doctorId,
                         service_id: serviceId,

@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', function() {
         slotsContainer.innerHTML = '<p style="grid-column: 1 / -1; color: var(--muted); margin: 0; padding: 10px 0; text-align: center;">Завантаження...</p>';
         saveButton.disabled = true;
         
-        fetch(`/api/appointments/available-slots?doctor_id=${doctorId}&service_id=${serviceId}&date=${date}`)
+        fetch('{{ path('appointment_available_slots_api')|e('js') }}' + '?' + new URLSearchParams({ doctor_id: doctorId, service_id: serviceId, date: date }))
             .then(response => response.json())
             .then(slots => {
                 slotsContainer.innerHTML = '';
