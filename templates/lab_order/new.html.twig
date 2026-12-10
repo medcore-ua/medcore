@@ -12,12 +12,12 @@
         <p><strong>{{ 'lab_order.new.medical_record_id'|trans }}</strong> {{ medical_record.id }}</p>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/lab-orders/new?record_id={{ medical_record.id }}">
+        <form class="ui form" method="POST" action="{{ path('lab_orders_new_post', {record_id: medical_record.id}) }}">
             {{ forms.input('order_code', 'lab_order.new.order_code'|trans, old.order_code ?? null, 'text', 'lab_order.new.order_code_placeholder'|trans, errors.order_code ?? null, {'required': 'required'}) }}
             {{ forms.textarea('notes', 'lab_order.new.notes'|trans, old.notes ?? null, 'lab_order.new.notes_placeholder'|trans, errors.notes ?? null) }}
 
             {{ ui.button('lab_order.new.save'|trans, 'primary', '', 'save') }}
-            <a href="/medical-records/show?id={{ medical_record.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'lab_order.new.cancel'|trans }}</a>
+            <a href="{{ path('medical_records_show', {id: medical_record.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'lab_order.new.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}

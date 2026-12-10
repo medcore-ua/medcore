@@ -25,7 +25,7 @@
             </div>
         {% endif %}
 
-        <form class="ui form" action="/lab-orders/import/process" method="POST" enctype="multipart/form-data">
+        <form class="ui form" action="{{ path('lab_orders_import_post') }}" method="POST" enctype="multipart/form-data">
             <div class="field">
                 <label>{{ 'lab_order.import.file_label'|trans }}</label>
                 <div class="ui action input">

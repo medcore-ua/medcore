@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'lab_order.edit.header'|trans({'%id%': order.id}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/lab-orders/edit">
+        <form class="ui form" method="POST" action="{{ path('lab_orders_edit_post') }}">
             <input type="hidden" name="id" value="{{ order.id }}">
             <p><strong>{{ 'lab_order.edit.patient'|trans }}</strong> {{ order.patient_name }}</p>
             <p><strong>{{ 'lab_order.edit.doctor'|trans }}</strong> {{ order.doctor_name }}</p>
@@ -22,7 +22,7 @@
             {{ forms.textarea('notes', 'lab_order.edit.notes'|trans, old.notes ?? order.notes, 'lab_order.edit.notes_placeholder'|trans, errors.notes ?? null) }}
 
             {{ ui.button('lab_order.edit.save'|trans, 'primary', '', 'save') }}
-            <a href="/lab-orders/show?id={{ order.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'lab_order.edit.cancel'|trans }}</a>
+            <a href="{{ path('lab_orders_show_get', {id: order.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'lab_order.edit.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}

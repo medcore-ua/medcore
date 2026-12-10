@@ -15,7 +15,7 @@
                 </tr>
                 <tr>
                     <td>{{ 'lab_order.show.table.patient'|trans }}</td>
-                    <td><a href="/patients/show?id={{ order.patient_id }}">{{ order.patient_name }}</a></td>
+                    <td><a href="{{ path('patient_show', {id: order.patient_id}) }}">{{ order.patient_name }}</a></td>
                 </tr>
                 <tr>
                     <td>{{ 'lab_order.show.table.doctor'|trans }}</td>
@@ -23,7 +23,7 @@
                 </tr>
                 <tr>
                     <td>{{ 'lab_order.show.table.medical_record_id'|trans }}</td>
-                    <td><a href="/medical-records/show?id={{ order.medical_record_id }}">{{ order.medical_record_id }}</a></td>
+                    <td><a href="{{ path('medical_records_show', {id: order.medical_record_id}) }}">{{ order.medical_record_id }}</a></td>
                 </tr>
                 <tr>
                     <td>{{ 'lab_order.show.table.order_code'|trans }}</td>
@@ -64,9 +64,9 @@
 
         <div class="ui divider"></div>
 
-        <a href="/lab-orders/edit?id={{ order.id }}" class="ui primary button">
+        <a href="{{ path('lab_orders_edit_get', {id: order.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'lab_order.show.edit'|trans }}
         </a>
-        <a href="/medical-records/show?id={{ order.medical_record_id }}" class="ui button">{{ 'lab_order.show.back'|trans }}</a>
+        <a href="{{ path('medical_records_show', {id: order.medical_record_id}) }}" class="ui button">{{ 'lab_order.show.back'|trans }}</a>
     </div>
 {% endblock %}
