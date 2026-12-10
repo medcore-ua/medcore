@@ -49,9 +49,11 @@
                                 <a href="/billing/contracts/edit?id={{ contract.id }}" class="ui icon button">
                                     <i class="edit icon"></i>
                                 </a>
-                                <a href="/billing/contracts/delete?id={{ contract.id }}" class="ui icon button red">
-                                    <i class="trash icon"></i>
-                                </a>
+                                <form action="{{ path('billing_contracts_delete', {id: contract.id}) }}" method="POST" style="display: inline;" onsubmit="return confirm('{{ 'billing.contracts.delete_confirm'|trans|e('js') }}');">
+                                    <button type="submit" class="ui icon button red">
+                                        <i class="trash icon"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     {% else %}

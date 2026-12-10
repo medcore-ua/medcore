@@ -106,6 +106,7 @@ billing:
     list_title: "Contract Management"
     add_contract: "Add Contract"
     no_contracts: "No contracts to display."
+    delete_confirm: "Delete this contract?"
     table:
       id: "ID"
       title: "Title"

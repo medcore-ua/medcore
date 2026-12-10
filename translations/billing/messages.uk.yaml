@@ -106,6 +106,7 @@ billing:
     list_title: "Керування контрактами"
     add_contract: "Додати контракт"
     no_contracts: "Немає контрактів для відображення."
+    delete_confirm: "Видалити цей контракт?"
     table:
       id: "ID"
       title: "Назва"
