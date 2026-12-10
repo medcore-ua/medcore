@@ -13,7 +13,7 @@
 
         <div class="ui divider"></div>
 
-        <form class="ui form" method="GET" action="/prescriptions">
+        <form class="ui form" method="GET" action="{{ path('prescription_index') }}">
             <div class="field">
                 <div class="ui icon input">
                     <input type="text" name="search" placeholder="{{ 'prescription.list.search_placeholder'|trans }}" value="{{ searchTerm ?? '' }}">
@@ -40,7 +40,7 @@
                         <td>{{ prescription.doctor_name }}</td>
                         <td>{{ prescription.issue_date|date('Y-m-d') }}</td>
                         <td>
-                            <a href="/prescriptions/show?id={{ prescription.id }}" class="ui icon button">
+                            <a href="{{ path('prescription_show', {id: prescription.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
                             {# <a href="/prescriptions/edit?id={{ prescription.id }}" class="ui icon button">

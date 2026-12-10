@@ -9,7 +9,7 @@
         <h2 class="ui header">{{ 'prescription.new.title_full'|trans({'%first_name%': patient.first_name, '%last_name%': patient.last_name}) }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/prescriptions/new">
+        <form class="ui form" method="POST" action="{{ path('prescription_store') }}">
             <input type="hidden" name="patient_id" value="{{ patient.id }}">
             <div class="two fields">
                 <div class="field {% if errors.doctor_id ?? null %}error{% endif %}">
@@ -56,7 +56,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('prescription.new.save'|trans, 'primary', '', 'save') }}
-            <a href="/patients/show?id={{ patient.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'prescription.new.cancel'|trans }}</a>
+            <a href="{{ path('patient_show', {id: patient.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'prescription.new.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}

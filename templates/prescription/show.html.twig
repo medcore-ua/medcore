@@ -11,7 +11,7 @@
             <tbody>
                 <tr>
                     <td>{{ 'prescription.show.table.patient'|trans }}</td>
-                    <td><a href="/patients/show?id={{ prescription.patient_id }}">{{ prescription.patient_name }}</a></td>
+                    <td><a href="{{ path('patient_show', {id: prescription.patient_id}) }}">{{ prescription.patient_name }}</a></td>
                 </tr>
                 <tr>
                     <td>{{ 'prescription.show.table.doctor'|trans }}</td>
@@ -21,7 +21,7 @@
                     <td>{{ 'prescription.show.table.medical_record'|trans }}</td>
                     <td>
                         {% if prescription.medical_record_id %}
-                            <a href="/medical-records/show?id={{ prescription.medical_record_id }}">#{{ prescription.medical_record_id }}</a>
+                            <a href="{{ path('medical_records_show', {id: prescription.medical_record_id}) }}">#{{ prescription.medical_record_id }}</a>
                         {% else %}
                             {{ 'prescription.show.no_medical_record'|trans }}
                         {% endif %}
@@ -76,6 +76,6 @@
         <div class="ui divider"></div>
 
         {# <a href="/prescriptions/edit?id={{ prescription.id }}" class="ui primary button">{{ 'prescription.show.edit'|trans }}</a> #}
-        <a href="/patients/show?id={{ prescription.patient_id }}" class="ui button">{{ 'prescription.show.back'|trans }}</a>
+        <a href="{{ path('patient_show', {id: prescription.patient_id}) }}" class="ui button">{{ 'prescription.show.back'|trans }}</a>
     </div>
 {% endblock %}
