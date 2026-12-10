@@ -29,7 +29,7 @@
         } %}
         {% set selected_period = old.period ?? definition.period ?? 'day' %}
 
-        <form class="ui form" method="POST" action="/kpi/definitions/edit?id={{ definition.id }}">
+        <form class="ui form" method="POST" action="{{ path('admin_kpi_definitions_update', {id: definition.id}) }}">
             {{ forms.input('name', 'kpi.definitions.new.name'|trans, old.name ?? definition.name, 'text', 'kpi.definitions.new.name_placeholder'|trans, errors.name ?? null, {'required': 'required'}) }}
             {{ forms.textarea('description', 'kpi.definitions.new.description'|trans, old.description ?? definition.description, 'kpi.definitions.new.description_placeholder'|trans, errors.description ?? null) }}
             {{ forms.select('kpi_type', 'kpi.definitions.new.kpi_type'|trans, kpi_options, selected_type, errors.kpi_type ?? null, {'required': 'required'}) }}
@@ -46,7 +46,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('kpi.definitions.edit.save'|trans, 'primary', '', 'save') }}
-            <a href="/kpi/definitions" class="ui button"><i class="arrow left icon"></i> {{ 'kpi.definitions.edit.cancel'|trans }}</a>
+            <a href="{{ path('admin_kpi_definitions_index') }}" class="ui button"><i class="arrow left icon"></i> {{ 'kpi.definitions.edit.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}

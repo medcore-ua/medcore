@@ -49,10 +49,10 @@
                                 {% endif %}
                             </td>
                             <td>
-                                <a href="/kpi/definitions/edit?id={{ definition.id }}" class="ui icon button">
+                                <a href="{{ path('admin_kpi_definitions_edit', {id: definition.id}) }}" class="ui icon button">
                                     <i class="edit icon"></i>
                                 </a>
-                                <form action="/kpi/definitions/delete" method="POST" style="display: inline;" onsubmit="return confirm('{{ 'kpi.definitions.delete_confirm'|trans }}');">
+                                <form action="{{ path('admin_kpi_definitions_delete') }}" method="POST" style="display: inline;" onsubmit="return confirm('{{ 'kpi.definitions.delete_confirm'|trans }}');">
                                     <input type="hidden" name="id" value="{{ definition.id }}">
                                     <button type="submit" class="ui icon button red">
                                         <i class="trash icon"></i>
