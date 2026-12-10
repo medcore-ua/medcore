@@ -12,7 +12,7 @@
         <p><strong>{{ 'medical_record.edit.appointment_time'|trans }}</strong> {{ record.start_time|date('Y-m-d H:i') }}</p>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/medical-records/edit?id={{ record.id }}">
+        <form class="ui form" method="POST" action="{{ path('medical_records_edit_post', {id: record.id}) }}">
             <input type="hidden" name="id" value="{{ record.id }}">
             <div class="two fields">
                 {{ forms.input('diagnosis_code', 'medical_record.edit.diagnosis_code'|trans, old.diagnosis_code ?? record.diagnosis_code, 'text', 'medical_record.edit.diagnosis_code_placeholder'|trans, errors.diagnosis_code ?? null, {'required': 'required'}) }}
@@ -47,7 +47,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('medical_record.edit.save'|trans, 'primary', '', 'save') }}
-            <a href="/medical-records/show?id={{ record.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'medical_record.edit.cancel'|trans }}</a>
+            <a href="{{ path('medical_records_show', {id: record.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'medical_record.edit.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}
@@ -58,7 +58,7 @@
         $(document).ready(function() {
             $('#icd-codes-dropdown').dropdown({
                 apiSettings: {
-                    url: '/medical-records/icd-codes?search={query}',
+                    url: '{{ path('medical_records_icd_codes')|e('js') }}' + '?search={query}',
                     onResponse: function (response) {
                         var codes = [];
                         $.each(response, function (index, item) {
@@ -92,7 +92,7 @@
 
             $('#intervention-codes-dropdown').dropdown({
                 apiSettings: {
-                    url: '/medical-records/intervention-codes?search={query}',
+                    url: '{{ path('medical_records_intervention_codes')|e('js') }}' + '?search={query}',
                     onResponse: function (response) {
                         var codes = [];
                         $.each(response, function (index, item) {

@@ -15,7 +15,7 @@
                 </tr>
                 <tr>
                     <td>{{ 'medical_record.show.table.patient'|trans }}</td>
-                    <td><a href="/patients/show?id={{ record.patient_id }}">{{ record.patient_name }}</a></td>
+                    <td><a href="{{ path('patient_show', {id: record.patient_id}) }}">{{ record.patient_name }}</a></td>
                 </tr>
                 <tr>
                     <td>{{ 'medical_record.show.table.doctor'|trans }}</td>
@@ -70,15 +70,15 @@
 
         <div class="ui divider"></div>
 
-        <a href="/medical-records/edit?id={{ record.id }}" class="ui primary button">
+        <a href="{{ path('medical_records_edit_get', {id: record.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'medical_record.show.edit'|trans }}
         </a>
-        <a href="/patients/show?id={{ record.patient_id }}" class="ui button">{{ 'medical_record.show.back'|trans }}</a>
+        <a href="{{ path('patient_show', {id: record.patient_id}) }}" class="ui button">{{ 'medical_record.show.back'|trans }}</a>
     </div>
 
     <div class="ui segment">
         <h3 class="ui header">{{ 'medical_record.show.attachments.title'|trans }}</h3>
-        <form class="ui form" action="/medical-records/attachments/upload?id={{ record.id }}" method="POST" enctype="multipart/form-data">
+        <form class="ui form" action="{{ path('medical_records_attachments_upload', {id: record.id}) }}" method="POST" enctype="multipart/form-data">
             <div class="field">
                 <label>{{ 'medical_record.show.attachments.upload_label'|trans }}</label>
                 <div class="ui action input">
@@ -111,7 +111,7 @@
                             <td>{{ attachment.mime_type }}</td>
                             <td>{{ attachment.created_at|date('Y-m-d H:i') }}</td>
                             <td>
-                                <a href="/medical-records/attachments/download?record_id={{ record.id }}&attachment_id={{ attachment.id }}" class="ui icon button">
+                                <a href="{{ path('medical_records_attachments_download', {record_id: record.id, attachment_id: attachment.id}) }}" class="ui icon button">
                                     <i class="download icon"></i> {{ 'medical_record.show.attachments.table.download'|trans }}
                                 </a>
                                 {# <a href="/attachments/{{ attachment.id }}/versions" class="ui icon button">
@@ -130,7 +130,7 @@
 
     <div class="ui segment">
         <h3 class="ui header">{{ 'medical_record.show.lab_orders.title'|trans }}</h3>
-        <a href="/lab-orders/new?record_id={{ record.id }}" class="ui green button">{{ 'medical_record.show.lab_orders.create'|trans }}</a>
+        <a href="{{ path('lab_orders_new_get', {record_id: record.id}) }}" class="ui green button">{{ 'medical_record.show.lab_orders.create'|trans }}</a>
         <table class="ui celled unstackable table">
             <thead>
                 <tr>
@@ -145,10 +145,10 @@
                         <td>{{ order.order_code }}</td>
                         <td>{{ order.status }}</td>
                         <td>
-                            <a href="/lab-orders/show?id={{ order.id }}" class="ui icon button">
+                            <a href="{{ path('lab_orders_show_get', {id: order.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
-                            <a href="/lab-orders/edit?id={{ order.id }}" class="ui icon button">
+                            <a href="{{ path('lab_orders_edit_get', {id: order.id}) }}" class="ui icon button">
                                 <i class="edit icon"></i>
                             </a>
                         </td>

@@ -12,7 +12,7 @@
         <p><strong>{{ 'medical_record.new.appointment_time'|trans }}</strong> {{ appointment.start_time|date('Y-m-d H:i') }}</p>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="POST" action="/medical-records/new?appointment_id={{ appointment.id }}">
+        <form class="ui form" method="POST" action="{{ path('medical_records_new_post', {appointment_id: appointment.id}) }}">
             <div class="two fields">
                 {{ forms.input('diagnosis_code', 'medical_record.new.diagnosis_code'|trans, old.diagnosis_code ?? '', 'text', 'medical_record.new.diagnosis_code_placeholder'|trans, errors.diagnosis_code ?? null, {'required': 'required'}) }}
                 {{ forms.input('visit_date', 'medical_record.new.visit_date'|trans, old.visit_date ?? appointment.start_time|date('Y-m-d\\TH:i'), 'datetime-local', '', errors.visit_date ?? null, {'required': 'required'})
@@ -41,7 +41,7 @@
             <div class="ui divider"></div>
 
             {{ ui.button('medical_record.new.save'|trans, 'primary', '', 'save') }}
-            <a href="/appointments/show?id={{ appointment.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'medical_record.new.cancel'|trans }}</a>
+            <a href="{{ path('appointment_show', {id: appointment.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'medical_record.new.cancel'|trans }}</a>
         </form>
     </div>
 {% endblock %}
@@ -52,7 +52,7 @@
         $(document).ready(function() {
             $('#icd-codes-dropdown').dropdown({
                 apiSettings: {
-                    url: '/medical-records/icd-codes?search={query}',
+                    url: '{{ path('medical_records_icd_codes')|e('js') }}' + '?search={query}',
                     onResponse: function (response) {
                         var codes = [];
                         $.each(response, function (index, item) {
@@ -78,7 +78,7 @@
 
             $('#intervention-codes-dropdown').dropdown({
                 apiSettings: {
-                    url: '/medical-records/intervention-codes?search={query}',
+                    url: '{{ path('medical_records_intervention_codes')|e('js') }}' + '?search={query}',
                     onResponse: function (response) {
                         var codes = [];
                         $.each(response, function (index, item) {

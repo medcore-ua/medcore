@@ -8,7 +8,7 @@
         <h2 class="ui header">{{ 'medical_record.list.title_full'|trans }}</h2>
         <div class="ui divider"></div>
 
-        <form class="ui form" method="GET" action="/medical-records">
+        <form class="ui form" method="GET" action="{{ path('medical_records_index') }}">
             <div class="field">
                 <div class="ui icon input">
                     <input type="text" name="search" placeholder="{{ 'medical_record.list.search_placeholder'|trans }}" value="{{ searchTerm ?? '' }}">
@@ -37,10 +37,10 @@
                         <td>{{ record.patient_name }}</td>
                         <td>{{ record.doctor_name }}</td>
                         <td>
-                            <a href="/medical-records/show?id={{ record.id }}" class="ui icon button">
+                            <a href="{{ path('medical_records_show', {id: record.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
-                            <a href="/medical-records/edit?id={{ record.id }}" class="ui icon button">
+                            <a href="{{ path('medical_records_edit_get', {id: record.id}) }}" class="ui icon button">
                                 <i class="edit icon"></i>
                             </a>
                         </td>
