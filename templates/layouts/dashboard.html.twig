@@ -118,7 +118,7 @@
                                 }
                             });
                         });
-                        fetch('/user/clear-messages', {method: 'POST'});
+                        fetch('{{ path('user_messages_clear')|e('js') }}', {method: 'POST'});
                     }, 5000);
                 }
                 $('.message .close.icon').click(function() {
@@ -129,7 +129,7 @@
                             $(this).remove();
                         }
                     });
-                    fetch('/user/clear-messages', {method: 'POST'});
+                    fetch('{{ path('user_messages_clear')|e('js') }}', {method: 'POST'});
                 });
             });
         </script>

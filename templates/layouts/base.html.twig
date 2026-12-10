@@ -212,7 +212,7 @@
                     limit: pageSize
                 });
 
-                fetch('/api/notifications?' + params.toString())
+                fetch('{{ path('notifications_unread')|e('js') }}' + '?' + params.toString())
                     .then(response => {
                         if (!response.ok) {
                             throw new Error('Network response was not ok');
@@ -289,7 +289,7 @@
             }
 
             function markNotificationsAsRead() {
-                fetch('/api/notifications/mark-read', {
+                fetch('{{ path('notifications_mark_all_read')|e('js') }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -335,7 +335,7 @@
                     return;
                 }
 
-                fetch('/api/notifications/delete', {
+                fetch('{{ path('notifications_delete')|e('js') }}', {
                     method: 'POST',
                     body: new URLSearchParams({ id })
                 })
