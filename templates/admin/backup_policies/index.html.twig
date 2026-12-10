@@ -49,7 +49,7 @@
                                 {% endif %}
                             </td>
                             <td>
-                                <a href="/admin/backup_policies/edit?id={{ policy.id }}" class="ui icon button">
+                                <a href="{{ path('admin_backup_policies_edit', {id: policy.id}) }}" class="ui icon button">
                                     <i class="edit icon"></i>
                                 </a>
                                 <form action="{{ path('admin_backup_policies_delete') }}" method="POST" style="display: inline;" onsubmit="return confirm('{{ 'admin.backup_policies.index.delete_confirm'|trans }}');">

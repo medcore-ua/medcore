@@ -43,10 +43,10 @@
                                 {% endif %}
                             </td>
                             <td>
-                                <a href="/admin/auth_configs/show?id={{ config.id }}" class="ui icon button">
+                                <a href="{{ path('admin_auth_configs_show', {id: config.id}) }}" class="ui icon button">
                                     <i class="eye icon"></i>
                                 </a>
-                                <a href="/admin/auth_configs/edit?id={{ config.id }}" class="ui icon button">
+                                <a href="{{ path('admin_auth_configs_edit', {id: config.id}) }}" class="ui icon button">
                                     <i class="edit icon"></i>
                                 </a>
                                 <form action="{{ path('admin_auth_configs_delete') }}" method="POST" style="display: inline;" onsubmit="return confirm('{{ 'admin.auth_configs.list.delete_confirm'|trans }}');">

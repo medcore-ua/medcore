@@ -58,7 +58,7 @@
 
         <div class="ui divider"></div>
 
-        <a href="/admin/auth_configs/edit?id={{ config.id }}" class="ui primary button">
+        <a href="{{ path('admin_auth_configs_edit', {id: config.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'admin.auth_configs.show.edit_button'|trans }}
         </a>
         <a href="{{ path('admin_auth_configs') }}" class="ui button">
