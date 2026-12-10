@@ -80,7 +80,7 @@
                             <td>{{ employee.position }}</td>
                             <td>{{ employee.user_email|default('—') }}</td>
                             <td>
-                                <a href="/hrm/show?id={{ employee.id }}" class="ui icon button">
+                                <a href="{{ path('hrm_show', {id: employee.id}) }}" class="ui icon button">
                                     <i class="eye icon"></i>
                                 </a>
                             </td>

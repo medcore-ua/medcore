@@ -21,7 +21,7 @@
     </div>
     {% endif %}
 
-    <form class="ui form {% if errors is defined %}error{% endif %}" method="POST" action="/hrm/edit?id={{ employee.id }}">
+    <form class="ui form {% if errors is defined %}error{% endif %}" method="POST" action="{{ path('hrm_update', {id: employee.id}) }}">
         <div class="two fields">
             <div class="field">
                 <label>{{ 'hrm.new.first_name_label'|trans }}</label>
@@ -98,7 +98,7 @@
         <div class="ui divider"></div>
 
         <button class="ui primary button" type="submit"><i class="save icon"></i> {{ 'hrm.edit.save_button'|trans }}</button>
-        <a href="/hrm/show?id={{ employee.id }}" class="ui button"><i class="arrow left icon"></i> {{ 'hrm.edit.cancel_button'|trans }}</a>
+        <a href="{{ path('hrm_show', {id: employee.id}) }}" class="ui button"><i class="arrow left icon"></i> {{ 'hrm.edit.cancel_button'|trans }}</a>
     </form>
 </div>
 {% endblock %}

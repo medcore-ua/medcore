@@ -39,10 +39,10 @@
                         <td>{{ employee.hire_date }}</td>
                         <td>{{ employee.status }}</td>
                         <td>
-                            <a href="/hrm/show?id={{ employee.id }}" class="ui icon button">
+                            <a href="{{ path('hrm_show', {id: employee.id}) }}" class="ui icon button">
                                 <i class="eye icon"></i>
                             </a>
-                            <a href="/hrm/edit?id={{ employee.id }}" class="ui icon button">
+                            <a href="{{ path('hrm_edit', {id: employee.id}) }}" class="ui icon button">
                                 <i class="edit icon"></i>
                             </a>
                         </td>

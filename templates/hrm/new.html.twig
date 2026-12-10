@@ -22,7 +22,7 @@
     </div>
     {% endif %}
 
-    <form class="ui form {% if errors is defined %}error{% endif %}" method="POST" action="/hrm/new">
+    <form class="ui form {% if errors is defined %}error{% endif %}" method="POST" action="{{ path('hrm_store') }}">
         <div class="two fields">
             <div class="field">
                 <label>{{ 'hrm.new.first_name_label'|trans }}</label>

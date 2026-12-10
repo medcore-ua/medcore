@@ -59,14 +59,14 @@
 
         <div class="ui divider"></div>
 
-        <form action="/hrm/toggle-status" method="POST" style="display: inline-block;">
+        <form action="{{ path('hrm_toggle_status') }}" method="POST" style="display: inline-block;">
             <input type="hidden" name="id" value="{{ employee.id }}">
             <button class="ui {{ employee.status == 'active' ? 'negative' : 'positive' }} button" type="submit">
                 <i class="user {{ employee.status == 'active' ? 'times' : 'check' }} icon"></i>
                 {{ employee.status == 'active' ? 'hrm.show.deactivate'|trans : 'hrm.show.activate'|trans }}
             </button>
         </form>
-        <a href="/hrm/edit?id={{ employee.id }}" class="ui primary button">
+        <a href="{{ path('hrm_edit', {id: employee.id}) }}" class="ui primary button">
             <i class="edit icon"></i> {{ 'hrm.show.edit'|trans }}
         </a>
         <a href="{{ path('hrm_index') }}" class="ui button">
