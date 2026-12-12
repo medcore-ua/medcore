@@ -74,6 +74,7 @@ class ContractController extends AbstractController
             'status' => ['required', 'in:active,expired,terminated'],
         ]);
 
+        // Normalize optional end_date: store null instead of empty string
         if (isset($_POST['end_date']) && '' === $_POST['end_date']) {
             unset($_POST['end_date']);
         }
