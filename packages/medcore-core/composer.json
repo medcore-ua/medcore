@@ -9,7 +9,6 @@
         "doctrine/dbal": "^4.4",
         "doctrine/migrations": "^3.9",
         "symfony/cache": "^7.4",
-        "symfony/lock": "^7.4",
         "symfony/validator": "^7.4",
         "chillerlan/php-qrcode": "^6.0",
         "spomky-labs/otphp": "^11.3",

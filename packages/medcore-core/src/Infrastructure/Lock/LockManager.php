@@ -24,16 +24,16 @@
 
 namespace MedCore\Core\Infrastructure\Lock;
 
-use Symfony\Component\Lock\LockFactory;
-use Symfony\Component\Lock\SharedLockInterface;
+use MedCore\Core\Contract\Lock;
+use MedCore\Core\Contract\LockProvider;
 
 class LockManager
 {
-    private LockFactory $lockFactory;
+    private LockProvider $lockProvider;
 
-    public function __construct(LockFactory $lockFactory)
+    public function __construct(LockProvider $lockProvider)
     {
-        $this->lockFactory = $lockFactory;
+        $this->lockProvider = $lockProvider;
     }
 
     public function acquire(
@@ -41,12 +41,12 @@ class LockManager
         float $ttl = 30.0,
         int $maxRetries = 3,
         int $retryDelayMs = 100
-    ) : SharedLockInterface {
-        $lock = $this->lockFactory->createLock($resource, $ttl, true);
+    ) : Lock {
+        $lock = $this->lockProvider->create($resource, $ttl);
         $attempts = 1 + max(0, $maxRetries);
 
         for ($attempt = 1; $attempt <= $attempts; ++$attempt) {
-            if ($lock->acquire(false)) {
+            if ($lock->acquire()) {
                 return $lock;
             }
 

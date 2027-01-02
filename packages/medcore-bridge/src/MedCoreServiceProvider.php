@@ -31,24 +31,25 @@ use Doctrine\ORM\Mapping\UnderscoreNamingStrategy;
 use Doctrine\ORM\ORMSetup;
 use Doctrine\ORM\Proxy\ProxyFactory;
 use Illuminate\Contracts\Auth\Access\Gate;
+use Illuminate\Contracts\Cache\LockProvider as LaravelLockProviderContract;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use MedCore\Bridge\Laravel\Auth\DoctrineUserProvider;
 use MedCore\Bridge\Laravel\Auth\GateRegistrar;
 use MedCore\Bridge\Laravel\Console\MigrateCommand;
+use MedCore\Bridge\Laravel\Lock\LaravelLockProvider;
 use MedCore\Core\Contract\CurrentPatientProvider;
+use MedCore\Core\Contract\LockProvider;
 use MedCore\Core\Contract\MessageDispatcher;
 use MedCore\Core\Event\Listener\AuditLogger;
 use MedCore\Core\Event\Listener\CacheInvalidationListener;
 use MedCore\Core\Event\Listener\EmailNotifier;
 use MedCore\Core\Event\Listener\PatientNotificationListener;
 use MedCore\Core\Infrastructure\Cache\CacheAdapterFactory;
-use MedCore\Core\Infrastructure\Lock\LockStoreFactory;
 use MedCore\Core\MedCoreCore;
 use MedCore\Core\Shared\Service\AttachmentService;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
-use Symfony\Component\Lock\LockFactory;
 
 final class MedCoreServiceProvider extends ServiceProvider
 {
@@ -74,9 +75,15 @@ final class MedCoreServiceProvider extends ServiceProvider
             $app['config']['medcore.cache_dsn'],
             'medcore'
         ));
-        $this->app->singleton(LockFactory::class, fn (Application $app) => new LockFactory(
-            LockStoreFactory::createFromDsn($app['config']['medcore.lock_dsn'])
-        ));
+        $this->app->singleton(LockProvider::class, function (Application $app) : LockProvider {
+            $storeName = $app['config']['medcore.lock_store'] ?? $app['config']['cache.default'];
+            $store = $app['cache']->store($storeName)->getStore();
+            if (! $store instanceof LaravelLockProviderContract) {
+                throw new \LogicException(sprintf('The Laravel cache store "%s" does not support locks.', $storeName));
+            }
+
+            return new LaravelLockProvider($store);
+        });
         $this->app->when(AttachmentService::class)
             ->needs('$uploadDir')
             ->give(fn (Application $app) => $app['config']['medcore.upload_dir']);

@@ -11,6 +11,7 @@ use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
 use MedCore\Core\Domain\User\UserRepository;
 use MedCore\Core\Infrastructure\Lock\LockAcquisitionException;
 use MedCore\Core\Infrastructure\Lock\LockManager;
+use MedCore\Bundle\Lock\SymfonyLockProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
@@ -25,7 +26,7 @@ class KpiCalculatorServiceLockTest extends TestCase
             ->willReturn([]);
 
         $factory = new LockFactory(new InMemoryStore());
-        $lockManager = new LockManager($factory);
+        $lockManager = new LockManager(new SymfonyLockProvider($factory));
 
         $service = new KpiCalculatorService(
             $kpiRepository,

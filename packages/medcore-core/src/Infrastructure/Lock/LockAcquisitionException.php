@@ -24,8 +24,6 @@
 
 namespace MedCore\Core\Infrastructure\Lock;
 
-use Symfony\Component\Lock\Exception\LockConflictedException;
-
-class LockAcquisitionException extends LockConflictedException
+class LockAcquisitionException extends \RuntimeException
 {
 }

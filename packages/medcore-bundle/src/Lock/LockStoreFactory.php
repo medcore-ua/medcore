@@ -22,7 +22,7 @@
  *
  */
 
-namespace MedCore\Core\Infrastructure\Lock;
+namespace MedCore\Bundle\Lock;
 
 use Symfony\Component\Lock\PersistingStoreInterface;
 use Symfony\Component\Lock\Store\FlockStore;

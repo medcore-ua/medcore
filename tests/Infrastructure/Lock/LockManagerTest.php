@@ -2,12 +2,14 @@
 
 namespace App\Tests\Infrastructure\Lock;
 
+use MedCore\Core\Contract\Lock;
+use MedCore\Core\Contract\LockProvider;
+use MedCore\Bundle\Lock\SymfonyLockProvider;
 use MedCore\Core\Infrastructure\Lock\LockAcquisitionException;
 use MedCore\Core\Infrastructure\Lock\LockManager;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Lock\LockFactory;
-use Symfony\Component\Lock\SharedLockInterface;
 use Symfony\Component\Lock\Store\InMemoryStore;
 
 class LockManagerTest extends TestCase
@@ -15,7 +17,7 @@ class LockManagerTest extends TestCase
     public function testRunExecutesCallbackAndReleasesLock() : void
     {
         $factory = new LockFactory(new InMemoryStore());
-        $manager = new LockManager($factory);
+        $manager = new LockManager(new SymfonyLockProvider($factory));
 
         $result = $manager->run('test_resource', static fn () : string => 'done', 10.0, 1, 0);
 
@@ -29,7 +31,7 @@ class LockManagerTest extends TestCase
     public function testRunReleasesLockWhenCallbackThrows() : void
     {
         $factory = new LockFactory(new InMemoryStore());
-        $manager = new LockManager($factory);
+        $manager = new LockManager(new SymfonyLockProvider($factory));
 
         try {
             $manager->run('failing_resource', static function () : void {
@@ -47,19 +49,18 @@ class LockManagerTest extends TestCase
 
     public function testAcquireRetriesBeforeSucceeding() : void
     {
-        $lock = $this->createMock(SharedLockInterface::class);
+        $lock = $this->createMock(Lock::class);
         $lock->expects($this->exactly(3))
             ->method('acquire')
-            ->with(false)
             ->willReturnOnConsecutiveCalls(false, false, true);
 
-        $factory = $this->createMock(LockFactory::class);
-        $factory->expects($this->once())
-            ->method('createLock')
-            ->with('retry_resource', 15.0, true)
+        $provider = $this->createMock(LockProvider::class);
+        $provider->expects($this->once())
+            ->method('create')
+            ->with('retry_resource', 15.0)
             ->willReturn($lock);
 
-        $manager = new LockManager($factory);
+        $manager = new LockManager($provider);
         $acquired = $manager->acquire('retry_resource', 15.0, 2, 1);
 
         $this->assertSame($lock, $acquired);
@@ -71,7 +72,7 @@ class LockManagerTest extends TestCase
         $heldLock = $factory->createLock('locked_resource');
         $this->assertTrue($heldLock->acquire(false));
 
-        $manager = new LockManager($factory);
+        $manager = new LockManager(new SymfonyLockProvider($factory));
 
         $this->expectException(LockAcquisitionException::class);
         $this->expectExceptionMessage('Could not acquire lock for resource "locked_resource" after 3 attempts.');

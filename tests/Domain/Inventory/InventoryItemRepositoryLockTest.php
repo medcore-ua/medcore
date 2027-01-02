@@ -7,6 +7,7 @@ use MedCore\Core\Domain\Inventory\InventoryItem;
 use MedCore\Core\Domain\Inventory\InventoryItemRepository;
 use MedCore\Core\Infrastructure\Lock\LockAcquisitionException;
 use MedCore\Core\Infrastructure\Lock\LockManager;
+use MedCore\Bundle\Lock\SymfonyLockProvider;
 use App\Tests\RepositoryTestCase;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder as DbalQueryBuilder;
@@ -92,7 +93,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
                 }
             });
 
-        $lockManager = new LockManager(new LockFactory(new InMemoryStore()));
+        $lockManager = new LockManager(new SymfonyLockProvider(new LockFactory(new InMemoryStore())));
         $repository = new InventoryItemRepository(
             $entityManager,
             $this->createMock(InvoiceRepository::class),
@@ -145,7 +146,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
         $this->entityManager->method('find')
             ->willReturnCallback(static fn (string $class, mixed $id) : ?InventoryItem => 5 === $id ? $item : null);
 
-        $lockManager = new LockManager(new LockFactory(new InMemoryStore()));
+        $lockManager = new LockManager(new SymfonyLockProvider(new LockFactory(new InMemoryStore())));
         $repository = new InventoryItemRepository(
             $entityManager,
             $this->createMock(InvoiceRepository::class),

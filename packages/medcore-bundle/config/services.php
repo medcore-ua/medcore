@@ -28,10 +28,12 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Doctrine\ORM\EntityRepository;
 use MedCore\Bundle\Context\SessionCurrentPatientProvider;
+use MedCore\Bundle\Lock\SymfonyLockProvider;
 use MedCore\Bundle\Messaging\MessengerDispatcher;
 use MedCore\Bundle\Security\PolicyVoter;
 use MedCore\Bundle\Security\SecurityAccessChecker;
 use MedCore\Core\Contract\CurrentPatientProvider;
+use MedCore\Core\Contract\LockProvider;
 use MedCore\Core\Contract\MessageDispatcher;
 use MedCore\Core\Event\Listener\Subscriber;
 use MedCore\Core\MedCoreCore;
@@ -66,5 +68,7 @@ return static function (ContainerConfigurator $container) : void {
     $services->alias(MessageDispatcher::class, MessengerDispatcher::class);
     $services->set(SessionCurrentPatientProvider::class);
     $services->alias(CurrentPatientProvider::class, SessionCurrentPatientProvider::class);
+    $services->set(SymfonyLockProvider::class);
+    $services->alias(LockProvider::class, SymfonyLockProvider::class);
     $services->set(PolicyVoter::class)->arg('$policies', tagged_iterator('medcore.policy'));
 };

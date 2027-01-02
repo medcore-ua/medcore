@@ -36,7 +36,7 @@ namespace Predis {
 
 namespace App\Tests\Infrastructure\Lock {
 
-    use MedCore\Core\Infrastructure\Lock\LockStoreFactory;
+    use MedCore\Bundle\Lock\LockStoreFactory;
     use PHPUnit\Framework\TestCase;
     use Predis\Client;
     use Symfony\Component\Lock\Store\FlockStore;
