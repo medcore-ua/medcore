@@ -52,7 +52,7 @@ final class Version20251121121600 extends AbstractMigration
         $table->setPrimaryKey(['id']);
         $table->addIndex(['entity_type', 'entity_id']);
         $table->addIndex(['created_by']);
-        $table->addForeignKeyConstraint('users', ['created_by'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('users', ['created_by'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

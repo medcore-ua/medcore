@@ -51,8 +51,8 @@ final class Version20251121121200 extends AbstractMigration
         $table->setPrimaryKey(['id']);
         $table->addIndex(['patient_id']);
         $table->addIndex(['desired_doctor_id']);
-        $table->addForeignKeyConstraint('patients', ['patient_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
-        $table->addForeignKeyConstraint('users', ['desired_doctor_id'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('patients', ['patient_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
+        $table->addForeignKeyConstraint('users', ['desired_doctor_id'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

@@ -52,8 +52,8 @@ final class Version20251121123300 extends AbstractMigration
         $table->addUniqueIndex(['kpi_id', 'user_id', 'period_start', 'period_end']);
         $table->addIndex(['kpi_id']);
         $table->addIndex(['user_id']);
-        $table->addForeignKeyConstraint('kpi_definitions', ['kpi_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
-        $table->addForeignKeyConstraint('users', ['user_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('kpi_definitions', ['kpi_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
+        $table->addForeignKeyConstraint('users', ['user_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

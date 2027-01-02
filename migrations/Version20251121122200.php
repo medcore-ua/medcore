@@ -44,8 +44,8 @@ final class Version20251121122200 extends AbstractMigration
         $table->setPrimaryKey(['lab_order_id', 'lab_resource_id']);
         $table->addIndex(['lab_order_id']);
         $table->addIndex(['lab_resource_id']);
-        $table->addForeignKeyConstraint('lab_orders', ['lab_order_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
-        $table->addForeignKeyConstraint('lab_resources', ['lab_resource_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('lab_orders', ['lab_order_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
+        $table->addForeignKeyConstraint('lab_resources', ['lab_resource_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

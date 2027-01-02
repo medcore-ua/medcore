@@ -50,7 +50,7 @@ final class Version20251121123500 extends AbstractMigration
         $table->setPrimaryKey(['id']);
         $table->addUniqueIndex(['dictionary_id', 'value']);
         $table->addIndex(['dictionary_id']);
-        $table->addForeignKeyConstraint('dictionaries', ['dictionary_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('dictionaries', ['dictionary_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

@@ -52,8 +52,8 @@ final class Version20251121121700 extends AbstractMigration
         $table->addUniqueIndex(['attachment_id', 'version_number']);
         $table->addIndex(['attachment_id']);
         $table->addIndex(['created_by']);
-        $table->addForeignKeyConstraint('attachments', ['attachment_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
-        $table->addForeignKeyConstraint('users', ['created_by'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('attachments', ['attachment_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
+        $table->addForeignKeyConstraint('users', ['created_by'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

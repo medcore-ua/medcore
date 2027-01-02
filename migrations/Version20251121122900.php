@@ -44,8 +44,8 @@ final class Version20251121122900 extends AbstractMigration
         $table->setPrimaryKey(['bundle_id', 'service_id']);
         $table->addIndex(['bundle_id']);
         $table->addIndex(['service_id']);
-        $table->addForeignKeyConstraint('service_bundles', ['bundle_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
-        $table->addForeignKeyConstraint('services', ['service_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('service_bundles', ['bundle_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
+        $table->addForeignKeyConstraint('services', ['service_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

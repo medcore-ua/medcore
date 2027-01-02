@@ -48,7 +48,7 @@ final class Version20251121122000 extends AbstractMigration
         $table->addColumn('notes', 'text', ['notnull' => false]);
         $table->setPrimaryKey(['id']);
         $table->addIndex(['prescription_id']);
-        $table->addForeignKeyConstraint('prescriptions', ['prescription_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('prescriptions', ['prescription_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

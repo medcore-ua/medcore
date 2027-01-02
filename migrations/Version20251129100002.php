@@ -50,8 +50,8 @@ final class Version20251129100002 extends AbstractMigration
         $table->addColumn('updated_at', 'datetime');
         $table->setPrimaryKey(['id']);
         $table->addIndex(['status']);
-        $table->addForeignKeyConstraint('invoices', ['invoice_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
-        $table->addForeignKeyConstraint('patient_insurance_policies', ['patient_policy_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('invoices', ['invoice_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
+        $table->addForeignKeyConstraint('patient_insurance_policies', ['patient_policy_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

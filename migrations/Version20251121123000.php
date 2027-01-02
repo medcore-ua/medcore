@@ -48,7 +48,7 @@ final class Version20251121123000 extends AbstractMigration
         $table->addColumn('notes', 'text', ['notnull' => false]);
         $table->setPrimaryKey(['id']);
         $table->addIndex(['invoice_id']);
-        $table->addForeignKeyConstraint('invoices', ['invoice_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('invoices', ['invoice_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

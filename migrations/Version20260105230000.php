@@ -44,7 +44,7 @@ final class Version20260105230000 extends AbstractMigration
             'departments',
             ['department_id'],
             ['id'],
-            ['onDelete' => 'SET NULL', 'onUpdate' => 'NO_ACTION'],
+            ['onDelete' => 'SET NULL', 'onUpdate' => 'NO ACTION'],
             'fk_employees_department_id'
         );
 

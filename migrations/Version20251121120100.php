@@ -52,7 +52,7 @@ final class Version20251121120100 extends AbstractMigration
         $table->addUniqueIndex(['username']);
         $table->addUniqueIndex(['email']);
         $table->addIndex(['role_id']);
-        $table->addForeignKeyConstraint('roles', ['role_id'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('roles', ['role_id'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

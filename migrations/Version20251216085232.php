@@ -50,7 +50,7 @@ final class Version20251216085232 extends AbstractMigration
         $table->addColumn('updated_at', 'datetime');
         $table->setPrimaryKey(['id']);
         $table->addIndex(['doctor_id', 'exception_date']);
-        $table->addForeignKeyConstraint('users', ['doctor_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('users', ['doctor_id'], ['id'], ['onDelete' => 'CASCADE', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void

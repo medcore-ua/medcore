@@ -45,7 +45,7 @@ final class Version20260103130000 extends AbstractMigration
             'rooms',
             ['room_id'],
             ['id'],
-            ['onDelete' => 'SET NULL', 'onUpdate' => 'NO_ACTION'],
+            ['onDelete' => 'SET NULL', 'onUpdate' => 'NO ACTION'],
             'fk_appointments_room_id'
         );
     }

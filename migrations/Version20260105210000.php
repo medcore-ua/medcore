@@ -51,7 +51,7 @@ final class Version20260105210000 extends AbstractMigration
         $table->addUniqueIndex(['name']);
         $table->addIndex(['is_active']);
         $table->addIndex(['sort_order']);
-        $table->addForeignKeyConstraint('departments', ['parent_id'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO_ACTION']);
+        $table->addForeignKeyConstraint('departments', ['parent_id'], ['id'], ['onDelete' => 'SET NULL', 'onUpdate' => 'NO ACTION']);
     }
 
     public function down(Schema $schema) : void
