@@ -1,6 +1,6 @@
 <?php
 
-namespace MedCore\Core\Infrastructure\Validation\Constraint;
+namespace MedCore\Bundle\Validation\Constraint;
 
 use PHPUnit\Framework\TestCase;
 

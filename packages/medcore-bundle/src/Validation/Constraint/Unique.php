@@ -22,7 +22,7 @@
  *
  */
 
-namespace MedCore\Core\Infrastructure\Validation\Constraint;
+namespace MedCore\Bundle\Validation\Constraint;
 
 use Symfony\Component\Validator\Constraint;
 

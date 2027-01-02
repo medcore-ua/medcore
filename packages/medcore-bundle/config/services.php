@@ -33,6 +33,7 @@ use MedCore\Bundle\Lock\SymfonyLockProvider;
 use MedCore\Bundle\Messaging\MessengerDispatcher;
 use MedCore\Bundle\Security\PolicyVoter;
 use MedCore\Bundle\Security\SecurityAccessChecker;
+use MedCore\Bundle\Validation\Constraint\UniqueValidator;
 use MedCore\Core\Contract\CurrentPatientProvider;
 use MedCore\Core\Contract\CacheStore;
 use MedCore\Core\Contract\LockProvider;
@@ -75,4 +76,5 @@ return static function (ContainerConfigurator $container) : void {
     $services->set(SymfonyLockProvider::class);
     $services->alias(LockProvider::class, SymfonyLockProvider::class);
     $services->set(PolicyVoter::class)->arg('$policies', tagged_iterator('medcore.policy'));
+    $services->set(UniqueValidator::class)->tag('validator.constraint_validator');
 };
