@@ -24,40 +24,18 @@
 
 namespace MedCore\Core\Infrastructure\Cache;
 
-use Psr\Cache\CacheItemPoolInterface;
-use Psr\SimpleCache\CacheInterface as SimpleCacheInterface;
-use Symfony\Component\Cache\Adapter\AdapterInterface;
-use Symfony\Component\Cache\Adapter\TagAwareAdapter;
-use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
-use Symfony\Component\Cache\CacheItem;
+use MedCore\Core\Contract\CacheStore;
 
 class CacheService
 {
     private const TAG_INDEX_PREFIX = '__tag_index_.';
+    private const TRACKED_KEYS_KEY = '__medcore_cache_tracked_keys';
 
-    private CacheItemPoolInterface $pool;
-    private SimpleCacheInterface $simpleCache;
+    private CacheStore $store;
 
-    public function __construct(?CacheItemPoolInterface $pool = null)
+    public function __construct(?CacheStore $store = null)
     {
-        if (null === $pool) {
-            $pool = CacheAdapterFactory::createMemoryAdapter();
-        } elseif ($pool instanceof AdapterInterface && ! $pool instanceof TagAwareAdapterInterface) {
-            $pool = new TagAwareAdapter($pool);
-        }
-
-        $this->pool = $pool;
-        $this->simpleCache = CacheAdapterFactory::createPsr16Cache($this->pool);
-    }
-
-    public function getPool() : CacheItemPoolInterface
-    {
-        return $this->pool;
-    }
-
-    public function getSimpleCache() : SimpleCacheInterface
-    {
-        return $this->simpleCache;
+        $this->store = $store ?? new InMemoryCacheStore();
     }
 
     /**
@@ -73,31 +51,21 @@ class CacheService
         array $tags = []
     ) : mixed {
         $normalizedKey = self::normalizeKey($key);
-        $item = $this->pool->getItem($normalizedKey);
-
-        if ($item->isHit()) {
-            return $item->get();
+        if ($this->store->has($normalizedKey)) {
+            return $this->store->get($normalizedKey);
         }
 
         $value = $callback();
-        $item->set($value);
-        $item->expiresAfter($ttl);
-
-        if ([] !== $tags) {
-            if ($item instanceof CacheItem && $this->pool instanceof TagAwareAdapterInterface) {
-                $item->tag($tags);
-            }
-            $this->registerTaggedKey($normalizedKey, $tags);
-        }
-
-        $this->pool->save($item);
+        $this->store->set($normalizedKey, $value, $ttl);
+        $this->trackKey($normalizedKey);
+        $this->registerTaggedKey($normalizedKey, $tags);
 
         return $value;
     }
 
     public function get(string $key, mixed $default = null) : mixed
     {
-        return $this->simpleCache->get(self::normalizeKey($key), $default);
+        return $this->store->get(self::normalizeKey($key), $default);
     }
 
     /**
@@ -106,26 +74,18 @@ class CacheService
     public function set(string $key, mixed $value, ?int $ttl = null, array $tags = []) : bool
     {
         $normalizedKey = self::normalizeKey($key);
-        $item = $this->pool->getItem($normalizedKey);
-        $item->set($value);
-
-        if (null !== $ttl) {
-            $item->expiresAfter($ttl);
-        }
-
-        if ([] !== $tags) {
-            if ($item instanceof CacheItem && $this->pool instanceof TagAwareAdapterInterface) {
-                $item->tag($tags);
-            }
+        $success = $this->store->set($normalizedKey, $value, $ttl);
+        if ($success) {
+            $this->trackKey($normalizedKey);
             $this->registerTaggedKey($normalizedKey, $tags);
         }
 
-        return $this->pool->save($item);
+        return $success;
     }
 
     public function delete(string $key) : bool
     {
-        return $this->pool->deleteItem(self::normalizeKey($key));
+        return $this->store->delete(self::normalizeKey($key));
     }
 
     /**
@@ -139,7 +99,7 @@ class CacheService
 
         $normalized = array_map([self::class, 'normalizeKey'], $keys);
 
-        return $this->pool->deleteItems($normalized);
+        return $this->store->deleteMultiple($normalized);
     }
 
     /**
@@ -153,20 +113,13 @@ class CacheService
 
         $success = true;
 
-        if ($this->pool instanceof TagAwareAdapterInterface) {
-            $success = $this->pool->invalidateTags($tags);
-        }
-
         foreach ($tags as $tag) {
             $indexKey = self::TAG_INDEX_PREFIX . self::normalizeKey($tag);
-            $indexItem = $this->pool->getItem($indexKey);
-            if ($indexItem->isHit()) {
-                $keys = $indexItem->get();
-                if (is_array($keys) && [] !== $keys) {
-                    $this->pool->deleteItems($keys);
-                }
-                $this->pool->deleteItem($indexKey);
+            $keys = $this->store->get($indexKey, []);
+            if (is_array($keys) && [] !== $keys) {
+                $success = $this->store->deleteMultiple($keys) && $success;
             }
+            $success = $this->store->delete($indexKey) && $success;
         }
 
         return $success;
@@ -174,7 +127,10 @@ class CacheService
 
     public function clear() : bool
     {
-        return $this->pool->clear();
+        $keys = $this->store->get(self::TRACKED_KEYS_KEY, []);
+        $success = ! is_array($keys) || $this->store->deleteMultiple($keys);
+
+        return $this->store->delete(self::TRACKED_KEYS_KEY) && $success;
     }
 
     public static function normalizeKey(string $key) : string
@@ -189,14 +145,25 @@ class CacheService
     {
         foreach ($tags as $tag) {
             $indexKey = self::TAG_INDEX_PREFIX . self::normalizeKey($tag);
-            $indexItem = $this->pool->getItem($indexKey);
-            $keys = $indexItem->isHit() && is_array($indexItem->get()) ? $indexItem->get() : [];
+            $keys = $this->store->get($indexKey, []);
+            $keys = is_array($keys) ? $keys : [];
 
             if (! in_array($normalizedKey, $keys, true)) {
                 $keys[] = $normalizedKey;
-                $indexItem->set($keys);
-                $this->pool->save($indexItem);
+                $this->store->set($indexKey, $keys);
+                $this->trackKey($indexKey);
             }
+        }
+    }
+
+    private function trackKey(string $key) : void
+    {
+        $keys = $this->store->get(self::TRACKED_KEYS_KEY, []);
+        $keys = is_array($keys) ? $keys : [];
+
+        if (! in_array($key, $keys, true)) {
+            $keys[] = $key;
+            $this->store->set(self::TRACKED_KEYS_KEY, $keys);
         }
     }
 }

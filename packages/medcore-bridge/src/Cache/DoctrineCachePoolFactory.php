@@ -22,19 +22,16 @@
  *
  */
 
-namespace MedCore\Core\Infrastructure\Cache;
+namespace MedCore\Bridge\Laravel\Cache;
 
 use InvalidArgumentException;
-use Psr\Cache\CacheItemPoolInterface;
-use Psr\SimpleCache\CacheInterface as SimpleCacheInterface;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\Adapter\RedisAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
-use Symfony\Component\Cache\Psr16Cache;
 
-class CacheAdapterFactory
+final class DoctrineCachePoolFactory
 {
     public static function createFromDsn(
         #[\SensitiveParameter] string $dsn,
@@ -99,10 +96,5 @@ class CacheAdapterFactory
         $adapter = new RedisAdapter($redisConnection, $namespace, $defaultLifetime);
 
         return $tagAware ? new TagAwareAdapter($adapter) : $adapter;
-    }
-
-    public static function createPsr16Cache(CacheItemPoolInterface $pool) : SimpleCacheInterface
-    {
-        return new Psr16Cache($pool);
     }
 }

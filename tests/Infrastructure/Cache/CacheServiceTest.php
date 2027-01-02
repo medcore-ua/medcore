@@ -3,24 +3,23 @@
 namespace App\Tests\Infrastructure\Cache;
 
 use MedCore\Core\Infrastructure\Cache\CacheService;
+use MedCore\Core\Infrastructure\Cache\InMemoryCacheStore;
 use PHPUnit\Framework\TestCase;
-use Psr\Cache\CacheItemPoolInterface;
-use Psr\SimpleCache\CacheInterface as SimpleCacheInterface;
-use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 class CacheServiceTest extends TestCase
 {
-    public function testExposesPsr6PoolAndPsr16SimpleCache() : void
+    public function testUsesTheInjectedCacheStore() : void
     {
-        $service = new CacheService(new ArrayAdapter());
+        $store = new InMemoryCacheStore();
+        $service = new CacheService($store);
 
-        $this->assertInstanceOf(CacheItemPoolInterface::class, $service->getPool());
-        $this->assertInstanceOf(SimpleCacheInterface::class, $service->getSimpleCache());
+        $this->assertTrue($service->set('cache.store', 'ready'));
+        $this->assertTrue($store->has(CacheService::normalizeKey('cache.store')));
     }
 
     public function testRememberCachesCallbackResultUntilDeleted() : void
     {
-        $service = new CacheService(new ArrayAdapter());
+        $service = new CacheService(new InMemoryCacheStore());
         $invocations = 0;
 
         $first = $service->remember('query.active_doctors', static function () use (&$invocations) : int {

@@ -36,16 +36,19 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use MedCore\Bridge\Laravel\Auth\DoctrineUserProvider;
 use MedCore\Bridge\Laravel\Auth\GateRegistrar;
+use MedCore\Bridge\Laravel\Cache\DoctrineCachePoolFactory;
+use MedCore\Bridge\Laravel\Cache\LaravelCacheStore;
 use MedCore\Bridge\Laravel\Console\MigrateCommand;
 use MedCore\Bridge\Laravel\Lock\LaravelLockProvider;
 use MedCore\Core\Contract\CurrentPatientProvider;
+use MedCore\Core\Contract\CacheStore;
 use MedCore\Core\Contract\LockProvider;
 use MedCore\Core\Contract\MessageDispatcher;
 use MedCore\Core\Event\Listener\AuditLogger;
 use MedCore\Core\Event\Listener\CacheInvalidationListener;
 use MedCore\Core\Event\Listener\EmailNotifier;
 use MedCore\Core\Event\Listener\PatientNotificationListener;
-use MedCore\Core\Infrastructure\Cache\CacheAdapterFactory;
+use MedCore\Core\Infrastructure\Cache\CacheService;
 use MedCore\Core\MedCoreCore;
 use MedCore\Core\Shared\Service\AttachmentService;
 use Psr\Cache\CacheItemPoolInterface;
@@ -71,9 +74,15 @@ final class MedCoreServiceProvider extends ServiceProvider
         $this->app->bind(MessageDispatcher::class, LaravelMessageDispatcher::class);
         $this->app->bind(CurrentPatientProvider::class, SessionCurrentPatientProvider::class);
 
-        $this->app->singleton(CacheItemPoolInterface::class, fn (Application $app) => CacheAdapterFactory::createFromDsn(
-            $app['config']['medcore.cache_dsn'],
-            'medcore'
+        $this->app->singleton(CacheStore::class, fn (Application $app) => new LaravelCacheStore(
+            $app['cache']->store($app['config']['medcore.cache_store'] ?? null)
+        ));
+        $this->app->singleton(CacheService::class, fn (Application $app) => new CacheService(
+            $app->make(CacheStore::class)
+        ));
+        $this->app->singleton(CacheItemPoolInterface::class, fn (Application $app) => DoctrineCachePoolFactory::createFromDsn(
+            $app['config']['medcore.doctrine_cache_dsn'],
+            'medcore_doctrine'
         ));
         $this->app->singleton(LockProvider::class, function (Application $app) : LockProvider {
             $storeName = $app['config']['medcore.lock_store'] ?? $app['config']['cache.default'];

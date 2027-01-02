@@ -10,6 +10,11 @@ php artisan vendor:publish --tag=medcore-config
 php artisan medcore:migrate
 ```
 
+MedCore data and locks use Laravel cache stores. `MEDCORE_CACHE_STORE` and
+`MEDCORE_LOCK_STORE` select stores from `config/cache.php`; when unset, each
+uses Laravel's default store. Doctrine metadata uses the PSR-6 backend selected
+by `MEDCORE_DOCTRINE_CACHE_DSN` (defaults to `filesystem`).
+
 Use the users table for authentication:
 
 ```php
