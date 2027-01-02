@@ -17,8 +17,5 @@
             "MedCore\\Core\\": "src/",
             "DoctrineMigrations\\": "migrations/"
         }
-    },
-    "suggest": {
-        "symfony/serializer": "Honours the serialization groups declared on entities"
     }
 }
