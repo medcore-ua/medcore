@@ -2,7 +2,7 @@
     "name": "medcore-ua/medcore-core",
     "description": "Framework-independent MedCore domain",
     "type": "library",
-    "license": "MIT",
+    "license": "LicenseRef-CSSM-Unlimited-2.0",
     "require": {
         "php": ">=8.3",
         "doctrine/orm": "^3.6",

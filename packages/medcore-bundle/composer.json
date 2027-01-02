@@ -2,7 +2,7 @@
     "name": "medcore-ua/medcore-bundle",
     "description": "MedCore integration for Symfony",
     "type": "symfony-bundle",
-    "license": "MIT",
+    "license": "LicenseRef-CSSM-Unlimited-2.0",
     "require": {
         "php": ">=8.3",
         "medcore-ua/medcore-core": "self.version",

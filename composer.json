@@ -2,7 +2,7 @@
     "name": "medcore-ua/medcore",
     "description": "A comprehensive web platform for clinic and medical data management.",
     "type": "project",
-    "license": "MIT",
+    "license": "LicenseRef-CSSM-Unlimited-2.0",
     "authors": [
         {
             "name": "Serhii Cherneha",
