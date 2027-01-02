@@ -30,8 +30,7 @@ class CoreIndependenceTest extends TestCase
 {
     public function testCoreDoesNotImportAFrameworkOrTheHostApplication() : void
     {
-        $forbidden = '/^use\s+(App|Illuminate|MedCore\\\\(Bundle|Bridge)|Doctrine\\\\Bundle|Symfony\\\\Bundle'
-            . '|Symfony\\\\Component\\\\(HttpKernel|HttpFoundation|DependencyInjection|Security|Messenger|EventDispatcher))\\\\/m';
+        $forbidden = '/Symfony\\\\|^use\s+(App|Illuminate|MedCore\\\\(Bundle|Bridge)|Doctrine\\\\Bundle)\\\\/m';
 
         $files = new \RecursiveIteratorIterator(
             new \RecursiveDirectoryIterator(__DIR__ . '/../../packages/medcore-core/src', \FilesystemIterator::SKIP_DOTS)

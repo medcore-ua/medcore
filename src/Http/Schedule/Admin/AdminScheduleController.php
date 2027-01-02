@@ -24,6 +24,7 @@
 
 namespace App\Http\Schedule\Admin;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Schedule\DoctorScheduleRepository;
 use MedCore\Core\Domain\Schedule\ScheduleExceptionRepository;
 use MedCore\Core\Domain\User\User;
@@ -82,7 +83,7 @@ class AdminScheduleController extends AbstractController
     }
 
     #[Route('/schedules/update', name: 'admin_schedules_update', methods: ['POST'])]
-    public function adminUpdate(#[CurrentUser] User $user) : Response
+    public function adminUpdate(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('SCHEDULE_MANAGE_ANY');
         $targetDoctorId = (int)$_POST['doctor_id'];
@@ -116,7 +117,7 @@ class AdminScheduleController extends AbstractController
     }
 
     #[Route('/schedules/exceptions/add', name: 'admin_schedules_exceptions_add', methods: ['POST'])]
-    public function adminAddException(#[CurrentUser] User $user) : Response
+    public function adminAddException(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('SCHEDULE_MANAGE_ANY');
         $targetDoctorId = (int)$_POST['doctor_id'];
@@ -141,7 +142,7 @@ class AdminScheduleController extends AbstractController
     }
 
     #[Route('/schedules/exceptions/delete', name: 'admin_schedules_exceptions_delete', methods: ['POST'])]
-    public function adminDeleteException(#[CurrentUser] User $user) : Response
+    public function adminDeleteException(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('SCHEDULE_MANAGE_ANY');
         $exceptionId = (int)$_POST['exception_id'];

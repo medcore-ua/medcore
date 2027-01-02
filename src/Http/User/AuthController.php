@@ -24,6 +24,7 @@
 
 namespace App\Http\User;
 
+use MedCore\Bundle\Security\SymfonyUser;
 use MedCore\Core\Domain\Admin\AuthConfigRepository;
 use MedCore\Core\Domain\User\MfaService;
 use MedCore\Core\Domain\User\RoleRepository;
@@ -134,7 +135,7 @@ class AuthController extends AbstractController
 
             if ('disabled' === $mfaPolicy) {
                 if ($userEntity) {
-                    $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());
+                    $token = new UsernamePasswordToken(new SymfonyUser($userEntity), 'main', $userEntity->getRoles());
                     $this->tokenStorage->setToken($token);
                 }
                 $session->set('user_id', $user['id']);
@@ -174,7 +175,7 @@ class AuthController extends AbstractController
             }
 
             if ($userEntity) {
-                $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());
+                $token = new UsernamePasswordToken(new SymfonyUser($userEntity), 'main', $userEntity->getRoles());
                 $this->tokenStorage->setToken($token);
             }
             $session->set('user_id', $user['id']);
@@ -211,6 +212,9 @@ class AuthController extends AbstractController
         $token = $this->tokenStorage->getToken();
         if ($token) {
             $user = $token->getUser();
+            if ($user instanceof SymfonyUser) {
+                $user = $user->getDomainUser();
+            }
             if ($user instanceof \MedCore\Core\Domain\User\User) {
                 $this->eventDispatcher->dispatch(new UserLoggedOutEvent($user->getId(), $user->getEmail()));
             }

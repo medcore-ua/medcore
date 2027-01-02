@@ -24,6 +24,7 @@
 
 namespace App\Http\Kpi\Admin;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Appointment\AppointmentRepository;
 use MedCore\Core\Domain\Billing\InvoiceRepository;
 use MedCore\Core\Domain\Kpi\KpiRepository;
@@ -173,7 +174,7 @@ class AdminKpiController extends AbstractController
     }
 
     #[Route('/kpi/calculate', name: 'admin_kpi_calculate', methods: ['POST'])]
-    public function calculateResults(#[CurrentUser] User $user) : Response
+    public function calculateResults(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->authorizeKpiAccess();
         $definitions = $this->kpiRepository->findActiveKpiDefinitions();

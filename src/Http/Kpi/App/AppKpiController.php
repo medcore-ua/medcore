@@ -24,6 +24,7 @@
 
 namespace App\Http\Kpi\App;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Kpi\KpiResultRepository;
 use MedCore\Core\Domain\User\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -41,7 +42,7 @@ class AppKpiController extends AbstractController
     }
 
     #[Route('/kpi/results', name: 'app_kpi_results_index', methods: ['GET'])]
-    public function listResults(#[CurrentUser] User $user) : Response
+    public function listResults(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('KPI_VIEW');
 

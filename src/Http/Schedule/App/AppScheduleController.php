@@ -24,6 +24,7 @@
 
 namespace App\Http\Schedule\App;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Schedule\DoctorScheduleRepository;
 use MedCore\Core\Domain\Schedule\ScheduleExceptionRepository;
 use MedCore\Core\Domain\User\User;
@@ -44,7 +45,7 @@ class AppScheduleController extends AbstractController
     }
 
     #[Route('/doctor/schedule', name: 'doctor_schedule_index', methods: ['GET'])]
-    public function index(#[CurrentUser] User $user) : Response
+    public function index(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('SCHEDULE_MANAGE_OWN');
 
@@ -68,7 +69,7 @@ class AppScheduleController extends AbstractController
     }
 
     #[Route('/doctor/schedule/update', name: 'doctor_schedule_update', methods: ['POST'])]
-    public function update(#[CurrentUser] User $user) : Response
+    public function update(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $sessionUserId = $user->getId();
         $targetDoctorId = $sessionUserId; // Default
@@ -107,7 +108,7 @@ class AppScheduleController extends AbstractController
     }
 
     #[Route('/doctor/schedule/exceptions/add', name: 'doctor_schedule_exceptions_add', methods: ['POST'])]
-    public function addException(#[CurrentUser] User $user) : Response
+    public function addException(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $sessionUserId = $user->getId();
         $targetDoctorId = $sessionUserId; // Default
@@ -137,7 +138,7 @@ class AppScheduleController extends AbstractController
     }
 
     #[Route('/doctor/schedule/exceptions/delete', name: 'doctor_schedule_exceptions_delete', methods: ['POST'])]
-    public function deleteException(#[CurrentUser] User $user) : Response
+    public function deleteException(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $sessionUserId = $user->getId();
         $exceptionId = (int)$_POST['exception_id'];

@@ -24,6 +24,7 @@
 
 namespace App\Http\Patient;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -68,7 +69,7 @@ class PatientController extends AbstractController
     }
 
     #[Route('/patients', name: 'patient_index', methods: ['GET'])]
-    public function index(#[CurrentUser] User $user) : Response
+    public function index(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('PATIENT_VIEW');
         $searchTerm = $_GET['search'] ?? '';

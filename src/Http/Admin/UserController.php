@@ -24,6 +24,7 @@
 
 namespace App\Http\Admin;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\User\MfaService;
 use MedCore\Core\Domain\User\RoleRepository;
 use MedCore\Core\Domain\User\User;
@@ -243,7 +244,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/users/delete', name: 'admin_users_delete', methods: ['POST'])]
-    public function deleteUser(#[CurrentUser] User $currentUser) : Response
+    public function deleteUser(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $currentUser) : Response
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN_MANAGE');
 

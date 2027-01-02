@@ -24,6 +24,7 @@
 
 namespace App\Http\User;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Admin\AuthConfigRepository;
 use MedCore\Core\Domain\Hrm\HrmRepository;
 use MedCore\Core\Domain\User\User;
@@ -58,7 +59,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/user/profile', name: 'user_profile', methods: ['GET'])]
-    public function profile(#[CurrentUser] User $user) : Response
+    public function profile(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
@@ -89,7 +90,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/user/profile/unlink-provider/{provider}', name: 'user_profile_unlink', methods: ['POST'])]
-    public function unlinkProvider(#[CurrentUser] User $user, string $provider) : Response
+    public function unlinkProvider(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user, string $provider) : Response
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
@@ -101,7 +102,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/user/profile/upload-photo', name: 'user_profile_photo', methods: ['POST'])]
-    public function uploadPhoto(#[CurrentUser] User $user) : Response
+    public function uploadPhoto(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 

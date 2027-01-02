@@ -26,6 +26,7 @@ namespace App\Auth;
 
 use MedCore\Core\Domain\User\User;
 use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Bundle\Security\SymfonyUser;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -59,13 +60,13 @@ class SessionAuthenticator extends AbstractAuthenticator
         $session = $request->getSession();
         $userId = $session->get('user_id');
 
-        return new SelfValidatingPassport(new UserBadge((string) $userId, function (string $userIdentifier) : User {
+        return new SelfValidatingPassport(new UserBadge((string) $userId, function (string $userIdentifier) : SymfonyUser {
             $user = $this->userRepository->find((int) $userIdentifier);
             if (! $user) {
                 throw new UserNotFoundException();
             }
 
-            return $user;
+            return new SymfonyUser($user);
         }));
     }
 

@@ -24,6 +24,8 @@
 
 namespace App\Http\User;
 
+use MedCore\Bundle\Security\SymfonyUser;
+use MedCore\Core\Domain\User\User;
 use MedCore\Core\Domain\Admin\AuthConfigRepository;
 use MedCore\Core\Domain\User\UserOAuthIdentityRepository;
 use MedCore\Core\Domain\User\UserRepository;
@@ -105,7 +107,10 @@ class OAuthController extends AbstractController
             $currentToken = $this->tokenStorage->getToken();
             if ($currentToken) {
                 $currentUser = $currentToken->getUser();
-                if ($currentUser instanceof \MedCore\Core\Domain\User\User) {
+                if ($currentUser instanceof SymfonyUser) {
+                    $currentUser = $currentUser->getDomainUser();
+                }
+                if ($currentUser instanceof User) {
                     $userId = $currentUser->getId();
 
                     // Check if this provider is already linked to the current user
@@ -141,7 +146,7 @@ class OAuthController extends AbstractController
                     /** @var \MedCore\Core\Domain\User\User|null $userEntity */
                     $userEntity = $this->userRepository->find($user['id']);
                     if ($userEntity) {
-                        $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());
+                        $token = new UsernamePasswordToken(new SymfonyUser($userEntity), 'main', $userEntity->getRoles());
                         $this->tokenStorage->setToken($token);
                     }
 
@@ -164,7 +169,7 @@ class OAuthController extends AbstractController
                 /** @var \MedCore\Core\Domain\User\User|null $userEntity */
                 $userEntity = $this->userRepository->find($userByEmail['id']);
                 if ($userEntity) {
-                    $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());
+                    $token = new UsernamePasswordToken(new SymfonyUser($userEntity), 'main', $userEntity->getRoles());
                     $this->tokenStorage->setToken($token);
                 }
 

@@ -24,6 +24,7 @@
 
 namespace App\Http\Notification;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Notification\NotificationRepository;
 use MedCore\Core\Domain\User\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -45,7 +46,7 @@ class NotificationController extends AbstractController
      * Query params: page (1-based), limit.
      */
     #[Route('/notifications', name: 'notifications_unread', methods: ['GET'])]
-    public function getUnread(#[CurrentUser] User $user) : JsonResponse
+    public function getUnread(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : JsonResponse
     {
         $this->denyAccessUnlessGranted('NOTIFICATION_VIEW');
         $userId = $user->getId();
@@ -73,7 +74,7 @@ class NotificationController extends AbstractController
      * API endpoint to mark all notifications for the logged-in user as read.
      */
     #[Route('/notifications/mark-all-read', name: 'notifications_mark_all_read', methods: ['POST'])]
-    public function markAllRead(#[CurrentUser] User $user) : JsonResponse
+    public function markAllRead(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : JsonResponse
     {
         $this->denyAccessUnlessGranted('NOTIFICATION_VIEW');
         $userId = $user->getId();
@@ -87,7 +88,7 @@ class NotificationController extends AbstractController
      * API endpoint to delete a notification for the logged-in user.
      */
     #[Route('/notifications/delete', name: 'notifications_delete', methods: ['POST'])]
-    public function delete(#[CurrentUser] User $user) : JsonResponse
+    public function delete(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : JsonResponse
     {
         $this->denyAccessUnlessGranted('NOTIFICATION_VIEW');
         $userId = $user->getId();

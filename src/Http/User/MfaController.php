@@ -24,6 +24,8 @@
 
 namespace App\Http\User;
 
+use MedCore\Bundle\Security\SymfonyUser;
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use App\Auth\MfaGuard;
 use MedCore\Core\Domain\User\MfaService;
 use MedCore\Core\Domain\User\User;
@@ -69,7 +71,7 @@ class MfaController extends AbstractController
         /** @var \MedCore\Core\Domain\User\User|null $userEntity */
         $userEntity = $this->userRepository->find($userId);
         if ($userEntity) {
-            $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());
+            $token = new UsernamePasswordToken(new SymfonyUser($userEntity), 'main', $userEntity->getRoles());
             $this->tokenStorage->setToken($token);
         }
         $session->set('user_id', $userId);
@@ -101,7 +103,7 @@ class MfaController extends AbstractController
     }
 
     #[Route('/user/mfa/setup/{type}', name: 'mfa_setup', methods: ['GET'], defaults: ['type' => 'totp'])]
-    public function showMfaSetup(Request $request, string $type = 'totp', #[CurrentUser] ?User $currentUser = null) : Response
+    public function showMfaSetup(Request $request, string $type = 'totp', #[CurrentUser(resolver: DomainUserValueResolver::class)] ?User $currentUser = null) : Response
     {
         if (! in_array($type, ['totp', 'hotp'], true)) {
             $type = 'totp';
@@ -257,7 +259,7 @@ class MfaController extends AbstractController
     }
 
     #[Route('/user/mfa/setup/{type}', name: 'mfa_setup_verify', methods: ['POST'], defaults: ['type' => 'totp'])]
-    public function verifyMfaSetup(Request $request, string $type = 'totp', #[CurrentUser] ?User $currentUser = null) : Response
+    public function verifyMfaSetup(Request $request, string $type = 'totp', #[CurrentUser(resolver: DomainUserValueResolver::class)] ?User $currentUser = null) : Response
     {
         if (! in_array($type, ['totp', 'hotp'], true)) {
             $type = 'totp';
@@ -471,7 +473,7 @@ class MfaController extends AbstractController
     }
 
     #[Route('/user/mfa/disable', name: 'mfa_disable', methods: ['POST'])]
-    public function disableMfa(Request $request, #[CurrentUser] User $user) : Response
+    public function disableMfa(Request $request, #[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
@@ -558,7 +560,7 @@ class MfaController extends AbstractController
     }
 
     #[Route('/user/mfa/regenerate-backup-codes', name: 'mfa_regenerate_backup_codes', methods: ['POST'])]
-    public function regenerateBackupCodes(Request $request, #[CurrentUser] User $user) : Response
+    public function regenerateBackupCodes(Request $request, #[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 

@@ -53,6 +53,9 @@ final class PolicyVoter extends Voter
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token) : bool
     {
         $user = $token->getUser();
+        if ($user instanceof SymfonyUser) {
+            $user = $user->getDomainUser();
+        }
         if (! $user instanceof User) {
             return false;
         }

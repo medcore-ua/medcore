@@ -24,6 +24,7 @@
 
 namespace App\Http\Appointment\App;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -78,7 +79,7 @@ class AppAppointmentController extends AbstractController
     }
 
     #[Route('/appointments', name: 'appointment_index', methods: ['GET'])]
-    public function index(#[CurrentUser] User $user) : Response
+    public function index(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('APPOINTMENT_VIEW');
         $doctors = $this->userRepository->findAllDoctors();
@@ -128,7 +129,7 @@ class AppAppointmentController extends AbstractController
     }
 
     #[Route('/appointments/new', name: 'appointment_create', methods: ['GET'])]
-    public function create(#[CurrentUser] User $user) : Response
+    public function create(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('APPOINTMENT_CREATE');
 
@@ -217,7 +218,7 @@ class AppAppointmentController extends AbstractController
     }
 
     #[Route('/appointments/new', name: 'appointment_store', methods: ['POST'])]
-    public function store(#[CurrentUser] User $user) : Response
+    public function store(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('APPOINTMENT_CREATE');
 
@@ -379,7 +380,7 @@ class AppAppointmentController extends AbstractController
     }
 
     #[Route('/api/appointments', name: 'appointment_json', methods: ['GET'])]
-    public function getAppointmentsJson(#[CurrentUser] User $user) : Response
+    public function getAppointmentsJson(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('APPOINTMENT_VIEW');
         $start = $_GET['start'] ?? null;
@@ -456,7 +457,7 @@ class AppAppointmentController extends AbstractController
     }
 
     #[Route('/appointments/edit', name: 'appointment_edit', methods: ['GET'])]
-    public function edit(#[CurrentUser] User $user) : Response
+    public function edit(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $id = (int)($_GET['id'] ?? 0);
         $this->denyAccessUnlessGranted('APPOINTMENT_EDIT', $id);

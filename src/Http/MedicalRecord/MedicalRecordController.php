@@ -24,6 +24,7 @@
 
 namespace App\Http\MedicalRecord;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Appointment\AppointmentRepository;
 use MedCore\Core\Domain\ClinicalReference\IcdCodeRepository;
 use MedCore\Core\Domain\ClinicalReference\InterventionCodeRepository;
@@ -93,7 +94,7 @@ class MedicalRecordController extends AbstractController
     }
 
     #[Route('/medical-records', name: 'medical_records_index', methods: ['GET'])]
-    public function index(#[CurrentUser] User $user) : Response
+    public function index(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('MEDICAL_RECORD_VIEW');
         $searchTerm = $_GET['search'] ?? '';
@@ -112,7 +113,7 @@ class MedicalRecordController extends AbstractController
     }
 
     #[Route('/medical-records/new', name: 'medical_records_new_post', methods: ['POST'])]
-    public function store(#[CurrentUser] User $user) : Response
+    public function store(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('MEDICAL_RECORD_CREATE');
 
@@ -176,7 +177,7 @@ class MedicalRecordController extends AbstractController
     }
 
     #[Route('/medical-records/show', name: 'medical_records_show', methods: ['GET'])]
-    public function show(#[CurrentUser] User $user) : Response
+    public function show(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $id = (int)($_GET['id'] ?? 0);
         $this->denyAccessUnlessGranted('MEDICAL_RECORD_VIEW', $id);
@@ -300,7 +301,7 @@ class MedicalRecordController extends AbstractController
     }
 
     #[Route('/medical-records/attachments/upload', name: 'medical_records_attachments_upload', methods: ['POST'])]
-    public function uploadAttachment(#[CurrentUser] User $user) : Response
+    public function uploadAttachment(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $medicalRecordId = (int)($_POST['medical_record_id'] ?? 0);
         $this->denyAccessUnlessGranted('MEDICAL_RECORD_EDIT', $medicalRecordId);

@@ -24,6 +24,7 @@
 
 namespace App\Http\Inventory;
 
+use MedCore\Bundle\Security\DomainUserValueResolver;
 use MedCore\Core\Domain\Inventory\InventoryItemRepository;
 use MedCore\Core\Domain\User\User;
 use MedCore\Core\Shared\Validation\Validator;
@@ -78,7 +79,7 @@ class InventoryController extends AbstractController
     }
 
     #[Route('/inventory/new', name: 'inventory_new_store', methods: ['POST'])]
-    public function store(#[CurrentUser] User $user) : Response
+    public function store(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('INVENTORY_MANAGE');
 
@@ -147,7 +148,7 @@ class InventoryController extends AbstractController
     }
 
     #[Route('/inventory/edit', name: 'inventory_edit_update', methods: ['POST'])]
-    public function update(#[CurrentUser] User $user) : Response
+    public function update(#[CurrentUser(resolver: DomainUserValueResolver::class)] User $user) : Response
     {
         $this->denyAccessUnlessGranted('INVENTORY_MANAGE');
 
