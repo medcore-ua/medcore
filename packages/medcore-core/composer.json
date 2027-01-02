@@ -1,6 +1,6 @@
 {
     "name": "medcore-ua/medcore-core",
-    "description": "Framework-independent MedCore domain",
+    "description": "Framework-independent MedCore domain.",
     "type": "library",
     "license": "LicenseRef-CSSM-Unlimited-2.0",
     "require": {

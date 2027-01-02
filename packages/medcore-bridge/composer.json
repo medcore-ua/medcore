@@ -1,6 +1,6 @@
 {
     "name": "medcore-ua/medcore-bridge",
-    "description": "MedCore integration for Laravel",
+    "description": "MedCore integration for Laravel.",
     "type": "library",
     "license": "LicenseRef-CSSM-Unlimited-2.0",
     "require": {

@@ -1,6 +1,6 @@
 {
     "name": "medcore-ua/medcore-bundle",
-    "description": "MedCore integration for Symfony",
+    "description": "MedCore integration for Symfony.",
     "type": "symfony-bundle",
     "license": "LicenseRef-CSSM-Unlimited-2.0",
     "require": {
