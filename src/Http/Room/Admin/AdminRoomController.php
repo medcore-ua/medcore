@@ -24,8 +24,8 @@
 
 namespace App\Http\Room\Admin;
 
-use App\Domain\Room\RoomRepository;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Room\RoomRepository;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

@@ -24,14 +24,14 @@
 
 namespace App\Http\Billing;
 
-use App\Domain\Appointment\AppointmentRepository;
-use App\Domain\Billing\InvoiceRepository;
-use App\Domain\Billing\ServiceBundleRepository;
-use App\Domain\Billing\ServiceCategoryRepository;
-use App\Domain\Billing\ServiceRepository;
-use App\Domain\Insurance\InsuranceService;
-use App\Domain\MedicalRecord\MedicalRecordRepository;
-use App\Domain\Patient\PatientRepository;
+use MedCore\Core\Domain\Appointment\AppointmentRepository;
+use MedCore\Core\Domain\Billing\InvoiceRepository;
+use MedCore\Core\Domain\Billing\ServiceBundleRepository;
+use MedCore\Core\Domain\Billing\ServiceCategoryRepository;
+use MedCore\Core\Domain\Billing\ServiceRepository;
+use MedCore\Core\Domain\Insurance\InsuranceService;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
+use MedCore\Core\Domain\Patient\PatientRepository;
 use App\Infrastructure\Export\ExcelExporter;
 use App\Infrastructure\Export\PdfExporter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -48,7 +48,7 @@ class BillingController extends AbstractController
     private ServiceCategoryRepository $serviceCategoryRepository;
     private ServiceBundleRepository $serviceBundleRepository;
     private InsuranceService $insuranceService;
-    private \App\Shared\Validation\Validator $validator;
+    private \MedCore\Core\Shared\Validation\Validator $validator;
 
     public function __construct(
         InvoiceRepository $invoiceRepository,
@@ -59,7 +59,7 @@ class BillingController extends AbstractController
         ServiceCategoryRepository $serviceCategoryRepository,
         ServiceBundleRepository $serviceBundleRepository,
         InsuranceService $insuranceService,
-        \App\Shared\Validation\Validator $validator
+        \MedCore\Core\Shared\Validation\Validator $validator
     ) {
         $this->invoiceRepository = $invoiceRepository;
         $this->patientRepository = $patientRepository;

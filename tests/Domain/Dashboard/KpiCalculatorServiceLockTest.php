@@ -2,15 +2,15 @@
 
 namespace App\Tests\Domain\Dashboard;
 
-use App\Domain\Appointment\AppointmentRepository;
-use App\Domain\Billing\InvoiceRepository;
-use App\Domain\Dashboard\KpiCalculatorService;
-use App\Domain\Kpi\KpiRepository;
-use App\Domain\Kpi\KpiResultRepository;
-use App\Domain\MedicalRecord\MedicalRecordRepository;
-use App\Domain\User\UserRepository;
-use App\Infrastructure\Lock\LockAcquisitionException;
-use App\Infrastructure\Lock\LockManager;
+use MedCore\Core\Domain\Appointment\AppointmentRepository;
+use MedCore\Core\Domain\Billing\InvoiceRepository;
+use MedCore\Core\Domain\Dashboard\KpiCalculatorService;
+use MedCore\Core\Domain\Kpi\KpiRepository;
+use MedCore\Core\Domain\Kpi\KpiResultRepository;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Infrastructure\Lock\LockAcquisitionException;
+use MedCore\Core\Infrastructure\Lock\LockManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;

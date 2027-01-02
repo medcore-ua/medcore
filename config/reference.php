@@ -1316,6 +1316,16 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         security?: SecurityConfig,
  *         twig?: TwigConfig,
  *     },
+ *     "when@smoke"?: array{
+ *         imports?: ImportsConfig,
+ *         parameters?: ParametersConfig,
+ *         services?: ServicesConfig,
+ *         doctrine?: DoctrineConfig,
+ *         doctrine_migrations?: DoctrineMigrationsConfig,
+ *         framework?: FrameworkConfig,
+ *         security?: SecurityConfig,
+ *         twig?: TwigConfig,
+ *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1341,7 +1351,7 @@ final class App
      *
      * @psalm-return ConfigType
      */
-    public static function config(array $config) : array
+    public static function config(array $config): array
     {
         /** @var ConfigType $config */
         $config = AppReference::config($config);
@@ -1410,6 +1420,7 @@ namespace Symfony\Component\Routing\Loader\Configurator;
  * @psalm-type RoutesConfig = array{
  *     "when@dev"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     "when@prod"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
+ *     "when@smoke"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     "when@test"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     ...<string, RouteConfig|ImportConfig|AliasConfig>
  * }
@@ -1421,7 +1432,7 @@ final class Routes
      *
      * @psalm-return RoutesConfig
      */
-    public static function config(array $config) : array
+    public static function config(array $config): array
     {
         return $config;
     }

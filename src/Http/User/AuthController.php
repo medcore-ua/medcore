@@ -24,14 +24,14 @@
 
 namespace App\Http\User;
 
-use App\Domain\Admin\AuthConfigRepository;
-use App\Domain\User\MfaService;
-use App\Domain\User\RoleRepository;
-use App\Domain\User\UserRepository;
-use App\Event\UserLoggedInEvent;
-use App\Event\UserLoggedOutEvent;
+use MedCore\Core\Domain\Admin\AuthConfigRepository;
+use MedCore\Core\Domain\User\MfaService;
+use MedCore\Core\Domain\User\RoleRepository;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Event\UserLoggedInEvent;
+use MedCore\Core\Event\UserLoggedOutEvent;
 use App\Infrastructure\RateLimiter\RoleEndpointRateLimitResolver;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -48,7 +48,7 @@ class AuthController extends AbstractController
     private RoleRepository $roleRepository;
     private MfaService $mfaService;
     private OAuthController $oauthController;
-    private \App\Shared\Repository\SettingsRepository $settingsRepository;
+    private \MedCore\Core\Shared\Repository\SettingsRepository $settingsRepository;
     private Validator $validator;
     private EventDispatcherInterface $eventDispatcher;
     private TokenStorageInterface $tokenStorage;
@@ -59,7 +59,7 @@ class AuthController extends AbstractController
         AuthConfigRepository $authConfigRepository,
         RoleRepository $roleRepository,
         MfaService $mfaService,
-        \App\Shared\Repository\SettingsRepository $settingsRepository,
+        \MedCore\Core\Shared\Repository\SettingsRepository $settingsRepository,
         OAuthController $oauthController,
         Validator $validator,
         EventDispatcherInterface $eventDispatcher,
@@ -125,7 +125,7 @@ class AuthController extends AbstractController
         if ($user && password_verify($password, $user['password_hash'])) {
             $this->rateLimitResolver?->resolveLimiter($request)?->reset();
 
-            /** @var \App\Domain\User\User|null $userEntity */
+            /** @var \MedCore\Core\Domain\User\User|null $userEntity */
             $userEntity = $this->userRepository->find((int) $user['id']);
 
             $mfaService = $this->mfaService;
@@ -211,7 +211,7 @@ class AuthController extends AbstractController
         $token = $this->tokenStorage->getToken();
         if ($token) {
             $user = $token->getUser();
-            if ($user instanceof \App\Domain\User\User) {
+            if ($user instanceof \MedCore\Core\Domain\User\User) {
                 $this->eventDispatcher->dispatch(new UserLoggedOutEvent($user->getId(), $user->getEmail()));
             }
         }

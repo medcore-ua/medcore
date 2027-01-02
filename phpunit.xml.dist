@@ -11,8 +11,11 @@
     </testsuites>
     <source>
         <include>
-            <directory suffix=".php">migrations</directory>
+            <directory suffix=".php">packages/medcore-core/migrations</directory>
             <directory suffix=".php">src</directory>
+            <directory suffix=".php">packages/medcore-core/src</directory>
+            <directory suffix=".php">packages/medcore-bundle/src</directory>
+            <directory suffix=".php">packages/medcore-bridge/src</directory>
         </include>
     </source>
 </phpunit>

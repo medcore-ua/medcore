@@ -24,9 +24,9 @@
 
 namespace App\Http\User;
 
-use App\Domain\Admin\AuthConfigRepository;
-use App\Domain\User\UserOAuthIdentityRepository;
-use App\Domain\User\UserRepository;
+use MedCore\Core\Domain\Admin\AuthConfigRepository;
+use MedCore\Core\Domain\User\UserOAuthIdentityRepository;
+use MedCore\Core\Domain\User\UserRepository;
 use League\OAuth2\Client\Provider\Exception\IdentityProviderException;
 use League\OAuth2\Client\Provider\Facebook;
 use League\OAuth2\Client\Provider\Github;
@@ -105,7 +105,7 @@ class OAuthController extends AbstractController
             $currentToken = $this->tokenStorage->getToken();
             if ($currentToken) {
                 $currentUser = $currentToken->getUser();
-                if ($currentUser instanceof \App\Domain\User\User) {
+                if ($currentUser instanceof \MedCore\Core\Domain\User\User) {
                     $userId = $currentUser->getId();
 
                     // Check if this provider is already linked to the current user
@@ -138,7 +138,7 @@ class OAuthController extends AbstractController
             if ($oauthIdentity) {
                 $user = $this->userRepository->findById($oauthIdentity['user_id']);
                 if ($user) {
-                    /** @var \App\Domain\User\User|null $userEntity */
+                    /** @var \MedCore\Core\Domain\User\User|null $userEntity */
                     $userEntity = $this->userRepository->find($user['id']);
                     if ($userEntity) {
                         $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());
@@ -161,7 +161,7 @@ class OAuthController extends AbstractController
             if ($userByEmail) {
                 $this->userOAuthIdentityRepository->create($userByEmail['id'], $provider, $providerId);
 
-                /** @var \App\Domain\User\User|null $userEntity */
+                /** @var \MedCore\Core\Domain\User\User|null $userEntity */
                 $userEntity = $this->userRepository->find($userByEmail['id']);
                 if ($userEntity) {
                     $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());

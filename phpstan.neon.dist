@@ -1,6 +1,8 @@
 parameters:
     level: 5
     paths:
-        - migrations
+        - packages/medcore-core/migrations
+        - packages/medcore-core/src
+        - packages/medcore-bundle/src
         - src
         - public

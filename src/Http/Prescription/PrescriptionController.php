@@ -24,13 +24,13 @@
 
 namespace App\Http\Prescription;
 
-use App\Domain\Inventory\InventoryItemRepository;
-use App\Domain\MedicalRecord\MedicalRecordRepository;
-use App\Domain\Patient\PatientRepository;
-use App\Domain\Prescription\PrescriptionRepository;
-use App\Domain\User\User;
-use App\Domain\User\UserRepository;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Inventory\InventoryItemRepository;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
+use MedCore\Core\Domain\Patient\PatientRepository;
+use MedCore\Core\Domain\Prescription\PrescriptionRepository;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

@@ -2,11 +2,11 @@
 
 namespace App\Tests\Domain\Inventory;
 
-use App\Domain\Billing\InvoiceRepository;
-use App\Domain\Inventory\InventoryItem;
-use App\Domain\Inventory\InventoryItemRepository;
-use App\Infrastructure\Lock\LockAcquisitionException;
-use App\Infrastructure\Lock\LockManager;
+use MedCore\Core\Domain\Billing\InvoiceRepository;
+use MedCore\Core\Domain\Inventory\InventoryItem;
+use MedCore\Core\Domain\Inventory\InventoryItemRepository;
+use MedCore\Core\Infrastructure\Lock\LockAcquisitionException;
+use MedCore\Core\Infrastructure\Lock\LockManager;
 use App\Tests\RepositoryTestCase;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder as DbalQueryBuilder;
@@ -19,7 +19,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
 {
     public function testUpdateReturnsFalseWhenItemLockCannotBeAcquired() : void
     {
-        $registry = $this->createMockManagerRegistry(InventoryItem::class);
+        $entityManager = $this->createMockEntityManager(InventoryItem::class);
         $this->entityManager->expects($this->never())->method('beginTransaction');
 
         $lockManager = $this->createMock(LockManager::class);
@@ -35,7 +35,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
             ->willThrowException(new LockAcquisitionException('Locked'));
 
         $repository = new InventoryItemRepository(
-            $registry,
+            $entityManager,
             $this->createMock(InvoiceRepository::class),
             $lockManager
         );
@@ -45,7 +45,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
 
     public function testDecreaseQuantityReturnsFalseWhenItemLockCannotBeAcquired() : void
     {
-        $registry = $this->createMockManagerRegistry(InventoryItem::class);
+        $entityManager = $this->createMockEntityManager(InventoryItem::class);
         $this->entityManager->expects($this->never())->method('beginTransaction');
 
         $lockManager = $this->createMock(LockManager::class);
@@ -61,7 +61,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
             ->willThrowException(new LockAcquisitionException('Locked'));
 
         $repository = new InventoryItemRepository(
-            $registry,
+            $entityManager,
             $this->createMock(InvoiceRepository::class),
             $lockManager
         );
@@ -71,7 +71,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
 
     public function testSaveExecutesWithLockAndHandlesRollbackOnException() : void
     {
-        $registry = $this->createMockManagerRegistry(InventoryItem::class);
+        $entityManager = $this->createMockEntityManager(InventoryItem::class);
         $this->createMockQueryBuilder([['id' => 1, 'name' => 'Amoxicillin']]);
 
         $dbalQb = $this->createMock(DbalQueryBuilder::class);
@@ -94,7 +94,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
 
         $lockManager = new LockManager(new LockFactory(new InMemoryStore()));
         $repository = new InventoryItemRepository(
-            $registry,
+            $entityManager,
             $this->createMock(InvoiceRepository::class),
             $lockManager
         );
@@ -124,7 +124,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
 
     public function testUpdateAndDecreaseQuantityExecuteInsideLockAndWithoutLockManager() : void
     {
-        $registry = $this->createMockManagerRegistry(InventoryItem::class);
+        $entityManager = $this->createMockEntityManager(InventoryItem::class);
         $this->createMockQueryBuilder([['id' => 5, 'name' => 'Ibuprofen']]);
 
         $dbalQb = $this->createMock(DbalQueryBuilder::class);
@@ -147,7 +147,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
 
         $lockManager = new LockManager(new LockFactory(new InMemoryStore()));
         $repository = new InventoryItemRepository(
-            $registry,
+            $entityManager,
             $this->createMock(InvoiceRepository::class),
             $lockManager
         );
@@ -181,7 +181,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
         $this->assertFalse($repository->decreaseQuantity(999, 1, 1));
 
         $unlockedRepository = new InventoryItemRepository(
-            $registry,
+            $entityManager,
             $this->createMock(InvoiceRepository::class)
         );
         $this->assertTrue($unlockedRepository->decreaseQuantity(5, 5, 1));
@@ -189,7 +189,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
 
     public function testDecreaseQuantityRollsBackOnFlushException() : void
     {
-        $registry = $this->createMockManagerRegistry(InventoryItem::class);
+        $entityManager = $this->createMockEntityManager(InventoryItem::class);
         $item = new InventoryItem();
         $item->setName('Paracetamol');
         $item->setCost('25.00');
@@ -200,7 +200,7 @@ class InventoryItemRepositoryLockTest extends RepositoryTestCase
         $this->entityManager->expects($this->once())->method('rollBack');
 
         $repository = new InventoryItemRepository(
-            $registry,
+            $entityManager,
             $this->createMock(InvoiceRepository::class)
         );
 

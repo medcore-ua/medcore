@@ -2,8 +2,8 @@
 
 namespace App\Tests\Infrastructure\Workflow;
 
-use App\Domain\Appointment\Appointment;
-use App\Domain\Patient\Patient;
+use MedCore\Core\Domain\Appointment\Appointment;
+use MedCore\Core\Domain\Patient\Patient;
 use App\Infrastructure\Workflow\WorkflowDefinitionFactory;
 use App\Infrastructure\Workflow\WorkflowStateService;
 use InvalidArgumentException;

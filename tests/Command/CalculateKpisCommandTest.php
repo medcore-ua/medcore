@@ -3,9 +3,9 @@
 namespace App\Tests\Command;
 
 use App\Command\CalculateKpisCommand;
-use App\Domain\Dashboard\KpiCalculatorService;
-use App\Infrastructure\Lock\LockAcquisitionException;
-use App\Message\CalculateKpis;
+use MedCore\Core\Domain\Dashboard\KpiCalculatorService;
+use MedCore\Core\Infrastructure\Lock\LockAcquisitionException;
+use MedCore\Core\Message\CalculateKpis;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;

@@ -24,11 +24,11 @@
 
 namespace App\Http\Admin;
 
-use App\Domain\User\MfaService;
-use App\Domain\User\RoleRepository;
-use App\Domain\User\User;
-use App\Domain\User\UserRepository;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\User\MfaService;
+use MedCore\Core\Domain\User\RoleRepository;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

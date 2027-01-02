@@ -2,15 +2,15 @@
 
 namespace App\Tests\Http\User;
 
-use App\Domain\Admin\AuthConfigRepository;
-use App\Domain\User\MfaService;
-use App\Domain\User\RoleRepository;
-use App\Domain\User\UserRepository;
+use MedCore\Core\Domain\Admin\AuthConfigRepository;
+use MedCore\Core\Domain\User\MfaService;
+use MedCore\Core\Domain\User\RoleRepository;
+use MedCore\Core\Domain\User\UserRepository;
 use App\Http\User\AuthController;
 use App\Http\User\OAuthController;
 use App\Infrastructure\RateLimiter\RoleEndpointRateLimitResolver;
-use App\Shared\Repository\SettingsRepository;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Shared\Repository\SettingsRepository;
+use MedCore\Core\Shared\Validation\Validator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;

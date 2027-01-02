@@ -24,7 +24,7 @@
 
 namespace App\Infrastructure\EventSubscriber;
 
-use App\Shared\Repository\SettingsRepository;
+use MedCore\Core\Shared\Repository\SettingsRepository;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;

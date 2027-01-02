@@ -2,7 +2,7 @@
 
 namespace App\Tests\Infrastructure\Serializer\Normalizer;
 
-use App\Domain\Patient\Patient;
+use MedCore\Core\Domain\Patient\Patient;
 use App\Infrastructure\Serializer\Normalizer\PatientNormalizer;
 use DateTime;
 use PHPUnit\Framework\TestCase;

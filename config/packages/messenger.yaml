@@ -19,8 +19,8 @@ framework:
                 dsn: '%env(MESSENGER_FAILED_TRANSPORT_DSN)%'
 
         routing:
-            'App\Message\SendEmailNotification': async
-            'App\Message\CalculateKpis': async
+            'MedCore\Core\Message\SendEmailNotification': async
+            'MedCore\Core\Message\CalculateKpis': async
 
 when@test:
     framework:

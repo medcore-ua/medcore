@@ -5,7 +5,6 @@ namespace App\Tests;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\QueryBuilder;
-use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -20,20 +19,15 @@ abstract class RepositoryTestCase extends TestCase
     protected function setUp() : void
     {
         $this->entityManager = $this->createMock(EntityManagerInterface::class);
-        $this->managerRegistry = $this->createMock(ManagerRegistry::class);
     }
 
-    protected function createMockManagerRegistry(string $entityClass) : ManagerRegistry&MockObject
+    protected function createMockEntityManager(string $entityClass) : EntityManagerInterface&MockObject
     {
-        $this->managerRegistry->method('getManagerForClass')
-            ->with($entityClass)
-            ->willReturn($this->entityManager);
-
         $this->entityManager->method('getClassMetadata')
             ->with($entityClass)
             ->willReturn(new ClassMetadata($entityClass));
 
-        return $this->managerRegistry;
+        return $this->entityManager;
     }
 
     protected function createMockQueryBuilder(mixed $result = null, bool $isSingleResult = false) : QueryBuilder&MockObject

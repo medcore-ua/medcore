@@ -25,10 +25,10 @@
 namespace App\Http\User;
 
 use App\Auth\MfaGuard;
-use App\Domain\User\MfaService;
-use App\Domain\User\User;
-use App\Domain\User\UserRepository;
-use App\Shared\Repository\SettingsRepository;
+use MedCore\Core\Domain\User\MfaService;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Repository\SettingsRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -66,7 +66,7 @@ class MfaController extends AbstractController
 
     private function authenticateUser(int $userId, SessionInterface $session) : void
     {
-        /** @var \App\Domain\User\User|null $userEntity */
+        /** @var \MedCore\Core\Domain\User\User|null $userEntity */
         $userEntity = $this->userRepository->find($userId);
         if ($userEntity) {
             $token = new UsernamePasswordToken($userEntity, 'main', $userEntity->getRoles());

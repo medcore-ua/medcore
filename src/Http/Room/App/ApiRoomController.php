@@ -24,7 +24,7 @@
 
 namespace App\Http\Room\App;
 
-use App\Domain\Room\RoomRepository;
+use MedCore\Core\Domain\Room\RoomRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;

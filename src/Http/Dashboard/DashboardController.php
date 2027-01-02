@@ -24,7 +24,7 @@
 
 namespace App\Http\Dashboard;
 
-use App\Domain\Dashboard\DashboardService;
+use MedCore\Core\Domain\Dashboard\DashboardService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

@@ -24,9 +24,9 @@
 
 namespace App\Http\Inventory;
 
-use App\Domain\Inventory\InventoryItemRepository;
-use App\Domain\User\User;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Inventory\InventoryItemRepository;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

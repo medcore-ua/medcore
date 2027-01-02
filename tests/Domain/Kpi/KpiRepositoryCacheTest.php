@@ -2,20 +2,20 @@
 
 namespace App\Tests\Domain\Kpi;
 
-use App\Domain\Kpi\KpiDefinition;
-use App\Domain\Kpi\KpiRepository;
-use App\Infrastructure\Cache\CacheService;
+use MedCore\Core\Domain\Kpi\KpiDefinition;
+use MedCore\Core\Domain\Kpi\KpiRepository;
+use MedCore\Core\Infrastructure\Cache\CacheService;
 use App\Tests\RepositoryTestCase;
 
 class KpiRepositoryCacheTest extends RepositoryTestCase
 {
     public function testQueriesAreCachedAndInvalidatedOnMutations() : void
     {
-        $registry = $this->createMockManagerRegistry(KpiDefinition::class);
+        $entityManager = $this->createMockEntityManager(KpiDefinition::class);
         $this->createMockQueryBuilder([['id' => 1, 'name' => 'Revenue']]);
 
         $cache = new CacheService();
-        $repository = new KpiRepository($registry, $cache);
+        $repository = new KpiRepository($entityManager, $cache);
 
         $this->assertSame([['id' => 1, 'name' => 'Revenue']], $repository->findAllKpiDefinitions());
         $this->assertSame([['id' => 1, 'name' => 'Revenue']], $repository->findActiveKpiDefinitions());
@@ -50,10 +50,10 @@ class KpiRepositoryCacheTest extends RepositoryTestCase
 
     public function testQueriesExecuteDirectlyWhenCacheServiceIsNull() : void
     {
-        $registry = $this->createMockManagerRegistry(KpiDefinition::class);
+        $entityManager = $this->createMockEntityManager(KpiDefinition::class);
         $this->createMockQueryBuilder([['id' => 2, 'name' => 'Utilization']]);
 
-        $repository = new KpiRepository($registry);
+        $repository = new KpiRepository($entityManager);
 
         $this->assertSame([['id' => 2, 'name' => 'Utilization']], $repository->findAllKpiDefinitions());
         $this->assertSame([['id' => 2, 'name' => 'Utilization']], $repository->findActiveKpiDefinitions());

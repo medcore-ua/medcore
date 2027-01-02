@@ -2,9 +2,9 @@
 
 namespace App\Tests\MessageHandler;
 
-use App\Domain\Dashboard\KpiCalculatorService;
-use App\Message\CalculateKpis;
-use App\MessageHandler\CalculateKpisHandler;
+use MedCore\Core\Domain\Dashboard\KpiCalculatorService;
+use MedCore\Core\Message\CalculateKpis;
+use MedCore\Bundle\MessageHandler\CalculateKpisHandler;
 use PHPUnit\Framework\TestCase;
 
 class CalculateKpisHandlerTest extends TestCase

@@ -1,0 +1,21 @@
+{
+    "name": "medcore-ua/medcore-bundle",
+    "description": "MedCore integration for Symfony",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "medcore-ua/medcore-core": "self.version",
+        "symfony/framework-bundle": "^7.4",
+        "symfony/security-bundle": "^7.4",
+        "symfony/messenger": "^7.4",
+        "symfony/mailer": "^7.4",
+        "doctrine/doctrine-bundle": "^2.19",
+        "doctrine/doctrine-migrations-bundle": "^3.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "MedCore\\Bundle\\": "src/"
+        }
+    }
+}

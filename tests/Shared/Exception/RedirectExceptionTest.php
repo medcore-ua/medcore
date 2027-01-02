@@ -2,7 +2,7 @@
 
 namespace App\Tests\Shared\Exception;
 
-use App\Shared\Exception\RedirectException;
+use MedCore\Core\Shared\Exception\RedirectException;
 use PHPUnit\Framework\TestCase;
 
 class RedirectExceptionTest extends TestCase

@@ -2,8 +2,8 @@
 
 namespace App\Tests\Domain\Appointment;
 
-use App\Domain\Appointment\Appointment;
-use App\Domain\Appointment\AppointmentRepository;
+use MedCore\Core\Domain\Appointment\Appointment;
+use MedCore\Core\Domain\Appointment\AppointmentRepository;
 use App\Tests\RepositoryTestCase;
 use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -20,12 +20,12 @@ class AppointmentRepositoryTest extends RepositoryTestCase
         parent::setUp();
 
         $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
-        $registry = $this->createMockManagerRegistry(Appointment::class);
+        $entityManager = $this->createMockEntityManager(Appointment::class);
 
         $this->mockConnection = $this->createMock(Connection::class);
         $this->entityManager->method('getConnection')->willReturn($this->mockConnection);
 
-        $this->repository = new AppointmentRepository($registry, $this->eventDispatcher);
+        $this->repository = new AppointmentRepository($entityManager, $this->eventDispatcher);
     }
 
     public function testFindAllReturnsEmptyArrayWhenNoAppointments() : void

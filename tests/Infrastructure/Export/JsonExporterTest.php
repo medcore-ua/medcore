@@ -2,7 +2,7 @@
 
 namespace Tests\Infrastructure\Export;
 
-use App\Domain\Patient\Patient;
+use MedCore\Core\Domain\Patient\Patient;
 use App\Infrastructure\Export\JsonExporter;
 use App\Infrastructure\Serializer\Normalizer\PatientNormalizer;
 use DateTime;

@@ -2,8 +2,8 @@
 
 namespace App\Tests\Infrastructure\Lock;
 
-use App\Infrastructure\Lock\LockAcquisitionException;
-use App\Infrastructure\Lock\LockManager;
+use MedCore\Core\Infrastructure\Lock\LockAcquisitionException;
+use MedCore\Core\Infrastructure\Lock\LockManager;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Lock\LockFactory;

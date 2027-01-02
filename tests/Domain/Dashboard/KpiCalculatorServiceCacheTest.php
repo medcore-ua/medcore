@@ -2,14 +2,14 @@
 
 namespace App\Tests\Domain\Dashboard;
 
-use App\Domain\Appointment\AppointmentRepository;
-use App\Domain\Billing\InvoiceRepository;
-use App\Domain\Dashboard\KpiCalculatorService;
-use App\Domain\Kpi\KpiRepository;
-use App\Domain\Kpi\KpiResultRepository;
-use App\Domain\MedicalRecord\MedicalRecordRepository;
-use App\Domain\User\UserRepository;
-use App\Infrastructure\Cache\CacheService;
+use MedCore\Core\Domain\Appointment\AppointmentRepository;
+use MedCore\Core\Domain\Billing\InvoiceRepository;
+use MedCore\Core\Domain\Dashboard\KpiCalculatorService;
+use MedCore\Core\Domain\Kpi\KpiRepository;
+use MedCore\Core\Domain\Kpi\KpiResultRepository;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Infrastructure\Cache\CacheService;
 use PHPUnit\Framework\TestCase;
 
 class KpiCalculatorServiceCacheTest extends TestCase

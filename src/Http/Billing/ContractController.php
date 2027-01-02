@@ -24,7 +24,7 @@
 
 namespace App\Http\Billing;
 
-use App\Domain\Billing\ContractRepository;
+use MedCore\Core\Domain\Billing\ContractRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -32,11 +32,11 @@ use Symfony\Component\Routing\Attribute\Route;
 class ContractController extends AbstractController
 {
     private ContractRepository $contractRepository;
-    private \App\Shared\Validation\Validator $validator;
+    private \MedCore\Core\Shared\Validation\Validator $validator;
 
     public function __construct(
         ContractRepository $contractRepository,
-        \App\Shared\Validation\Validator $validator
+        \MedCore\Core\Shared\Validation\Validator $validator
     ) {
         $this->contractRepository = $contractRepository;
         $this->validator = $validator;

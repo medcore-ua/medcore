@@ -24,8 +24,8 @@
 
 namespace App\Infrastructure\Workflow;
 
-use App\Domain\Appointment\Appointment;
-use App\Domain\Patient\Patient;
+use MedCore\Core\Domain\Appointment\Appointment;
+use MedCore\Core\Domain\Patient\Patient;
 use InvalidArgumentException;
 use Symfony\Component\Workflow\Dumper\MermaidDumper;
 use Symfony\Component\Workflow\Marking;

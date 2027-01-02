@@ -24,8 +24,8 @@
 
 namespace App\Http\ClinicalReference;
 
-use App\Domain\ClinicalReference\IcdCodeRepository;
-use App\Domain\ClinicalReference\InterventionCodeRepository;
+use MedCore\Core\Domain\ClinicalReference\IcdCodeRepository;
+use MedCore\Core\Domain\ClinicalReference\InterventionCodeRepository;
 use MedCore\Nk0252021Parser\Parser;
 use MedCore\Nk0262021Parser\Parser as Nk026Parser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

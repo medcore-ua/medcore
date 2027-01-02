@@ -8,7 +8,7 @@ framework:
                 type: 'method'
                 property: 'status'
             supports:
-                - App\Domain\Patient\Patient
+                - MedCore\Core\Domain\Patient\Patient
             initial_marking: 'new'
             places:
                 - 'new'
@@ -39,7 +39,7 @@ framework:
                 type: 'method'
                 property: 'status'
             supports:
-                - App\Domain\Appointment\Appointment
+                - MedCore\Core\Domain\Appointment\Appointment
             initial_marking: 'created'
             places:
                 - 'created'

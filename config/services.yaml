@@ -36,9 +36,7 @@ services:
         resource: '../src/'
         exclude:
             - '../src/DependencyInjection/'
-            - '../src/Entity/'
             - '../src/Infrastructure/Serializer/Dto/'
             - '../src/Kernel.php'
-            - '../src/Message/'
             - '../src/Module/*/templates/'
             - '../src/Module/*/translations/'

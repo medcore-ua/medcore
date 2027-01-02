@@ -24,12 +24,12 @@
 
 namespace App\Http\User;
 
-use App\Domain\Admin\AuthConfigRepository;
-use App\Domain\Hrm\HrmRepository;
-use App\Domain\User\User;
-use App\Domain\User\UserOAuthIdentityRepository;
-use App\Domain\User\UserRepository;
-use App\Shared\Repository\SettingsRepository;
+use MedCore\Core\Domain\Admin\AuthConfigRepository;
+use MedCore\Core\Domain\Hrm\HrmRepository;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Domain\User\UserOAuthIdentityRepository;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Repository\SettingsRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

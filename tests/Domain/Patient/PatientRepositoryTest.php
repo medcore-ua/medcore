@@ -2,9 +2,9 @@
 
 namespace App\Tests\Domain\Patient;
 
-use App\Domain\Patient\Patient;
-use App\Domain\Patient\PatientRepository;
-use App\Shared\Service\AuditLogger;
+use MedCore\Core\Domain\Patient\Patient;
+use MedCore\Core\Domain\Patient\PatientRepository;
+use MedCore\Core\Shared\Service\AuditLogger;
 use App\Tests\RepositoryTestCase;
 use Doctrine\ORM\Persisters\Entity\EntityPersister;
 use Doctrine\ORM\UnitOfWork;
@@ -23,9 +23,9 @@ class PatientRepositoryTest extends RepositoryTestCase
 
         $this->auditLogger = $this->createMock(AuditLogger::class);
         $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
-        $registry = $this->createMockManagerRegistry(Patient::class);
+        $entityManager = $this->createMockEntityManager(Patient::class);
 
-        $this->repository = new PatientRepository($registry, $this->auditLogger, $this->eventDispatcher);
+        $this->repository = new PatientRepository($entityManager, $this->auditLogger, $this->eventDispatcher);
     }
 
     public function testFindAllReturnsEmptyArrayWhenNoPatients() : void

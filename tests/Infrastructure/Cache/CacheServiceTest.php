@@ -2,7 +2,7 @@
 
 namespace App\Tests\Infrastructure\Cache;
 
-use App\Infrastructure\Cache\CacheService;
+use MedCore\Core\Infrastructure\Cache\CacheService;
 use PHPUnit\Framework\TestCase;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\SimpleCache\CacheInterface as SimpleCacheInterface;

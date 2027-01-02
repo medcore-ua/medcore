@@ -2,9 +2,9 @@
 
 namespace App\Tests\Http\User;
 
-use App\Domain\Admin\AuthConfigRepository;
-use App\Domain\User\UserOAuthIdentityRepository;
-use App\Domain\User\UserRepository;
+use MedCore\Core\Domain\Admin\AuthConfigRepository;
+use MedCore\Core\Domain\User\UserOAuthIdentityRepository;
+use MedCore\Core\Domain\User\UserRepository;
 use App\Http\User\OAuthController;
 use PHPUnit\Framework\Attributes\BackupGlobals;
 use PHPUnit\Framework\TestCase;

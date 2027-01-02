@@ -2,8 +2,8 @@
 
 namespace App\Tests\MessageHandler;
 
-use App\Message\SendEmailNotification;
-use App\MessageHandler\SendEmailNotificationHandler;
+use MedCore\Core\Message\SendEmailNotification;
+use MedCore\Bundle\MessageHandler\SendEmailNotificationHandler;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mailer\Exception\TransportException;
 use Symfony\Component\Mailer\MailerInterface;

@@ -24,7 +24,7 @@
 
 namespace App\Infrastructure\Serializer\Normalizer;
 
-use App\Domain\Appointment\Appointment;
+use MedCore\Core\Domain\Appointment\Appointment;
 use Symfony\Component\Serializer\Exception\InvalidArgumentException;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 

@@ -36,7 +36,7 @@ namespace Predis {
 
 namespace App\Tests\Infrastructure\Cache {
 
-    use App\Infrastructure\Cache\CacheAdapterFactory;
+    use MedCore\Core\Infrastructure\Cache\CacheAdapterFactory;
     use InvalidArgumentException;
     use PHPUnit\Framework\TestCase;
     use Predis\Client;

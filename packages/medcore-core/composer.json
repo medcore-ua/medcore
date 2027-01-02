@@ -1,0 +1,29 @@
+{
+    "name": "medcore-ua/medcore-core",
+    "description": "Framework-independent MedCore domain",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "doctrine/orm": "^3.6",
+        "doctrine/dbal": "^4.4",
+        "doctrine/migrations": "^3.9",
+        "symfony/cache": "^7.4",
+        "symfony/lock": "^7.4",
+        "symfony/validator": "^7.4",
+        "chillerlan/php-qrcode": "^6.0",
+        "spomky-labs/otphp": "^11.3",
+        "psr/event-dispatcher": "^1.0",
+        "psr/cache": "^3.0",
+        "psr/simple-cache": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MedCore\\Core\\": "src/",
+            "DoctrineMigrations\\": "migrations/"
+        }
+    },
+    "suggest": {
+        "symfony/serializer": "Honours the serialization groups declared on entities"
+    }
+}

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Infrastructure\Validation\Constraint;
+namespace MedCore\Core\Infrastructure\Validation\Constraint;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Result;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
@@ -12,20 +12,20 @@ use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
 class UniqueValidatorTest extends TestCase
 {
     private UniqueValidator $validator;
-    private $mockRegistry;
+    private $mockEntityManager;
     private $mockConnection;
     private $mockResult;
 
     protected function setUp() : void
     {
-        $this->mockRegistry = $this->createMock(ManagerRegistry::class);
+        $this->mockEntityManager = $this->createMock(EntityManagerInterface::class);
         $this->mockConnection = $this->createMock(Connection::class);
         $this->mockResult = $this->createMock(Result::class);
 
-        $this->mockRegistry->method('getConnection')->willReturn($this->mockConnection);
+        $this->mockEntityManager->method('getConnection')->willReturn($this->mockConnection);
         $this->mockConnection->method('executeQuery')->willReturn($this->mockResult);
 
-        $this->validator = new UniqueValidator($this->mockRegistry);
+        $this->validator = new UniqueValidator($this->mockEntityManager);
     }
 
     public function testValidatePassesWhenValueIsEmpty() : void

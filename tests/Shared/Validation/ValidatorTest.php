@@ -1,30 +1,30 @@
 <?php
 
-namespace App\Shared\Validation;
+namespace MedCore\Core\Shared\Validation;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Result;
-use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 
 class ValidatorTest extends TestCase
 {
     private Validator $validator;
-    private $mockRegistry;
+    private $mockEntityManager;
     private $mockConnection;
     private $mockResult;
 
     protected function setUp() : void
     {
-        $this->mockRegistry = $this->createMock(ManagerRegistry::class);
+        $this->mockEntityManager = $this->createMock(EntityManagerInterface::class);
         $this->mockConnection = $this->createMock(Connection::class);
         $this->mockResult = $this->createMock(Result::class);
 
         // We only map this for when the validator actually tries to query DB (for 'unique' rules)
-        $this->mockRegistry->method('getConnection')->willReturn($this->mockConnection);
+        $this->mockEntityManager->method('getConnection')->willReturn($this->mockConnection);
         $this->mockConnection->method('executeQuery')->willReturn($this->mockResult);
 
-        $this->validator = new Validator($this->mockRegistry);
+        $this->validator = new Validator($this->mockEntityManager);
     }
 
     public function testValidateWithNoRulesReturnsTrue() : void

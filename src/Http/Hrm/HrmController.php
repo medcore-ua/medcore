@@ -24,10 +24,10 @@
 
 namespace App\Http\Hrm;
 
-use App\Domain\Department\DepartmentRepository;
-use App\Domain\Hrm\HrmRepository;
-use App\Domain\User\UserRepository;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Department\DepartmentRepository;
+use MedCore\Core\Domain\Hrm\HrmRepository;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

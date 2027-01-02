@@ -24,10 +24,10 @@
 
 namespace App\Http\Schedule\Admin;
 
-use App\Domain\Schedule\DoctorScheduleRepository;
-use App\Domain\Schedule\ScheduleExceptionRepository;
-use App\Domain\User\User;
-use App\Domain\User\UserRepository;
+use MedCore\Core\Domain\Schedule\DoctorScheduleRepository;
+use MedCore\Core\Domain\Schedule\ScheduleExceptionRepository;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Domain\User\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

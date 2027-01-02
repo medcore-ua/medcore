@@ -24,12 +24,12 @@
 
 namespace App\Http\Kpi\Admin;
 
-use App\Domain\Appointment\AppointmentRepository;
-use App\Domain\Billing\InvoiceRepository;
-use App\Domain\Kpi\KpiRepository;
-use App\Domain\Kpi\KpiResultRepository;
-use App\Domain\User\User;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Appointment\AppointmentRepository;
+use MedCore\Core\Domain\Billing\InvoiceRepository;
+use MedCore\Core\Domain\Kpi\KpiRepository;
+use MedCore\Core\Domain\Kpi\KpiResultRepository;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

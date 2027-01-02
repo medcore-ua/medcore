@@ -76,6 +76,16 @@ A robust, three-tier healthcare information system designed to automate key work
    php -S localhost:8000 -t public
    ```
 
+## Packages
+
+The domain lives in framework-independent packages; `src/` is the Symfony application built on them.
+
+| Package | Purpose |
+|---|---|
+| [`medcore-core`](packages/medcore-core) | Entities, repositories, services, events, authorization policies, migrations |
+| [`medcore-bundle`](packages/medcore-bundle) | Symfony integration |
+| [`medcore-bridge`](packages/medcore-bridge) | Laravel integration |
+
 ## How to Run Code Quality Checks
 
 To ensure code quality, the project uses the following tools:

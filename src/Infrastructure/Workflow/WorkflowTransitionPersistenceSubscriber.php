@@ -24,9 +24,9 @@
 
 namespace App\Infrastructure\Workflow;
 
-use App\Domain\Appointment\Appointment;
-use App\Domain\Patient\Patient;
-use App\Event\EntityChangedEvent;
+use MedCore\Core\Domain\Appointment\Appointment;
+use MedCore\Core\Domain\Patient\Patient;
+use MedCore\Core\Event\EntityChangedEvent;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;

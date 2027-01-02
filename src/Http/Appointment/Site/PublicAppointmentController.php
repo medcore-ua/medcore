@@ -24,12 +24,12 @@
 
 namespace App\Http\Appointment\Site;
 
-use App\Domain\Appointment\WaitlistRepository;
-use App\Domain\Billing\ServiceRepository;
-use App\Domain\Patient\PatientRepository;
-use App\Domain\Schedule\SchedulingService;
-use App\Domain\User\UserRepository;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Appointment\WaitlistRepository;
+use MedCore\Core\Domain\Billing\ServiceRepository;
+use MedCore\Core\Domain\Patient\PatientRepository;
+use MedCore\Core\Domain\Schedule\SchedulingService;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

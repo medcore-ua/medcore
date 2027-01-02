@@ -24,15 +24,15 @@
 
 namespace App\Http\MedicalRecord;
 
-use App\Domain\Appointment\AppointmentRepository;
-use App\Domain\ClinicalReference\IcdCodeRepository;
-use App\Domain\ClinicalReference\InterventionCodeRepository;
-use App\Domain\LabOrder\LabOrderRepository;
-use App\Domain\MedicalRecord\MedicalRecordRepository;
-use App\Domain\User\User;
-use App\Shared\Service\AttachmentService;
-use App\Shared\Service\AuditLogger;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Appointment\AppointmentRepository;
+use MedCore\Core\Domain\ClinicalReference\IcdCodeRepository;
+use MedCore\Core\Domain\ClinicalReference\InterventionCodeRepository;
+use MedCore\Core\Domain\LabOrder\LabOrderRepository;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Shared\Service\AttachmentService;
+use MedCore\Core\Shared\Service\AuditLogger;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;

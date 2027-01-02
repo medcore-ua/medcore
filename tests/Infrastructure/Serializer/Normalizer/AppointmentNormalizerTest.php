@@ -2,9 +2,9 @@
 
 namespace App\Tests\Infrastructure\Serializer\Normalizer;
 
-use App\Domain\Appointment\Appointment;
-use App\Domain\Patient\Patient;
-use App\Domain\User\User;
+use MedCore\Core\Domain\Appointment\Appointment;
+use MedCore\Core\Domain\Patient\Patient;
+use MedCore\Core\Domain\User\User;
 use App\Infrastructure\Serializer\Normalizer\AppointmentNormalizer;
 use DateTime;
 use PHPUnit\Framework\TestCase;

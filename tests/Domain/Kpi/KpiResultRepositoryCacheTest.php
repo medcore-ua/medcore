@@ -2,9 +2,9 @@
 
 namespace App\Tests\Domain\Kpi;
 
-use App\Domain\Kpi\KpiResult;
-use App\Domain\Kpi\KpiResultRepository;
-use App\Infrastructure\Cache\CacheService;
+use MedCore\Core\Domain\Kpi\KpiResult;
+use MedCore\Core\Domain\Kpi\KpiResultRepository;
+use MedCore\Core\Infrastructure\Cache\CacheService;
 use App\Tests\RepositoryTestCase;
 use Doctrine\ORM\Persisters\Entity\EntityPersister;
 use Doctrine\ORM\UnitOfWork;
@@ -13,7 +13,7 @@ class KpiResultRepositoryCacheTest extends RepositoryTestCase
 {
     public function testFindLatestResultCachesByPeriodAndSaveInvalidatesTag() : void
     {
-        $registry = $this->createMockManagerRegistry(KpiResult::class);
+        $entityManager = $this->createMockEntityManager(KpiResult::class);
         $this->createMockQueryBuilder([['id' => 10, 'calculated_value' => 42.5]]);
 
         $persister = $this->createMock(EntityPersister::class);
@@ -23,7 +23,7 @@ class KpiResultRepositoryCacheTest extends RepositoryTestCase
         $this->entityManager->method('getUnitOfWork')->willReturn($uow);
 
         $cache = new CacheService();
-        $repository = new KpiResultRepository($registry, $cache);
+        $repository = new KpiResultRepository($entityManager, $cache);
 
         $this->assertSame(
             ['id' => 10, 'calculated_value' => 42.5],
@@ -58,10 +58,10 @@ class KpiResultRepositoryCacheTest extends RepositoryTestCase
 
     public function testFindLatestResultWithoutCacheService() : void
     {
-        $registry = $this->createMockManagerRegistry(KpiResult::class);
+        $entityManager = $this->createMockEntityManager(KpiResult::class);
         $this->createMockQueryBuilder([['id' => 11, 'calculated_value' => 10.0]]);
 
-        $repository = new KpiResultRepository($registry);
+        $repository = new KpiResultRepository($entityManager);
 
         $this->assertSame(
             ['id' => 11, 'calculated_value' => 10.0],

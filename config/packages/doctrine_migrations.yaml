@@ -1,4 +1,3 @@
 doctrine_migrations:
-    migrations_paths:
-        'DoctrineMigrations': '%kernel.project_dir%/migrations'
+    # migrations_paths is provided by MedCoreBundle.
     enable_profiler: false

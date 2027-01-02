@@ -8,48 +8,51 @@
 
 # Core functionality
 src/Infrastructure/ @ChernegaSergiy
-src/Shared/ @ChernegaSergiy
-src/Event/ @ChernegaSergiy
+packages/medcore-core/src/Infrastructure/ @ChernegaSergiy
+packages/medcore-bundle/ @ChernegaSergiy
+packages/medcore-bridge/ @ChernegaSergiy
+packages/medcore-core/src/Shared/ @ChernegaSergiy
+packages/medcore-core/src/Event/ @ChernegaSergiy
 
 # Modules
-src/Domain/Admin/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Admin/ @ChernegaSergiy
 src/Http/Admin/ @ChernegaSergiy
-src/Domain/Appointment/ @Andriihev @ChernegaSergiy
+packages/medcore-core/src/Domain/Appointment/ @Andriihev @ChernegaSergiy
 src/Http/Appointment/ @Andriihev @ChernegaSergiy
-src/Domain/Billing/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Billing/ @ChernegaSergiy
 src/Http/Billing/ @ChernegaSergiy
-src/Domain/ClinicalReference/ @ChernegaSergiy
+packages/medcore-core/src/Domain/ClinicalReference/ @ChernegaSergiy
 src/Http/ClinicalReference/ @ChernegaSergiy
-src/Domain/Dashboard/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Dashboard/ @ChernegaSergiy
 src/Http/Dashboard/ @ChernegaSergiy
-src/Domain/Department/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Department/ @ChernegaSergiy
 src/Http/Department/ @ChernegaSergiy
-src/Domain/Hrm/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Hrm/ @ChernegaSergiy
 src/Http/Hrm/ @ChernegaSergiy
-src/Domain/Insurance/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Insurance/ @ChernegaSergiy
 src/Http/Insurance/ @ChernegaSergiy
-src/Domain/Inventory/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Inventory/ @ChernegaSergiy
 src/Http/Inventory/ @ChernegaSergiy
-src/Domain/Kpi/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Kpi/ @ChernegaSergiy
 src/Http/Kpi/ @ChernegaSergiy
-src/Domain/LabOrder/ @ChernegaSergiy
+packages/medcore-core/src/Domain/LabOrder/ @ChernegaSergiy
 src/Http/LabOrder/ @ChernegaSergiy
-src/Domain/MedicalRecord/ @ChernegaSergiy
+packages/medcore-core/src/Domain/MedicalRecord/ @ChernegaSergiy
 src/Http/MedicalRecord/ @ChernegaSergiy
-src/Domain/News/ @ChernegaSergiy
+packages/medcore-core/src/Domain/News/ @ChernegaSergiy
 src/Http/News/ @ChernegaSergiy
-src/Domain/Notification/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Notification/ @ChernegaSergiy
 src/Http/Notification/ @ChernegaSergiy
-src/Domain/Patient/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Patient/ @ChernegaSergiy
 src/Http/Patient/ @ChernegaSergiy
-src/Domain/Prescription/ @ChernegaSergiy
+packages/medcore-core/src/Domain/Prescription/ @ChernegaSergiy
 src/Http/Prescription/ @ChernegaSergiy
-src/Domain/Room/ @Andriihev @ChernegaSergiy
+packages/medcore-core/src/Domain/Room/ @Andriihev @ChernegaSergiy
 src/Http/Room/ @Andriihev @ChernegaSergiy
-src/Domain/Schedule/ @Andriihev @ChernegaSergiy
+packages/medcore-core/src/Domain/Schedule/ @Andriihev @ChernegaSergiy
 src/Http/Schedule/ @Andriihev @ChernegaSergiy
 src/Http/Site/ @ChernegaSergiy
-src/Domain/User/ @ChernegaSergiy
+packages/medcore-core/src/Domain/User/ @ChernegaSergiy
 src/Http/User/ @ChernegaSergiy
 src/Auth/ @ChernegaSergiy
 templates/ @Andriihev

@@ -24,8 +24,8 @@
 
 namespace App\Auth;
 
-use App\Domain\User\MfaService;
-use App\Shared\Exception\RedirectException;
+use MedCore\Core\Domain\User\MfaService;
+use MedCore\Core\Shared\Exception\RedirectException;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;

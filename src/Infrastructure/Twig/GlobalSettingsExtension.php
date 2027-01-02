@@ -24,7 +24,7 @@
 
 namespace App\Infrastructure\Twig;
 
-use App\Shared\Repository\SettingsRepository;
+use MedCore\Core\Shared\Repository\SettingsRepository;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\GlobalsInterface;
 

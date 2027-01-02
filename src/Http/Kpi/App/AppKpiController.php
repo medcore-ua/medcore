@@ -24,8 +24,8 @@
 
 namespace App\Http\Kpi\App;
 
-use App\Domain\Kpi\KpiResultRepository;
-use App\Domain\User\User;
+use MedCore\Core\Domain\Kpi\KpiResultRepository;
+use MedCore\Core\Domain\User\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

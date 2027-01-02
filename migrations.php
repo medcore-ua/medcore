@@ -9,7 +9,7 @@ return [
         'execution_time_column_name' => 'execution_time',
     ],
     'migrations_paths' => [
-        'DoctrineMigrations' => __DIR__ . '/migrations',
+        'DoctrineMigrations' => __DIR__ . '/packages/medcore-core/migrations',
     ],
     'all_or_nothing' => true,
     'transactional' => true,

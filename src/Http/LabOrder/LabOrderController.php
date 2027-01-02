@@ -24,13 +24,13 @@
 
 namespace App\Http\LabOrder;
 
-use App\Domain\LabOrder\LabImportService;
-use App\Domain\LabOrder\LabOrderRepository;
-use App\Domain\MedicalRecord\MedicalRecordRepository;
-use App\Domain\User\UserRepository;
-use App\Shared\Service\NotificationService;
-use App\Shared\Service\QrCodeGenerator;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\LabOrder\LabImportService;
+use MedCore\Core\Domain\LabOrder\LabOrderRepository;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Service\NotificationService;
+use MedCore\Core\Shared\Service\QrCodeGenerator;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

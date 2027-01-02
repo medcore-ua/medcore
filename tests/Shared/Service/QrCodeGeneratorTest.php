@@ -2,7 +2,7 @@
 
 namespace App\Tests\Shared\Service;
 
-use App\Shared\Service\QrCodeGenerator;
+use MedCore\Core\Shared\Service\QrCodeGenerator;
 use PHPUnit\Framework\TestCase;
 
 class QrCodeGeneratorTest extends TestCase

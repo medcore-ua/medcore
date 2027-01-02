@@ -2,19 +2,17 @@
 
 namespace App\Tests\Shared\Service {
 
-    use App\Entity\Attachment;
-    use App\Entity\AttachmentVersion;
-    use App\Shared\Repository\AttachmentAclRepository;
-    use App\Shared\Repository\AttachmentRepository;
-    use App\Shared\Repository\AttachmentVersionRepository;
-    use App\Shared\Service\AttachmentService;
+    use MedCore\Core\Entity\Attachment;
+    use MedCore\Core\Entity\AttachmentVersion;
+    use MedCore\Core\Shared\Repository\AttachmentAclRepository;
+    use MedCore\Core\Shared\Repository\AttachmentRepository;
+    use MedCore\Core\Shared\Repository\AttachmentVersionRepository;
+    use MedCore\Core\Shared\Service\AttachmentService;
     use Doctrine\ORM\EntityManagerInterface;
-    use Doctrine\Persistence\ManagerRegistry;
     use PHPUnit\Framework\TestCase;
 
     class AttachmentServiceTest extends TestCase
     {
-        private $mockRegistry;
         private $mockEntityManager;
         private $mockAttachmentRepository;
         private $mockAclRepository;
@@ -24,9 +22,7 @@ namespace App\Tests\Shared\Service {
 
         protected function setUp() : void
         {
-            $this->mockRegistry = $this->createMock(ManagerRegistry::class);
             $this->mockEntityManager = $this->createMock(EntityManagerInterface::class);
-            $this->mockRegistry->method('getManager')->willReturn($this->mockEntityManager);
 
             $this->mockAttachmentRepository = $this->createMock(AttachmentRepository::class);
             $this->mockAclRepository = $this->createMock(AttachmentAclRepository::class);
@@ -35,7 +31,7 @@ namespace App\Tests\Shared\Service {
             $this->uploadDir = sys_get_temp_dir() . '/medcore_attachment_test_' . uniqid('', true);
 
             $this->service = new AttachmentService(
-                $this->mockRegistry,
+                $this->mockEntityManager,
                 $this->mockAttachmentRepository,
                 $this->mockAclRepository,
                 $this->mockVersionRepository,
@@ -205,7 +201,7 @@ namespace App\Tests\Shared\Service {
 
 }
 
-namespace App\Shared\Service {
+namespace MedCore\Core\Shared\Service {
     function move_uploaded_file($from, $to)
     {
         return copy($from, $to);

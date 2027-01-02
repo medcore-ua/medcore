@@ -24,9 +24,9 @@
 
 namespace App\Http\Admin;
 
-use App\Domain\Admin\DictionaryRepository;
-use App\Domain\Admin\DictionaryValueRepository;
-use App\Shared\Validation\Validator;
+use MedCore\Core\Domain\Admin\DictionaryRepository;
+use MedCore\Core\Domain\Admin\DictionaryValueRepository;
+use MedCore\Core\Shared\Validation\Validator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

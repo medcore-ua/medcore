@@ -28,15 +28,15 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Workflow\WorkflowInterface;
-use App\Domain\Appointment\AppointmentRepository;
-use App\Domain\Appointment\WaitlistRepository;
-use App\Domain\Billing\ServiceRepository;
-use App\Domain\Patient\PatientRepository;
-use App\Domain\Room\RoomRepository;
-use App\Domain\Schedule\SchedulingService;
-use App\Domain\User\User;
-use App\Domain\User\UserRepository;
-use App\Shared\Service\NotificationService;
+use MedCore\Core\Domain\Appointment\AppointmentRepository;
+use MedCore\Core\Domain\Appointment\WaitlistRepository;
+use MedCore\Core\Domain\Billing\ServiceRepository;
+use MedCore\Core\Domain\Patient\PatientRepository;
+use MedCore\Core\Domain\Room\RoomRepository;
+use MedCore\Core\Domain\Schedule\SchedulingService;
+use MedCore\Core\Domain\User\User;
+use MedCore\Core\Domain\User\UserRepository;
+use MedCore\Core\Shared\Service\NotificationService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -53,7 +53,7 @@ class AppAppointmentController extends AbstractController
     private SchedulingService $schedulingService;
     private ServiceRepository $serviceRepository;
     private RoomRepository $roomRepository;
-    private \App\Shared\Validation\Validator $validator;
+    private \MedCore\Core\Shared\Validation\Validator $validator;
 
     public function __construct(
         AppointmentRepository $appointmentRepository,
@@ -64,7 +64,7 @@ class AppAppointmentController extends AbstractController
         SchedulingService $schedulingService,
         ServiceRepository $serviceRepository,
         RoomRepository $roomRepository,
-        \App\Shared\Validation\Validator $validator
+        \MedCore\Core\Shared\Validation\Validator $validator
     ) {
         $this->appointmentRepository = $appointmentRepository;
         $this->waitlistRepository = $waitlistRepository;

@@ -24,7 +24,7 @@
 
 namespace App\Http\News\Site;
 
-use App\Domain\News\NewsRepository;
+use MedCore\Core\Domain\News\NewsRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

@@ -72,13 +72,16 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "src/"
+            "App\\": "src/",
+            "MedCore\\Core\\": "packages/medcore-core/src/",
+            "MedCore\\Bundle\\": "packages/medcore-bundle/src/",
+            "MedCore\\Bridge\\Laravel\\": "packages/medcore-bridge/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
             "App\\Tests\\": "tests/",
-            "DoctrineMigrations\\": "migrations/"
+            "DoctrineMigrations\\": "packages/medcore-core/migrations/"
         }
     },
     "scripts": {

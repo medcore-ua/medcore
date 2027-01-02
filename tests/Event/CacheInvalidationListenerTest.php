@@ -2,12 +2,12 @@
 
 namespace App\Tests\Event;
 
-use App\Domain\Dashboard\KpiCalculatorService;
-use App\Domain\Kpi\KpiRepository;
-use App\Domain\Kpi\KpiResultRepository;
-use App\Event\EntityChangedEvent;
-use App\Event\Listener\CacheInvalidationListener;
-use App\Infrastructure\Cache\CacheService;
+use MedCore\Core\Domain\Dashboard\KpiCalculatorService;
+use MedCore\Core\Domain\Kpi\KpiRepository;
+use MedCore\Core\Domain\Kpi\KpiResultRepository;
+use MedCore\Core\Event\EntityChangedEvent;
+use MedCore\Core\Event\Listener\CacheInvalidationListener;
+use MedCore\Core\Infrastructure\Cache\CacheService;
 use PHPUnit\Framework\TestCase;
 
 class CacheInvalidationListenerTest extends TestCase

@@ -24,8 +24,8 @@
 
 namespace App\Http\Admin;
 
-use App\Domain\User\RoleRepository;
-use App\Shared\Repository\SettingsRepository;
+use MedCore\Core\Domain\User\RoleRepository;
+use MedCore\Core\Shared\Repository\SettingsRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Intl\Locales;

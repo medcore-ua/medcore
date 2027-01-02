@@ -2,11 +2,11 @@
 
 namespace App\Tests\Event;
 
-use App\Event\EntityChangedEvent;
-use App\Event\NotificationRequestedEvent;
-use App\Event\PatientNotificationEvent;
-use App\Event\UserLoggedInEvent;
-use App\Event\UserLoggedOutEvent;
+use MedCore\Core\Event\EntityChangedEvent;
+use MedCore\Core\Event\NotificationRequestedEvent;
+use MedCore\Core\Event\PatientNotificationEvent;
+use MedCore\Core\Event\UserLoggedInEvent;
+use MedCore\Core\Event\UserLoggedOutEvent;
 use PHPUnit\Framework\TestCase;
 
 class DomainEventsTest extends TestCase

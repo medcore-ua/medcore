@@ -2,8 +2,8 @@
 
 namespace App\Tests\Domain\MedicalRecord;
 
-use App\Domain\MedicalRecord\MedicalRecord;
-use App\Domain\MedicalRecord\MedicalRecordRepository;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecord;
+use MedCore\Core\Domain\MedicalRecord\MedicalRecordRepository;
 use App\Tests\RepositoryTestCase;
 use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -20,12 +20,12 @@ class MedicalRecordRepositoryTest extends RepositoryTestCase
         parent::setUp();
 
         $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
-        $registry = $this->createMockManagerRegistry(MedicalRecord::class);
+        $entityManager = $this->createMockEntityManager(MedicalRecord::class);
 
         $this->mockConnection = $this->createMock(Connection::class);
         $this->entityManager->method('getConnection')->willReturn($this->mockConnection);
 
-        $this->repository = new MedicalRecordRepository($registry, $this->eventDispatcher);
+        $this->repository = new MedicalRecordRepository($entityManager, $this->eventDispatcher);
     }
 
     public function testFindByPatientIdReturnsRecords() : void

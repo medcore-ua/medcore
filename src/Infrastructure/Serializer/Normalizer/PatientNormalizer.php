@@ -24,7 +24,7 @@
 
 namespace App\Infrastructure\Serializer\Normalizer;
 
-use App\Domain\Patient\Patient;
+use MedCore\Core\Domain\Patient\Patient;
 use Symfony\Component\Serializer\Exception\InvalidArgumentException;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
